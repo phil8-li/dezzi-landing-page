@@ -1,8 +1,8 @@
 # AGENTS.md — landing page
 
-Instructions for AI agents editing the DesignLayer landing page, served at
-https://phil8-li.github.io/design-layer-landing-page/. The tool lives in
-[phil8-li/design-layer](https://github.com/phil8-li/design-layer); this
+Instructions for AI agents editing the Dezzi landing page, served at
+https://phil8-li.github.io/dezzi-landing-page/. The tool lives in
+[phil8-li/dezzi](https://github.com/phil8-li/dezzi); this
 repository shares no code with it at runtime.
 
 Design rules live in DESIGN.md. Read it before any UI edit, and add new rules there.
@@ -27,7 +27,7 @@ each video under 4 MB, first view under 2.5 MB.
   with `tools/optimize-shots.mjs`, never hand-edit.
 - `film/iterations/` is an archive of rendered cuts in Git LFS. Add new rounds
   there; never delete or re-encode old ones.
-- The get-started commands are how people install phil8-li/design-layer.
+- The get-started commands are how people install phil8-li/dezzi.
   Change them only together with that repository's README.
 - With `prefers-reduced-motion: reduce`, or without script or WebGL, every
   scene must rest in its final frame.

@@ -278,8 +278,9 @@ function track(animation, signal) {
 
 // ---------- Cursor ----------
 
-// The macOS arrow from styles.css (.cue-hand), drawn at 1 unit = 1px.
-const ARROW = `<svg class="sk-cursor-glyph arrow" viewBox="-1 -1 22 28" aria-hidden="true"><path d="M2.5 2v18.2l4.6-4.3 2.9 6.8 3.3-1.4-2.9-6.7H16.6Z" fill="#0b0b0c" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>`
+// Dezzi's furry pointer avatar as the live cursor, tip at (4, 1) in a 28px box.
+const AVATAR_CURSOR = new URL("../assets/brand/mark.svg", import.meta.url).href
+const ARROW = `<img class="sk-cursor-glyph arrow" src="${AVATAR_CURSOR}" width="28" height="28" alt="" aria-hidden="true">`
 // A pointing hand in the arrow's materials (black, white edge), fingertip at 7.5,2.
 const HAND = `<svg class="sk-cursor-glyph hand" viewBox="0 0 22 26" aria-hidden="true"><path d="M7.5 2c1.1 0 1.9.9 1.9 2v6.1c.3-.2.7-.3 1.1-.3.9 0 1.6.5 1.9 1.3.3-.2.7-.3 1.1-.3 1 0 1.7.6 2 1.5.3-.1.6-.2.9-.2 1.1 0 2 .9 2 2v4.1c0 3.5-2.7 6.3-6.2 6.3h-1.5c-2 0-3.6-.8-4.8-2.5L2.6 16.4c-.6-.8-.5-1.9.3-2.5s1.9-.5 2.5.3l.2.3V4c0-1.1.8-2 1.9-2Z" fill="#0b0b0c" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>`
 // The I-beam: an edge stroke under an ink stroke; colors flip on dark stages (CSS).

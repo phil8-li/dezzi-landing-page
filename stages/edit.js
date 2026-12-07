@@ -25,10 +25,10 @@ export const meta = {
   width: 1000,
   height: 625,
   compact: { below: 560, width: 358, height: 224 },
-  beats: ["Direct edit", "Align", "Measure"],
+  beats: ["Direct edit", "Align", "Measure", "Rulers"],
   poster: 0,
   theme: "dark",
-  className: "look-designlayer",
+  className: "look-dezzi",
 }
 
 const CSS_ID = "stage-edit-css"
@@ -36,12 +36,12 @@ const CAP = { width: 1600, height: 1000 }
 const SHOT = name => new URL(`../assets/shots/midday/${name}-2400.webp`, import.meta.url).href
 const LIST = { hero: SHOT("hero"), align: SHOT("align"), measure: SHOT("measure") }
 // The capture each rest shows; beat 0's typed state exists in no capture.
-const BACK = { [-1]: "hero", 0: "hero", 1: "align", 2: "measure" }
+const BACK = { [-1]: "hero", 0: "hero", 1: "align", 2: "measure", 3: "hero" }
 // The wash under each beat's lifted unit. Every unit covers its source in
 // both layouts (the capture is drawn at 0.625 wide and 0.224 compact, the
 // units at 0.75 to 0.93 wide and about 0.42 compact), so none needs the 0.4
 // that pushes an uncovered source back.
-const WASH = { 0: 0.3, 1: 0.3, 2: 0.3 }
+const WASH = { 0: 0.3, 1: 0.3, 2: 0.3, 3: 0 }
 
 const GUTTER = { wide: 16, compact: 12 }
 // The lifted scale (scene px per capture px) of each unit at most: 75% of
@@ -58,6 +58,8 @@ const R = {
   block: { x: 416, y: 246, w: 768, h: 284 },  // headline to the foot of Get started (measure)
 }
 const INSPECTOR_X = 1320 // the inspector column's left edge
+const CANVAS = { x: 280, y: 0, w: 1040, h: 1000 } // live page column between panels
+const RULER_SNAP_X = R.head.x - CANVAS.x // 136px from canvas left: headline's left edge
 // Clearly ragged before Align: tops 0 / 26 / 44 scene px apart at the
 // cards' 0.93 lift, a stair the eye reads as "not level" at once.
 const CARDS = [
@@ -201,9 +203,26 @@ export function mount(root) {
     const tag = at(h("div", "guide-label", "120"), PAD + 384, PAD + 180)
     blockU.append(at(headline("vibe-coded"), PAD, PAD), sub, cta, guide, tag)
 
+    // 3 · rulers and a vertical snap guide (⇧R)
+    const rulers = h("div", "rulers")
+    Object.assign(rulers.style, { width: px(CANVAS.w), height: px(CANVAS.h) })
+    const rTop = h("div", "ruler ruler-top")
+    const rLeft = h("div", "ruler ruler-left")
+    const rCorner = h("div", "ruler-corner")
+    const bandTop = at(h("div", "ruler-band"), RULER_SNAP_X, 0, R.head.w, 20)
+    const bandLeft = at(h("div", "ruler-band"), 0, R.head.y, 20, R.head.h)
+    rTop.append(bandTop)
+    rLeft.append(bandLeft)
+    for (let x = 0; x <= 800; x += 200) rTop.append(at(h("span", "rtick", String(x)), x + 24, 3))
+    for (let y = 200; y <= 800; y += 200) rLeft.append(at(h("span", "rtick v", String(y)), 3, y + 4))
+    const rGuide = h("div", "rguide")
+    const rTag = h("span", "rguide-tag", String(RULER_SNAP_X))
+    rGuide.append(rTag)
+    rulers.append(rTop, rLeft, rCorner, rGuide)
+
     const keys = h("div", "sk-keys")
-    stage.scene.append(screen, alignBtn, headU, cardsU, blockU, tip, keys)
-    ui = { screen, layers, word, headU, cardsU, cards, alignBtn, tip, blockU, cta, keys }
+    stage.scene.append(screen, rulers, alignBtn, headU, cardsU, blockU, tip, keys)
+    ui = { screen, layers, word, headU, cardsU, cards, alignBtn, tip, blockU, cta, rulers, rGuide, keys }
   }
 
   // ---- geometry (scene px)
@@ -252,6 +271,11 @@ export function mount(root) {
       return { x: r.x + (PAD + 620) * s, y: r.y + (PAD + 64) * s }
     }
     if (k === 2) return aimButton()
+    if (k === 3) {
+      const r = ui.layers.rect(CANVAS)
+      const s = r.w / CANVAS.w
+      return { x: r.x + RULER_SNAP_X * s, y: r.y + 306 * s }
+    }
     return { x: b.w * 0.7, y: b.h * 0.5 }
   }
 
@@ -293,7 +317,11 @@ export function mount(root) {
     ui.tip.removeAttribute("data-show")
     ui.blockU.toggleAttribute("data-measure", k === 2)
     ui.cta.toggleAttribute("data-hover", k === 2)
-    showKeys(k === 2 ? ["⌥"] : null)
+    place(ui.rulers, ui.layers.rect(CANVAS))
+    ui.rulers.toggleAttribute("data-show", k === 3)
+    ui.rulers.toggleAttribute("data-guide", k === 3)
+    ui.rGuide.style.setProperty("--gx", `${k === 3 ? RULER_SNAP_X : 20}px`)
+    showKeys(k === 2 ? ["⌥"] : k === 3 ? ["⇧", "R"] : null)
 
     ui.layers.show(BACK[k], { instant: snap })
 
@@ -407,6 +435,34 @@ export function mount(root) {
         ui.blockU.setAttribute("data-measure", "")
       })
       await a.wait(800)
+    }
+
+    if (k === 3) {
+      c.kind("arrow")
+      const down = setDown(ui.blockU, { to: from(R.block), ...sig })
+      await a.wait(240)
+      a.step(() => {
+        ui.layers.show("hero")
+        wash(screen, 0)
+        showKeys(["⇧", "R"])
+        place(ui.rulers, ui.layers.rect(CANVAS))
+        ui.rGuide.style.setProperty("--gx", "20px")
+        ui.rulers.removeAttribute("data-guide")
+      })
+      await down
+      await a.wait(220)
+      a.step(() => ui.rulers.setAttribute("data-show", ""))
+      const cr = ui.layers.rect(CANVAS)
+      const s = cr.w / CANVAS.w
+      c.show()
+      await c.moveTo({ x: cr.x + 10 * s, y: cr.y + 306 * s }, { dur: 460, ...sig })
+      await c.press(null, sig)
+      a.step(() => {
+        ui.rulers.setAttribute("data-guide", "")
+        ui.rGuide.style.setProperty("--gx", `${RULER_SNAP_X}px`)
+      })
+      await c.moveTo({ x: cr.x + RULER_SNAP_X * s, y: cr.y + 306 * s }, { dur: 620, ...sig })
+      await a.wait(420)
     }
   }
 

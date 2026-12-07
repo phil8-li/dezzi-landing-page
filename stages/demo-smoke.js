@@ -51,7 +51,7 @@ export function mount(root) {
   const style = document.createElement("style")
   style.textContent = STYLE
   root.append(style)
-  const stage = createStage(root, meta, { className: "look-designlayer smoke" })
+  const stage = createStage(root, meta, { className: "look-dezzi smoke" })
   let ui = {}
 
   function render(layout) {

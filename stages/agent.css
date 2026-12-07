@@ -460,3 +460,27 @@
 .ag .ag-line .sk-caret { width: 6px; height: 13px; margin: 0; border-radius: 0; vertical-align: -2px; background: var(--sk-text); }
 
 @keyframes ag-line { from { opacity: 0; translate: 0 4px; } }
+
+/* Freehand sketch ink circle drawn in Notes mode around the target card header. */
+.ag .ag-sketch {
+  position: absolute;
+  left: 256px;
+  top: 10px;
+  width: 180px;
+  height: 56px;
+  color: var(--sk-accent);
+  pointer-events: none;
+  overflow: visible;
+}
+
+.ag .ag-sketch path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  transition: stroke-dashoffset 480ms cubic-bezier(0.22, 1, 0.36, 1), opacity 140ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ag .ag-sketch[data-show] path {
+  stroke-dashoffset: 0;
+  opacity: 0.92;
+}

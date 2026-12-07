@@ -1,14 +1,14 @@
-# Design Layer landing page
+# Dezzi landing page
 
-The marketing site for [DesignLayer](https://github.com/phil8-li/design-layer),
+The marketing site for [Dezzi](https://github.com/phil8-li/dezzi),
 and every launch film cut made for it. Nothing in the editor imports it, and it
 imports nothing from the editor at runtime. Its history up to 2026-10-22 is
-`landing/` in phil8-li/design-layer.
+`landing/` in phil8-li/dezzi (formerly phil8-li/design-layer).
 
 A single static page: `index.html`, `styles.css`, `main.js`, and `assets/`. No
-build step and no dependencies. `.github/workflows/pages.yml` publishes it to
-[GitHub Pages](https://phil8-li.github.io/design-layer-landing-page/) on every
-push to `main`. The old address, `phil8-li.github.io/design-layer/`, redirects
+build step and no dependencies. Published to
+[GitHub Pages](https://phil8-li.github.io/dezzi-landing-page/). The old addresses,
+`phil8-li.github.io/design-layer-landing-page/` and `phil8-li.github.io/dezzi/`, redirect
 here.
 
 | Path | What |
@@ -84,7 +84,7 @@ when a recapture moves the page's content.
   hero and slides in once Design like Figma pins.
 
 A stage loads (`import()`, with the kit's `stagekit.css` and
-`look-designlayer.css`) when its section comes within one screen. Until then,
+`look-dezzi.css`) when its section comes within one screen. Until then,
 and without script, the frame shows the stage's poster:
 `assets/shots/stages/<name>-poster.webp`, the rest frame of the stage's
 `meta.poster` beat. To add or change a stage, follow the contract in
