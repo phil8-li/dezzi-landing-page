@@ -1,12 +1,12 @@
 /**
- * The get-started section installs phil8-li/design-layer from a git clone.
+ * The get-started section installs phil8-li/dezzi from a git clone.
  *
  * macOS 15+ refuses a quarantined, unsigned .command until the user clicks Open
  * Anyway in Privacy & Security, and managed Macs warn on `curl | bash`. A clone
  * has neither problem, and its steps must work: the clone's own `npm install`
  * comes first, because npm installs no dependencies for a folder dependency and
  * the prepare script needs esbuild. Moved here with the page from
- * desktop/mac/test/desk-cases.mjs in phil8-li/design-layer.
+ * desktop/mac/test/desk-cases.mjs in phil8-li/dezzi.
  *
  * Usage: node test/get-started-cases.mjs
  */
@@ -41,8 +41,8 @@ check("the get-started section installs from a clone, with no security prompt", 
   assert.doesNotMatch(start, /\.zip|\.command/, "the section offers no quarantined download")
   // One line per command; the copy button joins these lines (main.js setupCopy).
   const shown = [...start.matchAll(/<code>([\s\S]*?)<\/code>/g)].map(([, code]) => [...code.matchAll(/<span class="t-cmd">(.*?)<\/span>/g)].map(([, line]) => line))
-  const setup = ["git clone https://github.com/phil8-li/design-layer", "cd design-layer &amp;&amp; npm install"]
-  const expected = [[...setup, "npx designlayer"], [...setup, "node desktop/mac/install.mjs"]]
+  const setup = ["git clone https://github.com/phil8-li/dezzi", "cd dezzi &amp;&amp; npm install"]
+  const expected = [[...setup, "npx dezzi"], [...setup, "node desktop/mac/install.mjs"]]
   assert.deepEqual(shown, expected, "the browser card starts the editor; the Mac card installs the app")
   assert.match(start, /Use it in your browser on top of your app\./)
 })

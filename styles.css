@@ -808,10 +808,10 @@ button.token:active {
 
 /* ---------- The editor's toolbar, redrawn at its real size ----------
    Every number is the running editor's computed style (1600x1000 viewport):
-   a 328x40 pill 12px off the bottom, nine 32px squares 4px apart. */
+   a 364x40 pill 12px off the bottom, ten 32px squares 4px apart. */
 .tb {
   position: absolute;
-  left: 636px;
+  left: 618px;
   top: 948px;
   display: flex;
   gap: 4px;
@@ -880,12 +880,6 @@ button.token:active {
   stroke-linecap: round;
   stroke-linejoin: round;
   transition: opacity 200ms var(--ease-out);
-}
-
-/* The editor's optical correction: the arrow sits 6.3% of its box down-right
-   (css/icons.ts), 1.008px at 16px. */
-.tb-tool[data-tool="inspect"] svg {
-  translate: 6.3% 6.3%;
 }
 
 .tb-tool .tb-on,

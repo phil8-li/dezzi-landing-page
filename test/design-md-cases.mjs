@@ -9,7 +9,7 @@
  * whitespace normalization, so `color-mix(in srgb, a 10%, b)` and its
  * reflowed twin are equal and nothing else is.
  *
- * Moved here with the page from phil8-li/design-layer, whose own copy holds
+ * Moved here with the page from phil8-li/dezzi, whose own copy holds
  * the editor's DESIGN.md to src/core/tokens.ts.
  *
  * Usage: node test/design-md-cases.mjs

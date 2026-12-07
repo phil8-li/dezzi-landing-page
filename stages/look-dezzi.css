@@ -1,15 +1,15 @@
 /*
- * The Design Layer editor's look on stagekit tokens. Dark, dense like Figma:
+ * The Dezzi editor's look on stagekit tokens. Dark, dense like Figma:
  * 12px UI text, 24px rows, cool neutrals, one indigo accent for strokes,
- * selection and focus. Values are copied from design-layer/DESIGN.md
+ * selection and focus. Values are copied from dezzi/DESIGN.md
  * (frontmatter colors, dark column), which copies src/core/tokens.ts.
  *
- * Use: <div class="look-designlayer"> with meta.theme "dark" (createStage
+ * Use: <div class="look-dezzi"> with meta.theme "dark" (createStage
  * sets data-theme). Icons come from ../assets/icons.svg (the editor's sprite).
  */
 
-.look-designlayer.sk-stage,
-.look-designlayer.sk-stage[data-theme] {
+.look-dezzi.sk-stage,
+.look-dezzi.sk-stage[data-theme] {
   color-scheme: dark;
   /* Panels are surface #171717; the canvas under them is a step darker so a
      panel reads as a panel without a shadow. */
@@ -53,30 +53,30 @@
 }
 
 /* Selected tabs and segments are an opaque cool step, not a translucent wash. */
-.look-designlayer .sk-tab[data-selected],
-.look-designlayer .sk-tab[aria-selected="true"] {
+.look-dezzi .sk-tab[data-selected],
+.look-dezzi .sk-tab[aria-selected="true"] {
   background: var(--sk-tab-selected);
 }
 
 /* The editor's selected layer row: the selection wash with no rounding gap. */
-.look-designlayer .sk-row[data-selected],
-.look-designlayer .sk-row[aria-selected="true"] {
+.look-dezzi .sk-row[data-selected],
+.look-dezzi .sk-row[aria-selected="true"] {
   background: var(--sk-accent-soft);
 }
 
-.look-designlayer .sk-row[data-hover] {
+.look-dezzi .sk-row[data-hover] {
   background: color-mix(in srgb, #ffffff 6%, transparent);
 }
 
-.look-designlayer .sk-field {
+.look-dezzi .sk-field {
   box-shadow: inset 0 0 0 1px var(--sk-line);
 }
 
 /* The real-UI stage: dark glass over a near-black field with a faint indigo
    lean, so the page's black ground runs into it without a seam. */
-.look-designlayer.sk-stage,
-.look-designlayer.sk-stage[data-theme],
-.look-designlayer .sk-bwin {
+.look-dezzi.sk-stage,
+.look-dezzi.sk-stage[data-theme],
+.look-dezzi .sk-bwin {
   --sk-field-a: #090a12;
   --sk-field-b: #151a33;
   --sk-field-dot: rgb(150 165 255 / 0.14);

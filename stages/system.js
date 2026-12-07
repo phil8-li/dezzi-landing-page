@@ -23,7 +23,7 @@ export const meta = {
   beats: ["Libraries", "Tokens", "Audit"],
   poster: 2,
   theme: "dark",
-  className: "look-designlayer",
+  className: "look-dezzi",
 }
 
 const SPRITE = new URL("../assets/icons.svg", import.meta.url).href

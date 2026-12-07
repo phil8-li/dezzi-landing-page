@@ -1,4 +1,4 @@
-// Design Layer landing page: the story, told by scroll.
+// Dezzi landing page: the story, told by scroll.
 //
 // Progressive: without this file every section still reads, every feature
 // section shows its stage's poster, and every link works. With it, three kinds
@@ -17,7 +17,7 @@
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)")
 const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)")
 const SHOTS = "assets/shots"
-const REPO = "phil8-li/design-layer"
+const REPO = "phil8-li/dezzi"
 const VIEW = { w: 1600, h: 1000 } // the CSS size every shot was captured at
 const SEAM = { left: 0.1559, right: 0.8188 } // the editor's panel edges, unless a demo measured its own
 
@@ -32,7 +32,7 @@ const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)]
 /* ---------- Demo app: which real app the screenshots show ---------- */
 
 const params = new URLSearchParams(location.search)
-let demo = params.get("demo") || (params.has("review") && localStorage.getItem("dl-demo")) || "midday"
+let demo = params.get("demo") || (params.has("review") && localStorage.getItem("dezzi-demo")) || "midday"
 let demos = []
 let geometry = {} // where the demo on show draws its toolbar and panel seams, in shot pixels
 
@@ -97,7 +97,7 @@ function mountReviewPicker() {
         other.setAttribute("aria-checked", String(other === button))
         other.tabIndex = other === button ? 0 : -1
       }
-      localStorage.setItem("dl-demo", entry.slug)
+      localStorage.setItem("dezzi-demo", entry.slug)
       const next = new URL(location.href)
       next.searchParams.set("demo", entry.slug)
       history.replaceState(null, "", next)
@@ -161,7 +161,7 @@ function tick() {
 // shot's own pixels, so it stays sharp as the hero's planes land and can show
 // a state the screenshot under it does not (Notes pressed, a tooltip).
 const toolbars = []
-const TOOLBAR = { x: 636, y: 948, w: 328, h: 40 } // where the editor draws it at 1600x1000
+const TOOLBAR = { x: 618, y: 948, w: 364, h: 40 } // where the editor draws it at 1600x1000
 
 function setupToolbars() {
   const template = $("#toolbar")
@@ -873,7 +873,7 @@ const sheetLoaded = (link) =>
 
 /** The kit's two sheets, once, before the first stage mounts. */
 function loadStageSheets() {
-  stageSheets ??= Promise.all(["stagekit.css", "look-designlayer.css"].map((name) => {
+  stageSheets ??= Promise.all(["stagekit.css", "look-dezzi.css"].map((name) => {
     const link = document.createElement("link")
     link.rel = "stylesheet"
     link.href = new URL(`./stages/${name}`, import.meta.url).href

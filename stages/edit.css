@@ -274,3 +274,102 @@
    never on it. */
 .st-edit .sk-keys { bottom: 52px; }
 .st-edit[data-layout="compact"] .sk-keys { bottom: 16px; }
+
+/* ---------- Rulers and snap guide (Rulers · ⇧R) ---------- */
+
+.st-edit .rulers {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 6;
+  overflow: hidden;
+  transform-origin: 0 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.st-edit .rulers[data-show] { opacity: 1; }
+
+.st-edit .ruler {
+  position: absolute;
+  background: #171717;
+  color: rgb(255 255 255 / 0.56);
+  font: 500 10px / 1 var(--sk-font);
+  font-variant-numeric: tabular-nums;
+}
+
+.st-edit .ruler-top {
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 20px;
+  border-bottom: 1px solid rgb(255 255 255 / 0.12);
+  background-image:
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.22) 0 1px, transparent 1px 100px),
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.1) 0 1px, transparent 1px 20px);
+  background-size: 100% 7px, 100% 4px;
+  background-position: 20px 100%, 20px 100%;
+  background-repeat: no-repeat;
+}
+
+.st-edit .ruler-left {
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 20px;
+  border-right: 1px solid rgb(255 255 255 / 0.12);
+  background-image:
+    repeating-linear-gradient(180deg, rgb(255 255 255 / 0.22) 0 1px, transparent 1px 100px),
+    repeating-linear-gradient(180deg, rgb(255 255 255 / 0.1) 0 1px, transparent 1px 20px);
+  background-size: 7px 100%, 4px 100%;
+  background-position: 100% 20px, 100% 20px;
+  background-repeat: no-repeat;
+}
+
+.st-edit .ruler-corner {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 20px;
+  height: 20px;
+  background: #171717;
+  border-right: 1px solid rgb(255 255 255 / 0.12);
+  border-bottom: 1px solid rgb(255 255 255 / 0.12);
+}
+
+.st-edit .ruler-band {
+  background: color-mix(in srgb, var(--sk-accent) 28%, transparent);
+}
+
+.st-edit .rtick.v {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.st-edit .rguide {
+  position: absolute;
+  left: 0;
+  top: 20px;
+  bottom: 0;
+  width: 1px;
+  background: var(--sk-guide);
+  transform: translateX(var(--gx, 20px));
+  opacity: 0;
+  transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.st-edit .rulers[data-guide] .rguide { opacity: 1; }
+
+.st-edit .rguide-tag {
+  position: absolute;
+  left: 6px;
+  top: 10px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--sk-guide);
+  color: #fff;
+  font: 600 12px / 14px var(--sk-font);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}

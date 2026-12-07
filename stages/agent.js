@@ -40,7 +40,7 @@ export const meta = {
   beats: ["Point", "Send", "Compare", "Pick"],
   poster: 3,
   theme: "dark",
-  className: "look-designlayer",
+  className: "look-dezzi",
 }
 
 const SPRITE = new URL("../assets/icons.svg", import.meta.url).href
@@ -114,39 +114,40 @@ const NOTE_2 = "Drop the note under the button."
 // (that file still holds an earlier round's note about a tilted screenshot).
 const SCRIPT = [
   ["$ claude mcp add --transport http \\", ""],
-  ["  designlayer http://127.0.0.1:5747/mcp", ""],
-  ["› designlayer.wait_for_change()", "dim"],
+  ["  dezzi http://127.0.0.1:5747/mcp", ""],
+  ["› dezzi.wait_for_change()", "dim"],
   ['"tool": "wait_for_change",', ""],
   ['"count": 1,', ""],
   ['"request": "3 notes and 1 edit from', ""],
-  ['  DesignLayer",', ""],
+  ['  Dezzi",', ""],
   ['"brief": "## Page Feedback: /', ""],
   ["**App:** @midday/website", ""],
   ["**Viewport:** 1600×1000", ""],
   ["### 1. flex flex", ""],
-  ["**Change:** set `gap` to `16px` (was", ""],
-  ["`12px`)", ""],
-  ['### 2. "vibe-coded apps"', ""],
-  ["**Feedback:** Keep 'vibe-coded apps' on", ""],
-  ["one line at xl.", ""],
+  ["**Source:** src/components/hero.tsx:42", ""],
+  ["**Change:** set `gap` to `16px` (was `12px`)", ""],
+  ['### 2. "Overview"', ""],
+  ["**Sketch:** circles dashboard header", ""],
+  ["**Feedback:** Crop this tighter.", ""],
   ['### 3. link "Open source · MIT→"', ""],
   ["**Feedback:** Link the badge to the", ""],
   ["license, not the repo.", ""],
   ['### 4. "Get started"', ""],
   ["**Feedback:** Point Get started at the", ""],
   ['install step."', ""],
-  ["› designlayer.wait_for_change()", "dim"],
+  ["› dezzi.wait_for_change()", "dim"],
   ['"tool": "wait_for_change",', ""],
   ['"count": 1,', ""],
-  ['"request": "1 note from DesignLayer",', ""],
+  ['"request": "1 note from Dezzi",', ""],
   ['"brief": "## Page Feedback: /', ""],
   ['### 1. "Free and open source · Runs on y"', ""],
+  ["**Source:** src/components/hero.tsx:58", ""],
   ["**Feedback:** Drop the note under the", ""],
   ['button."', ""],
-  ["› designlayer.resolve_change(", "dim"],
-  ['  "chg-2-tnc61g")', "dim"],
+  ["› dezzi.resolve_change(", "dim"],
+  ['  "chg-2-tnc61g", "applied")', "dim"],
 ]
-const LINES_AT = { "-1": 3, 0: 3, 1: 22, 2: 22, 3: 32 }
+const LINES_AT = { "-1": 3, 0: 3, 1: 22, 2: 22, 3: 33 }
 
 // Which capture shows behind each rest, and which unit is lifted.
 const BACK = { "-1": "hero", 0: "notes", 1: "changes", 2: "options", 3: "options" }
@@ -279,10 +280,15 @@ export function mount(root) {
 
   function buildDash() {
     const u = unitShell("dash")
+    const sketch = document.createElementNS("http://www.w3.org/2000/svg", "svg")
+    sketch.setAttribute("class", "ag-sketch")
+    sketch.setAttribute("viewBox", "0 0 180 56")
+    sketch.setAttribute("aria-hidden", "true")
+    sketch.innerHTML = '<path d="M18 30 C14 11, 148 5, 166 25 C175 43, 38 51, 16 34" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" pathLength="1"/>'
     const p1 = pin(1, PINS.dash1)
     const b1 = bubble(NOTE_1, PINS.dash1, "right")
-    u.append(slice("hero-bare", R.dash), p1, b1)
-    return { dash: u, dashPin: p1, dashBubble: b1 }
+    u.append(slice("hero-bare", R.dash), sketch, p1, b1)
+    return { dash: u, dashSketch: sketch, dashPin: p1, dashBubble: b1 }
   }
 
   // A patch of page cream over a capture rect (`r`, capture px), placed in
@@ -358,7 +364,7 @@ export function mount(root) {
       [4, "Point Get started at the install st…"],
     ]
     for (const [n, text, edit] of items) {
-      const top = h("div", "ag-row-top", h("span", `ag-disc${edit ? " sq" : ""}`, String(n)), edit ? h("span", "ag-ready", "Ready") : null)
+      const top = h("div", "ag-row-top", h("span", `ag-disc${edit ? " sq" : ""}`, String(n)))
       rows.append(h("div", "ag-card", top, h("div", "ag-row-text", text)))
     }
     const send = h("span", "ag-btn primary ag-send")
@@ -509,6 +515,7 @@ export function mount(root) {
     setUnits(UNIT[k])
     ui.keys.removeAttribute("data-show")
     ui.composer.removeAttribute("data-show")
+    ui.dashSketch.toggleAttribute("data-show", k >= 0)
     ui.dashPin.toggleAttribute("data-show", k >= 0)
     ui.dashBubble.toggleAttribute("data-show", k >= 0)
     ui.heroPin.toggleAttribute("data-show", k >= 3)
@@ -617,6 +624,7 @@ export function mount(root) {
       await a.wait(300)
       a.step(() => c.kind("arrow").at(REST[L][-1]).show())
       await up
+      a.step(() => ui.dashSketch.setAttribute("data-show", ""))
       await note(a, ui.dashPin, ui.dashBubble, "right", NOTE_1)
       a.step(() => ui.layers.show("notes", { ms: 320 }))
       await c.moveTo(REST[L][0], { dur: 450, ...sig })
@@ -670,7 +678,7 @@ export function mount(root) {
       await note(a, ui.heroPin, ui.heroBubble, "right", NOTE_2, { there: true })
       a.step(() => ui.term.setAttribute("data-forward", ""))
       const away = c.moveTo(REST[L][3], { dur: 480, ...sig })
-      await stream(a, 22, 30, 30)
+      await stream(a, 22, 31, 30)
       // The agent acts 400ms after its payload: the note leaves the lifted
       // block, and the capture's switch for it turns off under the wash.
       await a.wait(400)
@@ -680,7 +688,7 @@ export function mount(root) {
       })
       await a.wait(40)
       a.step(() => capSwitch(ui.capNote, true, false))
-      await stream(a, 30, 32, 30)
+      await stream(a, 31, 33, 30)
       await away
     }
   }

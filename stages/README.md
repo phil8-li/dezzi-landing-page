@@ -15,7 +15,7 @@ Read the Stageshow references (stage-ui skill,
 | --- | --- |
 | `stagekit.js` | runtime: stage, cursor, timeline, director, typing, keycaps, bars, window chrome, glass browser window, screenshot layers, lift |
 | `stagekit.css` | tokens (`--sk-*`), light and dark, and every small part |
-| `look-designlayer.css` | Design Layer editor, dark (`.look-designlayer`) |
+| `look-dezzi.css` | Dezzi editor, dark (`.look-dezzi`) |
 | `look-appbuilder.css` | App builder, Luminous light (`.look-appbuilder`) |
 | `specimen.html` | every part in both looks at 1:1 |
 | `preview.html` | `?stage=<name>` loads `./<name>.js` and drives it |
@@ -75,7 +75,7 @@ import { createStage, director, windowChrome, bar, bars, keycaps } from "./stage
 export const meta = { /* as above */ }
 
 export function mount(root) {
-  const stage = createStage(root, meta, { className: "look-designlayer my-stage" })
+  const stage = createStage(root, meta, { className: "look-dezzi my-stage" })
   let ui = {}
 
   // Build the DOM for a layout. Called on mount and when wide <-> compact switches.
@@ -288,7 +288,7 @@ the screenshot to where it reads, then the gesture happens on it.
    layers. Resolve URLs from your module: `new URL("../assets/shots/x.webp", import.meta.url).href`.
 4. Build the beat's unit at 1:1, absolutely positioned in `stage.scene` (not
    in the body, which clips). Its natural size is its real product size: 13 px
-   text for App builder, 12 px for Design Layer.
+   text for App builder, 12 px for Dezzi.
 5. `lift(unit, { from: layers.rect(region), to: fitRect(size, from, bounds), signal: a.signal })`,
    with `wash(win.body, 0.3)` at the same moment.
 6. The gesture (cursor, typing) on the lifted unit.
@@ -332,7 +332,7 @@ omnibox's site glyph, `"tune"` (current Chrome) or `"lock"`. `theme` sets
 Glass tokens (set by the theme, overridable by a look): `--sk-glass-bar`,
 `--sk-glass-omni`, `--sk-glass-tab` (three steps, each more opaque),
 `--sk-glass-rim`, `--sk-glass-blur`, `--sk-field-a`, `--sk-field-b`,
-`--sk-field-dot`, `--sk-wash`. Design Layer: field `#07080c` → `#101424`,
+`--sk-field-dot`, `--sk-wash`. Dezzi: field `#07080c` → `#101424`,
 dark glass. App builder: field `#eef4fa` → `#f7f8fb`, light glass.
 
 ### `shots(body, { width, height, list })` → `{ show(id, { instant, ms = 320 }), rect(r), el, current }`
@@ -384,7 +384,7 @@ Snap a unit to a scene-px rect with no motion.
 
 ## Looks
 
-- **Design Layer**: `className: "look-designlayer"`, `theme: "dark"`. 12 px
+- **Dezzi**: `className: "look-dezzi"`, `theme: "dark"`. 12 px
   text, 24 px rows, surface `#171717`, indigo accent `#798cff`, primary fill
   `#4a5df9`. Extra tokens: `--sk-component` (`#c09aeb`, component layers),
   `--sk-guide` (`#f14445`, measure guides), `--sk-tab-selected`.
@@ -398,7 +398,7 @@ Snap a unit to a scene-px rect with no motion.
 
 Do not draw icons. Use the product's own set:
 
-- **Design Layer**: the editor's sprite, `../assets/icons.svg` (ids like
+- **Dezzi**: the editor's sprite, `../assets/icons.svg` (ids like
   `i-Eye`, `i-Lock`, `i-Component`, `i-Type`, `i-Search`, `i-Trash`,
   `i-Pencil`, `i-MessageSquare`; list them with
   `grep -o 'id="[^"]*"' assets/icons.svg`). Resolve the URL from your module
