@@ -343,7 +343,7 @@ function landingTable(rules) {
     "colors.pill-active": oklabMixAsHex(rules, "button.token:active", "--pill"),
     "colors.sticker-ground-top": () => gradientStop(cssValue(rules, "span.token-art", "background"), 0),
     "colors.sticker-ground": () => gradientStop(cssValue(rules, "span.token-art", "background"), 1),
-    "colors.sticker-glyph": rule("span.token-art", "color"),
+    "colors.sticker-glyph": () => resolveVars(rules, cssValue(rules, "span.token-art", "color")),
     "colors.nav-frost": rule(".nav::before", "background"),
     // Typography: display sizes hold the clamp's maximum (Known Gaps).
     "typography.display.fontFamily": family("h1"),

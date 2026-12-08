@@ -225,7 +225,7 @@
   flex: none;
   border-radius: 50%;
   background: var(--sk-accent-fill);
-  color: #fff;
+  color: var(--sk-on-accent);
   font-size: 10px;
   font-weight: 600;
   line-height: 1;
@@ -362,7 +362,7 @@
 .ag .ag-send { width: 109px; padding: 0; }
 .ag .ag-send[data-state="none"] { width: 129px; }
 .ag .ag-send > span { grid-area: 1 / 1; transition: opacity 150ms cubic-bezier(0.4, 0, 0.2, 1); }
-.ag .ag-send[data-state="ready"] { background: var(--sk-accent-fill); color: #fff; }
+.ag .ag-send[data-state="ready"] { background: var(--sk-accent-fill); color: var(--sk-on-accent); }
 .ag .ag-send[data-state="ready"] .s-none,
 .ag .ag-send[data-state="none"] .s-ready { opacity: 0; }
 .ag .ag-send[data-state="none"] { color: var(--sk-text-faint); }

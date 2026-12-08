@@ -69,7 +69,7 @@
       <div class="hero-track" data-hero>
         <div class="hero-stage">
           <div class="wrap hero-copy" data-hero-copy>
-            <h1 id="hero-title">Bring <span class="token"><img class="token-art" src="assets/brand/icon-192.png" width="32" height="32" alt="">Dezzi</span> to<br class="br-lg"> your<br class="br-sm"> <button class="token" type="button" data-token aria-describedby="token-hint"><span class="token-art" aria-hidden="true"><svg class="icon" width="20" height="20"><use href="assets/icons.svg#i-Sparkles"/></svg></span><span class="token-words"><span class="token-word">vibe-coded</span></span></button> apps.</h1>
+            <h1 id="hero-title">Bring <span class="token"><span class="token-art token-art-brand" aria-hidden="true"><span class="avatar" data-avatar="hero-pill" data-form="point" data-mood="idle" data-size="38" data-size-sm="22" aria-hidden="true"><img src="assets/brand/mark.svg" width="32" height="32" alt=""></span></span>Dezzi</span> to<br class="br-lg"> your<br class="br-sm"> <button class="token" type="button" data-token aria-describedby="token-hint"><span class="token-art" aria-hidden="true"><svg class="icon" width="20" height="20"><use href="assets/icons.svg#i-Sparkles"/></svg></span><span class="token-words"><span class="token-word">vibe-coded</span></span></button> apps.</h1>
             <p class="visually-hidden" id="token-hint">Select it for another kind of app.</p>
           </div>
 
@@ -236,7 +236,7 @@
         <header class="section-head" data-reveal>
           <h2 id="mac-title">Dezzi in your Dock. <span class="dim">A tab for every app.</span></h2>
         </header>
-        <div class="mac-window" data-hug-target data-rise role="img" aria-label="The Dezzi Mac app: a tab for each app being edited, and the app chooser with your running apps, a recent app that is not running now, your archived apps and the coding agents on this Mac. The More menu of the recent app, marketing-site, is open: Start server, Rename app, Archive branch, Harness commands…">
+        <div class="mac-window" data-hug-target role="img" aria-label="The Dezzi Mac app: a tab for each app being edited, and the app chooser with your running apps, a recent app that is not running now, your archived apps and the coding agents on this Mac. The More menu of the recent app, marketing-site, is open: Start server, Rename app, Archive branch, Harness commands…">
           <div class="mac-view">
             <img class="mac-shot" src="assets/mac/mac-start-1280.webp" srcset="assets/mac/mac-start-1280.webp 1280w, assets/mac/mac-start-2048.webp 2048w" sizes="(max-width: 699.98px) calc(100vw - 40px), 960px" width="1024" height="816" alt="" loading="lazy" decoding="async">
             <div class="mac-bar">
@@ -246,7 +246,7 @@
             </div>
             <div class="mac-lift"><img class="mac-menu" src="assets/mac/menu-open.webp" width="512" height="428" alt="" loading="lazy" decoding="async"></div>
           </div>
-          <span class="avatar" data-avatar="mac" data-form="point" data-mood="greet" data-size="360" data-size-sm="200" data-hug="behind" data-at="0.5" data-show="0.835" data-enter="manual" data-press="greet" aria-hidden="true"></span>
+          <span class="avatar" data-avatar="mac" data-form="point" data-mood="greet" data-size="360" data-size-sm="200" data-hug="behind" data-at="0.5" data-show="0.835" data-enter="none" data-press="greet" aria-hidden="true"></span>
         </div>
       </div>
     </section>
@@ -274,7 +274,7 @@
           <section class="path" aria-labelledby="path-browser">
             <div class="path-scene scene-browser" data-arrive aria-hidden="true">
               <div class="mini-window">
-                <div class="mini-tabs"><i></i><i></i><i></i><span class="mini-tab"><img src="assets/brand/mark.svg" width="12" height="12" alt="">localhost:3000</span></div>
+                <div class="mini-tabs"><i></i><i></i><i></i><span class="mini-tab"><span class="avatar mini-tab-avatar" data-avatar="start-tab" data-form="point" data-mood="idle" data-size="14" data-size-sm="14" aria-hidden="true"><img src="assets/brand/mark.svg" width="12" height="12" alt=""></span>localhost:3000</span></div>
                 <div class="mini-canvas"><span>Your app</span></div>
               </div>
             </div>
@@ -293,7 +293,7 @@
               <div class="mini-dock">
                 <img class="dock-icon" src="assets/dock/figma.svg" width="52" height="52" alt="">
                 <img class="dock-icon" src="assets/dock/sketch.svg" width="52" height="52" alt="">
-                <span class="dock-icon dock-app"><img src="assets/brand/icon-192.png" width="52" height="52" alt=""><i class="dock-dot"></i></span>
+                <span class="dock-icon dock-app"><span class="dock-tile"><span class="avatar" data-avatar="start-dock" data-form="point" data-mood="idle" data-size="36" data-size-sm="36" aria-hidden="true"><img src="assets/brand/icon-192.png" width="52" height="52" alt=""></span></span><i class="dock-dot"></i></span>
                 <img class="dock-icon" src="assets/dock/terminal.svg" width="52" height="52" alt="">
               </div>
             </div>
@@ -350,7 +350,34 @@
     </section>
   </main>
 
-  <footer class="footer" id="footer" data-hug-target>
+  <footer class="footer" id="footer">
+    <div class="footer-stage" data-hug-target>
+      <form class="tweak" data-tweak aria-labelledby="tweak-title">
+        <p class="tweak-title" id="tweak-title">Try it on this page</p>
+        <div class="tweak-field">
+          <span class="tweak-label"><span id="wheel-label">Color</span><output aria-hidden="true">Indigo</output></span>
+          <div class="wheel" data-wheel>
+            <div class="wheel-window"></div>
+            <span class="wheel-frame" aria-hidden="true"></span>
+            <input type="range" min="0" max="7" step="1" value="0" aria-labelledby="wheel-label" aria-valuetext="Indigo">
+          </div>
+        </div>
+        <label class="tweak-field"><span class="tweak-label">Size <output aria-hidden="true">880</output></span><span class="tweak-track"><span class="tweak-fill"></span><span class="tweak-ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="tweak-thumb"></span><input type="range" name="size" aria-label="Size" min="480" max="960" step="10" value="880"></span></label>
+        <div class="tweak-field">
+          <span class="tweak-label"><span id="mood-label">Mood</span><output aria-hidden="true">Idle</output></span>
+          <div class="moods" role="radiogroup" aria-labelledby="mood-label">
+            <label class="mood"><input type="radio" name="mood" value="idle" aria-label="Idle" checked><span class="avatar" data-avatar="pick-idle" data-mood="idle" data-size="32" data-size-sm="32" data-still aria-hidden="true"></span></label>
+            <label class="mood"><input type="radio" name="mood" value="happy" aria-label="Happy"><span class="avatar" data-avatar="pick-happy" data-mood="happy" data-size="32" data-size-sm="32" data-still aria-hidden="true"></span></label>
+            <label class="mood"><input type="radio" name="mood" value="think" aria-label="Think"><span class="avatar" data-avatar="pick-think" data-mood="think" data-size="32" data-size-sm="32" data-still aria-hidden="true"></span></label>
+            <label class="mood"><input type="radio" name="mood" value="wink" aria-label="Wink"><span class="avatar" data-avatar="pick-wink" data-mood="wink" data-size="32" data-size-sm="32" data-still aria-hidden="true"></span></label>
+            <label class="mood"><input type="radio" name="mood" value="oops" aria-label="Oops"><span class="avatar" data-avatar="pick-oops" data-mood="oops" data-size="32" data-size-sm="32" data-still aria-hidden="true"></span></label>
+            <label class="mood"><input type="radio" name="mood" value="sleep" aria-label="Sleep"><span class="avatar" data-avatar="pick-sleep" data-mood="sleep" data-size="32" data-size-sm="32" data-still aria-hidden="true"></span></label>
+          </div>
+        </div>
+      </form>
+      <div class="footer-sel" data-sel aria-hidden="true"><span class="footer-sel-tag">Avatar</span><i></i><i></i><i></i><i></i></div>
+      <span class="avatar footer-giant" data-avatar="footer" data-form="point" data-mood="idle" data-size="880" data-size-sm="440" data-hug="rise" data-show="0.63" data-show-sm="0.7" aria-hidden="true"></span>
+    </div>
     <div class="footer-band">
       <div class="footer-lead">
         <a class="brand footer-brand" href="#top" aria-label="Dezzi, back to top">
@@ -394,31 +421,6 @@
         </div>
       </nav>
     </div>
-    <form class="tweak" data-tweak aria-labelledby="tweak-title">
-      <p class="tweak-title" id="tweak-title">Try it on this page</p>
-      <div class="tweak-field">
-        <span class="tweak-label"><span id="wheel-label">Color</span><output aria-hidden="true">Indigo</output></span>
-        <div class="wheel" data-wheel>
-          <div class="wheel-window"></div>
-          <span class="wheel-frame" aria-hidden="true"></span>
-          <input type="range" min="0" max="7" step="1" value="0" aria-labelledby="wheel-label" aria-valuetext="Indigo">
-        </div>
-      </div>
-      <label class="tweak-field"><span class="tweak-label">Size <output aria-hidden="true">880</output></span><span class="tweak-track"><span class="tweak-fill"></span><span class="tweak-ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="tweak-thumb"></span><input type="range" name="size" aria-label="Size" min="480" max="960" step="10" value="880"></span></label>
-      <div class="tweak-field">
-        <span class="tweak-label"><span id="mood-label">Mood</span><output aria-hidden="true">Idle</output></span>
-        <div class="moods" role="radiogroup" aria-labelledby="mood-label">
-          <label class="mood"><input type="radio" name="mood" value="idle" aria-label="Idle" checked><span class="avatar" data-avatar="pick-idle" data-mood="idle" data-size="32" data-size-sm="32" data-still aria-hidden="true"></span></label>
-          <label class="mood"><input type="radio" name="mood" value="happy" aria-label="Happy"><span class="avatar" data-avatar="pick-happy" data-mood="happy" data-size="32" data-size-sm="32" data-still aria-hidden="true"></span></label>
-          <label class="mood"><input type="radio" name="mood" value="think" aria-label="Think"><span class="avatar" data-avatar="pick-think" data-mood="think" data-size="32" data-size-sm="32" data-still aria-hidden="true"></span></label>
-          <label class="mood"><input type="radio" name="mood" value="wink" aria-label="Wink"><span class="avatar" data-avatar="pick-wink" data-mood="wink" data-size="32" data-size-sm="32" data-still aria-hidden="true"></span></label>
-          <label class="mood"><input type="radio" name="mood" value="oops" aria-label="Oops"><span class="avatar" data-avatar="pick-oops" data-mood="oops" data-size="32" data-size-sm="32" data-still aria-hidden="true"></span></label>
-          <label class="mood"><input type="radio" name="mood" value="sleep" aria-label="Sleep"><span class="avatar" data-avatar="pick-sleep" data-mood="sleep" data-size="32" data-size-sm="32" data-still aria-hidden="true"></span></label>
-        </div>
-      </div>
-    </form>
-    <div class="footer-sel" data-sel aria-hidden="true"><span class="footer-sel-tag">Avatar</span><i></i><i></i><i></i><i></i></div>
-    <span class="avatar footer-giant" data-avatar="footer" data-form="point" data-mood="idle" data-size="880" data-size-sm="440" data-hug="rise" data-show="0.63" data-show-sm="0.7" aria-hidden="true"></span>
   </footer>
 
   <!-- The editor's toolbar, drawn at its real size (1px = 1 CSS px of the

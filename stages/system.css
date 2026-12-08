@@ -308,9 +308,9 @@
 
 .st-sys .btn[data-press] { background: #363636; }
 .st-sys .btn.primary,
-.st-sys .btn.run[data-primary] { background: var(--sk-accent-fill); color: #fff; }
+.st-sys .btn.run[data-primary] { background: var(--sk-accent-fill); color: var(--sk-on-accent); }
 .st-sys .btn.primary[data-press],
-.st-sys .btn.run[data-primary][data-press] { background: #3d4fe0; }
+.st-sys .btn.run[data-primary][data-press] { background: color-mix(in srgb, var(--sk-accent-fill) 86%, #000); }
 .st-sys .btn[data-disabled] { opacity: 0.45; }
 
 .st-sys .disc { display: flex; align-items: center; gap: 5px; height: 20px; margin-top: 10px; color: rgb(255 255 255 / 0.75); }

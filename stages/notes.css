@@ -53,7 +53,7 @@
   place-items: center;
   border-radius: 50%;
   background: var(--sk-accent-fill);
-  color: #fff;
+  color: var(--sk-on-accent);
   font-family: "Inter Stage", var(--sk-font);
   font-weight: 600;
   line-height: 1;
@@ -70,7 +70,7 @@
   border-radius: 50%;
   background: var(--sk-accent-fill);
   box-shadow: 0 0 0 0.09em #fff, 0 0.1em 0.35em rgb(0 0 0 / 0.22);
-  color: #fff;
+  color: var(--sk-on-accent);
   font: 500 1em / 1 var(--sk-font);
   font-variant-numeric: tabular-nums;
   opacity: 0;
@@ -237,7 +237,7 @@
   height: 16px;
   border-radius: 50%;
   background: var(--sk-accent-fill);
-  color: #fff;
+  color: var(--sk-on-accent);
   font-size: 10px;
   font-weight: 600;
   line-height: 1;

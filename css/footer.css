@@ -1,30 +1,38 @@
 /* ---------- Footer ----------
-   The last screen: a top band (brand, promise, button, links) over the giant
-   avatar rising out of the bottom edge, selected like a layer, with the
-   inspector that restyles it. js/footer.js places the frame and the panel;
-   stacked (1000px and under) it sets --giant-room, the bottom edge to the
-   frame's tag plus 24px. */
+   The giant avatar stage (.footer-stage) rises from behind the bottom menu
+   (.footer-band) with scroll parallax: the avatar drifts slower in the back,
+   the inspector floats in the middle, and the menu glides up in front on the
+   very bottom edge. Stacked (1000px and under), js/footer.js sets --giant-room
+   below the inspector. */
 
 #footer {
   --giant-room: 0px;
   position: relative;
   display: flex;
   flex-direction: column;
-  min-height: max(100vh, 860px);
-  padding-bottom: var(--giant-room);
+  min-height: max(100vh, 900px);
+  overflow: clip;
+  background: var(--bg);
   color: var(--text-2);
+}
+
+.footer-stage {
+  position: relative;
+  z-index: 1;
+  flex: 1 0 auto;
+  min-height: 600px;
 }
 
 .footer-band {
   position: relative;
-  z-index: 3;
+  z-index: 5;
   display: grid;
   grid-template-columns: 1fr 1.1fr;
   gap: 40px;
   width: 100%;
-  max-width: calc(var(--wrap) + 2 * var(--gutter));
-  margin: 0 auto;
-  padding: 88px var(--gutter) 0;
+  padding: 34px max(var(--gutter), calc((100% - var(--wrap)) / 2)) 38px;
+  border-top: 1px solid var(--line);
+  background: var(--bg);
 }
 
 .footer-brand {
@@ -45,24 +53,24 @@
 }
 
 .footer-promise {
-  margin-top: 24px;
+  margin-top: 18px;
   color: var(--text);
   font: 600 20px/1.3 var(--display);
   letter-spacing: -0.015em;
 }
 
 .footer-line {
-  margin-top: 8px;
+  margin-top: 6px;
   font-size: 15px;
   line-height: 1.55;
 }
 
 .footer-gh {
-  margin-top: 22px;
+  margin-top: 18px;
 }
 
 .footer-small {
-  margin-top: 20px;
+  margin-top: 16px;
   color: var(--text-3);
   font-size: 13px;
   line-height: 1.7;
@@ -172,7 +180,7 @@
 .tweak {
   position: absolute;
   z-index: 4;
-  top: 450px;
+  top: 160px;
   right: 32px;
   display: grid;
   gap: 12px;
@@ -188,6 +196,7 @@
   font-size: 13px;
 }
 
+html:not(.js) .footer-stage,
 html:not(.js) .tweak,
 html:not(.js) .footer-sel {
   display: none;
@@ -195,7 +204,6 @@ html:not(.js) .footer-sel {
 
 html:not(.js) #footer {
   min-height: 0;
-  padding-bottom: 88px;
 }
 
 .tweak-title {
@@ -406,15 +414,23 @@ html:not(.js) #footer {
 .mood [data-avatar="pick-oops"] { translate: -2px 3px; }
 .mood [data-avatar="pick-sleep"] { translate: -5.5px -1px; }
 
-/* At 1000px and under the band stacks on one left edge, and there is no room
-   beside the giant's eyes: the inspector sits above its tag. */
+/* At 1000px and under the inspector sits above the giant's tag, and the menu
+   stays stacked at the very bottom. */
 @media (max-width: 1000px) {
   #footer {
-    --giant-room: 600px;
+    --giant-room: 620px;
+    min-height: 0;
+  }
+
+  .footer-stage {
+    min-height: 0;
+    padding: 56px var(--gutter) var(--giant-room);
   }
 
   .footer-band {
     grid-template-columns: 1fr;
+    padding-top: 48px;
+    padding-bottom: 52px;
   }
 
   .footer-cols {
@@ -425,18 +441,23 @@ html:not(.js) #footer {
     position: relative;
     top: auto;
     right: auto;
-    margin: 56px auto 0;
+    margin: 0 auto;
   }
 }
 
 @media (max-width: 699.98px) {
   #footer {
-    --giant-room: 344px;
+    --giant-room: 380px;
+  }
+
+  .footer-stage {
+    padding-top: 44px;
   }
 
   .footer-band {
-    gap: 48px;
-    padding-top: 96px;
+    gap: 40px;
+    padding-top: 44px;
+    padding-bottom: 48px;
   }
 
   .footer-promise {

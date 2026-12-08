@@ -25,11 +25,11 @@
   --sk-text-faint: rgba(255, 255, 255, 0.62);                    /* ink-disabled */
   --sk-icon: rgba(255, 255, 255, 0.75);
   --sk-icon-faint: rgba(255, 255, 255, 0.5);
-  --sk-accent: #798cff;                                           /* primary: strokes, focus */
-  --sk-accent-soft: color-mix(in srgb, #798cff 18%, transparent); /* selection */
-  --sk-accent-text: #90a3ff;                                      /* primary-text */
-  --sk-accent-fill: #4a5df9;                                      /* primary-fill */
-  --sk-on-accent: #ffffff;
+  --sk-accent: var(--accent, #798cff);                                           /* primary: strokes, focus */
+  --sk-accent-soft: color-mix(in srgb, var(--accent, #798cff) 18%, transparent); /* selection */
+  --sk-accent-text: var(--accent-text, #90a3ff);                                 /* primary-text */
+  --sk-accent-fill: var(--accent-fill, #4a5df9);                                 /* primary-fill */
+  --sk-on-accent: var(--accent-on, #ffffff);
   --sk-success: #72b875;
   --sk-success-soft: color-mix(in srgb, #72b875 16%, transparent);
   --sk-danger: #ff6467;
@@ -80,8 +80,8 @@
   --sk-field-a: #090a12;
   --sk-field-b: #151a33;
   --sk-field-dot: rgb(150 165 255 / 0.14);
-  --sk-field-glow: rgb(121 140 255 / 0.42);
-  --sk-field-glow-2: rgb(74 93 249 / 0.26);
+  --sk-field-glow: color-mix(in srgb, var(--accent, #798cff) 42%, transparent);
+  --sk-field-glow-2: color-mix(in srgb, var(--accent-fill, #4a5df9) 26%, transparent);
   --sk-glass-bar: rgb(30 30 32 / 0.55);
   --sk-glass-omni: rgb(30 30 32 / 0.7);
   --sk-glass-tab: rgb(30 30 32 / 0.85);
