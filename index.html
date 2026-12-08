@@ -4,29 +4,46 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dezzi — Edit your running app like Figma</title>
-  <meta name="description" content="Edit your running React, Angular or HTML app like a Figma file, sketch notes with source locations, or let Dezzi drive your coding agent. Open source.">
+  <meta name="description" content="Edit your running React, Angular or HTML app like a Figma file, or leave notes on it. Dezzi starts your coding agent, and it puts every change in your code. Open source, with a Mac app.">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#0a0a0b">
+  <meta name="theme-color" content="#000">
   <link rel="canonical" href="https://phil8-li.github.io/dezzi-landing-page/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Dezzi">
   <meta property="og:title" content="Dezzi — Edit your running app like Figma">
-  <meta property="og:description" content="Edit your running React, Angular or HTML app like a Figma file, sketch notes with source locations, or let Dezzi drive your coding agent. Open source.">
+  <meta property="og:description" content="Edit your running React, Angular or HTML app like a Figma file, or leave notes on it. Dezzi starts your coding agent, and it puts every change in your code. Open source, with a Mac app.">
   <meta property="og:url" content="https://phil8-li.github.io/dezzi-landing-page/">
   <meta property="og:image" content="https://phil8-li.github.io/dezzi-landing-page/assets/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="The Dezzi editor open on a running web app, with an element selected, the inspector showing its layout and type, and the avatar toolbar along the bottom.">
+  <meta property="og:image:alt" content="The headline “Bring Dezzi to your vibe-coded apps.” over the Dezzi editor on a demo app: the app’s headline selected, Layers on the left, the Design tab’s Spacing box on the right, and the furry indigo Dezzi avatar holding the app’s top edge.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Dezzi — Edit your running app like Figma">
-  <meta name="twitter:description" content="Edit your running React, Angular or HTML app like a Figma file, sketch notes with source locations, or let Dezzi drive your coding agent. Open source.">
+  <meta name="twitter:description" content="Edit your running React, Angular or HTML app like a Figma file, or leave notes on it. Dezzi starts your coding agent, and it puts every change in your code. Open source, with a Mac app.">
+  <meta name="twitter:image" content="https://phil8-li.github.io/dezzi-landing-page/assets/og.jpg">
+  <meta name="twitter:image:alt" content="The headline “Bring Dezzi to your vibe-coded apps.” over the Dezzi editor on a demo app: the app’s headline selected, Layers on the left, the Design tab’s Spacing box on the right, and the furry indigo Dezzi avatar holding the app’s top edge.">
   <link rel="icon" href="assets/brand/mark.svg" type="image/svg+xml">
   <link rel="icon" href="assets/brand/icon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="assets/brand/icon-192.png">
   <link rel="preload" href="assets/fonts/InterVariable-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="css/top.css">
+  <link rel="stylesheet" href="css/edit.css">
+  <link rel="stylesheet" href="css/system.css">
+  <link rel="stylesheet" href="css/canvas.css">
+  <link rel="stylesheet" href="css/notes.css">
+  <link rel="stylesheet" href="css/agent.css">
+  <link rel="stylesheet" href="css/mac.css">
+  <link rel="stylesheet" href="css/private.css">
+  <link rel="stylesheet" href="css/start.css">
+  <link rel="stylesheet" href="css/contribute.css">
+  <link rel="stylesheet" href="css/footer.css">
   <script>document.documentElement.classList.add("js")</script>
   <script type="module" src="main.js"></script>
+  <!-- The avatar kit: the hero's avatar needs it at once, so it is fetched early. -->
+  <link rel="modulepreload" href="avatar/runtime.js">
+  <link rel="modulepreload" href="avatar/draw.js">
+  <link rel="modulepreload" href="avatar/generator.js">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -34,8 +51,8 @@
   <header class="nav" data-nav>
     <div class="nav-inner">
       <a class="brand" href="#top" aria-label="Dezzi home">
-        <img src="assets/brand/mark.svg" width="24" height="24" alt="">
-        <span>Dezzi</span>
+        <span class="avatar brand-avatar" data-avatar="brand" data-form="point" data-mood="idle" data-size="24" data-size-sm="24" aria-hidden="true"><img src="assets/brand/mark.svg" width="24" height="24" alt=""></span>
+        <span class="brand-name">Dezzi</span>
       </a>
       <a class="nav-start" href="#start">Get started</a>
       <a class="btn btn-primary nav-gh" href="https://github.com/phil8-li/dezzi" target="_blank" rel="noopener" aria-label="GitHub">
@@ -62,14 +79,15 @@
               <div class="frame frame-hero plane-app" data-glow>
                 <div class="frame-view">
                   <div class="frame-zoom" data-hero-zoom>
-                    <div class="strip strip-center" data-strip="center"><img data-shot="hero" src="assets/shots/midday/hero-1280.webp" srcset="assets/shots/midday/hero-1280.webp 1280w, assets/shots/midday/hero-2400.webp 2400w" sizes="(min-width: 1200px) 1120px, 94vw" width="1600" height="1000" decoding="async" alt="Dezzi open on a running app: the Layers panel on the left, the selected element outlined on the page, the inspector on the right, and the toolbar along the bottom."></div>
+                    <div class="strip strip-center" data-strip="center"><img src="assets/shots/dezzi/edit-base-1280.webp" srcset="assets/shots/dezzi/edit-base-1280.webp 1280w, assets/shots/dezzi/edit-base-2400.webp 2400w" sizes="(min-width: 1200px) 1120px, 94vw" width="1600" height="1000" decoding="async" alt="Dezzi open on a running app: Layers on the left, the selected headline outlined on the page, the Design tab with its Spacing box on the right, and the toolbar along the bottom."><i class="tb-patch" data-tb-patch aria-hidden="true"></i></div>
                   </div>
                 </div>
+                <i class="hero-edge" data-edge="l" aria-hidden="true"></i><i class="hero-edge" data-edge="r" aria-hidden="true"></i><i class="hero-edge" data-edge="at" aria-hidden="true"></i>
               </div>
               <!-- Middle plane: Dezzi's panels, on a sheet of glass. -->
               <div class="plane plane-chrome" data-plane-chrome aria-hidden="true">
-                <div class="strip strip-left" data-strip="left"><img data-shot="hero" src="assets/shots/midday/hero-1280.webp" srcset="assets/shots/midday/hero-1280.webp 1280w, assets/shots/midday/hero-2400.webp 2400w" sizes="(min-width: 1200px) 1120px, 94vw" width="1600" height="1000" decoding="async" alt=""></div>
-                <div class="strip strip-right" data-strip="right"><img data-shot="hero" src="assets/shots/midday/hero-1280.webp" srcset="assets/shots/midday/hero-1280.webp 1280w, assets/shots/midday/hero-2400.webp 2400w" sizes="(min-width: 1200px) 1120px, 94vw" width="1600" height="1000" decoding="async" alt=""></div>
+                <div class="strip strip-left" data-strip="left"><img src="assets/shots/dezzi/edit-base-1280.webp" srcset="assets/shots/dezzi/edit-base-1280.webp 1280w, assets/shots/dezzi/edit-base-2400.webp 2400w" sizes="(min-width: 1200px) 1120px, 94vw" width="1600" height="1000" decoding="async" alt=""></div>
+                <div class="strip strip-right" data-strip="right"><img src="assets/shots/dezzi/edit-base-1280.webp" srcset="assets/shots/dezzi/edit-base-1280.webp 1280w, assets/shots/dezzi/edit-base-2400.webp 2400w" sizes="(min-width: 1200px) 1120px, 94vw" width="1600" height="1000" decoding="async" alt=""></div>
               </div>
               <!-- Top plane: the toolbar, which lands last. -->
               <div class="plane plane-tools" data-plane-tools aria-hidden="true">
@@ -77,6 +95,7 @@
               </div>
             </div>
           </div>
+          <span class="avatar" data-avatar="hero" data-form="point" data-mood="idle" data-size="224" data-size-sm="132" data-hug="hold" data-at="0.5" data-enter="manual" aria-hidden="true"></span>
         </div>
       </div>
     </section>
@@ -89,18 +108,19 @@
               <h2 id="edit-title">Design like Figma. <span class="dim">On the real thing.</span></h2>
             </header>
             <div class="switcher" data-switcher>
-              <div class="switcher-tabs" role="tablist" aria-label="Editing tools" data-weights="1 2 1 1.5">
+              <div class="switcher-tabs" role="tablist" aria-label="Editing tools" data-weights="1.5 1.5 1 1">
                 <span class="switcher-pill" aria-hidden="true"></span>
                 <button type="button" role="tab" id="edit-tab-text" aria-selected="true" aria-controls="edit-view">Direct edit</button>
-                <button type="button" role="tab" id="edit-tab-align" aria-selected="false" aria-controls="edit-view" tabindex="-1">Align</button>
-                <button type="button" role="tab" id="edit-tab-measure" aria-selected="false" aria-controls="edit-view" tabindex="-1">Measure</button>
+                <button type="button" role="tab" id="edit-tab-spacing" aria-selected="false" aria-controls="edit-view" tabindex="-1">Spacing</button>
+                <button type="button" role="tab" id="edit-tab-color" aria-selected="false" aria-controls="edit-view" tabindex="-1">Color</button>
                 <button type="button" role="tab" id="edit-tab-rulers" aria-selected="false" aria-controls="edit-view" tabindex="-1">Rulers</button>
               </div>
-              <div class="frame switcher-frame" data-glow>
+              <div class="frame switcher-frame" data-glow data-hug-target>
                 <div class="frame-view" id="edit-view" role="tabpanel" aria-labelledby="edit-tab-text" tabindex="-1">
-                  <img class="stage-poster" src="assets/shots/stages/edit-poster.webp" width="1120" height="700" alt="Dezzi editing a running app: the headline retyped in place, three cards aligned, the gap to the button measured, and rulers with snap guides framing the page." loading="lazy" decoding="async">
-                  <div class="stage" data-stage="edit" role="img" aria-label="Dezzi editing a running app: the headline retyped in place, three cards aligned, the gap to the button measured, and rulers with snap guides framing the page."></div>
+                  <img class="stage-poster" src="assets/shots/stages/edit-poster.webp" width="1120" height="700" alt="Dezzi’s Spacing box with the headline’s bottom padding bound to the md token, and note 1 on the page." loading="lazy" decoding="async">
+                  <div class="stage" data-stage="edit" role="img" aria-label="Dezzi editing a running app: the headline retyped in place, padding set to a spacing token in the Spacing box, a color picked from the app’s tokens, and rulers with a guide pulled from the top ruler and the gap under the headline measured."></div>
                 </div>
+                <span class="avatar" data-avatar="edit" data-form="point" data-mood="idle" data-size="140" data-size-sm="132" data-hug="hold" data-at="0.74" data-at-sm="0.6" data-enter="none" aria-hidden="true"></span>
               </div>
             </div>
           </div>
@@ -122,11 +142,12 @@
                 <button type="button" role="tab" id="system-tab-tokens" aria-selected="false" aria-controls="system-view" tabindex="-1">Tokens</button>
                 <button type="button" role="tab" id="system-tab-audit" aria-selected="false" aria-controls="system-view" tabindex="-1">Audit</button>
               </div>
-              <div class="frame switcher-frame" data-glow>
+              <div class="frame switcher-frame" data-glow data-hug-target>
                 <div class="frame-view" id="system-view" role="tabpanel" aria-labelledby="system-tab-libraries" tabindex="-1">
-                  <img class="stage-poster" src="assets/shots/stages/system-poster.webp" width="1120" height="700" alt="Dezzi's design system panel: the project's libraries, the app's own color tokens in the fill picker, and an audit that lists every off-system value." loading="lazy" decoding="async">
-                  <div class="stage" data-stage="system" role="img" aria-label="Dezzi's design system panel: the project's libraries, the app's own color tokens in the fill picker, and an audit that lists every off-system value."></div>
+                  <img class="stage-poster" src="assets/shots/stages/system-poster.webp" width="1120" height="700" alt="The Design system tab’s DS lint audit: 144 issues, with the off-scale values listed beside the selected headline." loading="lazy" decoding="async">
+                  <div class="stage" data-stage="system" role="img" aria-label="Dezzi's design system tools: the project's libraries, a typed value matched to a spacing token and bound in two presses, and an audit of every off-system value."></div>
                 </div>
+                <span class="avatar" data-avatar="system" data-mood="calm" data-size="132" data-size-sm="96" data-hug="peek" data-at="0.1" data-at-sm="0.14" aria-hidden="true"></span>
               </div>
             </div>
           </div>
@@ -135,18 +156,46 @@
     </section>
 
     <section class="section section-pinned" id="canvas" aria-labelledby="canvas-title">
-      <div class="tabs-track" data-tabs data-stage-beats="2" data-stage-stretches="4">
+      <div class="tabs-track" data-tabs data-stage-beats="2" data-stage-stretches="2.5">
         <div class="tabs-stage">
           <div class="wrap">
             <header class="section-head">
               <h2 id="canvas-title">Every page on one board. <span class="dim">One click back to live.</span></h2>
             </header>
             <div class="switcher" data-switcher>
-              <div class="frame switcher-frame" data-glow>
+              <div class="frame switcher-frame" data-glow data-hug-target>
                 <div class="frame-view" id="canvas-view">
-                  <img class="stage-poster" src="assets/shots/stages/board-poster.webp" width="1120" height="700" alt="Canvas view: every page of the app on one board, then one page opened back to live." loading="lazy" decoding="async">
+                  <img class="stage-poster" src="assets/shots/stages/board-poster.webp" width="1120" height="700" alt="Canvas view: every page of the app as a tile on one board, with the current page marked Live." loading="lazy" decoding="async">
                   <div class="stage" data-stage="board" role="img" aria-label="Canvas view: every page of the app on one board, then one page opened back to live."></div>
                 </div>
+                <span class="avatar" data-avatar="canvas" data-mood="glance" data-size="128" data-size-sm="96" data-hug="perch" data-at="0.75" data-at-sm="0.64" data-look="-0.98,0.42" aria-hidden="true"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-pinned" id="notes" aria-labelledby="notes-title">
+      <div class="tabs-track" data-tabs>
+        <div class="tabs-stage">
+          <div class="wrap">
+            <header class="section-head">
+              <h2 id="notes-title">Point at it. <span class="dim">Leave a note.</span></h2>
+            </header>
+            <div class="switcher" data-switcher>
+              <div class="switcher-tabs" role="tablist" aria-label="Notes tools" data-weights="1.5 1 1">
+                <span class="switcher-pill" aria-hidden="true"></span>
+                <button type="button" role="tab" id="notes-tab-pin" aria-selected="true" aria-controls="notes-view">Pin</button>
+                <button type="button" role="tab" id="notes-tab-draw" aria-selected="false" aria-controls="notes-view" tabindex="-1">Draw</button>
+                <button type="button" role="tab" id="notes-tab-ask" aria-selected="false" aria-controls="notes-view" tabindex="-1">Ask agent</button>
+              </div>
+              <div class="frame switcher-frame" data-glow data-hug-target>
+                <div class="frame-view" id="notes-view" role="tabpanel" aria-labelledby="notes-tab-pin" tabindex="-1">
+                  <img class="stage-poster" src="assets/shots/stages/notes-poster.webp" width="1120" height="700" alt="Notes in Dezzi: a note pinned on the headline, a circle drawn on an open menu, and a ready-made request to the agent from the right-click menu." loading="lazy" decoding="async">
+                  <div class="stage" data-stage="notes" role="img" aria-label="Notes in Dezzi: a note pinned on the headline, a circle drawn on an open menu, and a ready-made request to the agent from the right-click menu."></div>
+                </div>
+                <span class="avatar" data-avatar="notes" data-form="talk" data-mood="note" data-size="120" data-size-sm="88" data-hug="tag" data-corner="bl" data-out="0.6" data-enter="manual" aria-hidden="true"></span>
               </div>
             </div>
           </div>
@@ -159,21 +208,22 @@
         <div class="tabs-stage">
           <div class="wrap">
             <header class="section-head">
-              <h2 id="agent-title">Iterate with your agent. <span class="dim">Point, compare, pick.</span></h2>
+              <h2 id="agent-title">Send it to your agent. <span class="dim">Every change lands in your code.</span></h2>
             </header>
             <div class="switcher" data-switcher>
-              <div class="switcher-tabs" role="tablist" aria-label="From a note to the finished change" data-weights="1.5 1 1 1.5">
+              <div class="switcher-tabs" role="tablist" aria-label="From a note to a change in your code" data-weights="1 1.5 1 1">
                 <span class="switcher-pill" aria-hidden="true"></span>
-                <button type="button" role="tab" id="agent-tab-point" aria-selected="true" aria-controls="agent-view">Point</button>
+                <button type="button" role="tab" id="agent-tab-connect" aria-selected="true" aria-controls="agent-view">Connect</button>
                 <button type="button" role="tab" id="agent-tab-send" aria-selected="false" aria-controls="agent-view" tabindex="-1">Send</button>
-                <button type="button" role="tab" id="agent-tab-compare" aria-selected="false" aria-controls="agent-view" tabindex="-1">Compare</button>
+                <button type="button" role="tab" id="agent-tab-review" aria-selected="false" aria-controls="agent-view" tabindex="-1">Review</button>
                 <button type="button" role="tab" id="agent-tab-pick" aria-selected="false" aria-controls="agent-view" tabindex="-1">Pick</button>
               </div>
-              <div class="frame switcher-frame" data-glow>
-                <div class="frame-view" id="agent-view" role="tabpanel" aria-labelledby="agent-tab-point" tabindex="-1">
-                  <img class="stage-poster" src="assets/shots/stages/agent-poster.webp" width="1120" height="700" alt="Working with a coding agent in Dezzi: sketched notes with source locations pinned on the page, sent over MCP or to a local agent, design options compared as switches, and one picked." loading="lazy" decoding="async">
-                  <div class="stage" data-stage="agent" role="img" aria-label="Working with a coding agent in Dezzi: sketched notes with source locations pinned on the page, sent over MCP or to a local agent, design options compared as switches, and one picked."></div>
+              <div class="frame switcher-frame" data-glow data-hug-target>
+                <div class="frame-view" id="agent-view" role="tabpanel" aria-labelledby="agent-tab-connect" tabindex="-1">
+                  <img class="stage-poster" src="assets/shots/stages/agent-poster.webp" width="1120" height="700" alt="Notes and edits lists Adapted, Done and Done, and the run card says Your agent · Done with Undo, above the two changed lines in startpage.tsx." loading="lazy" decoding="async">
+                  <div class="stage" data-stage="agent" role="img" aria-label="Working with your coding agent in Dezzi: connect an agent on your Mac, send three notes, allow the check it asks to run, review the changed lines with Undo at hand, and pick one of the agent's options."></div>
                 </div>
+                <span class="avatar" data-avatar="agent" data-mood="idle" data-size="112" data-size-sm="104" data-hug="hold" data-at="0.68" data-at-sm="0.6" aria-hidden="true"></span>
               </div>
             </div>
           </div>
@@ -181,15 +231,35 @@
       </div>
     </section>
 
+    <section class="section" id="mac" aria-labelledby="mac-title">
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <h2 id="mac-title">Dezzi in your Dock. <span class="dim">A tab for every app.</span></h2>
+        </header>
+        <div class="mac-window" data-hug-target data-rise role="img" aria-label="The Dezzi Mac app: a tab for each app being edited, and the app chooser with your running apps, a recent app that is not running now, your archived apps and the coding agents on this Mac. The More menu of the recent app, marketing-site, is open: Start server, Rename app, Archive branch, Harness commands…">
+          <div class="mac-view">
+            <img class="mac-shot" src="assets/mac/mac-start-1280.webp" srcset="assets/mac/mac-start-1280.webp 1280w, assets/mac/mac-start-2048.webp 2048w" sizes="(max-width: 699.98px) calc(100vw - 40px), 960px" width="1024" height="816" alt="" loading="lazy" decoding="async">
+            <div class="mac-bar">
+              <img src="assets/mac/mac-start-1280.webp" srcset="assets/mac/mac-start-1280.webp 1280w, assets/mac/mac-start-2048.webp 2048w" sizes="(max-width: 699.98px) calc(100vw - 40px), 960px" width="1024" height="816" alt="" loading="lazy" decoding="async">
+              <img src="assets/mac/mac-start-1280.webp" srcset="assets/mac/mac-start-1280.webp 1280w, assets/mac/mac-start-2048.webp 2048w" sizes="(max-width: 699.98px) calc(100vw - 40px), 960px" width="1024" height="816" alt="" loading="lazy" decoding="async">
+              <i></i><i></i><i></i>
+            </div>
+            <div class="mac-lift"><img class="mac-menu" src="assets/mac/menu-open.webp" width="512" height="428" alt="" loading="lazy" decoding="async"></div>
+          </div>
+          <span class="avatar" data-avatar="mac" data-form="point" data-mood="greet" data-size="360" data-size-sm="200" data-hug="behind" data-at="0.5" data-show="0.835" data-enter="manual" data-press="greet" aria-hidden="true"></span>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="private" aria-labelledby="private-title">
       <div class="wrap">
         <header class="section-head" data-reveal>
-          <h2 id="private-title">Your machine. <span class="dim">Nothing leaves it.</span></h2>
+          <h2 id="private-title">Your machine. <span class="dim">No account, no key.</span></h2>
         </header>
         <dl class="facts visual" data-rise>
           <div><dt data-type>127.0.0.1</dt><dd>Servers listen on loopback only.</dd></div>
           <div><dt data-count-from="3072" data-count-unit=" KB">0 KB</dt><dd>Editor code in your production build.</dd></div>
-          <div><dt>0</dt><dd>Accounts, API keys, analytics or model calls.</dd></div>
+          <div class="fact-zero" data-hug-target><dt>0</dt><dd>Accounts, API keys, analytics or model calls in Dezzi.<span class="avatar" data-avatar="private" data-mood="sleep" data-size="96" data-size-sm="72" data-hug="inside" aria-hidden="true"></span></dd></div>
           <div><dt>MIT</dt><dd>Open source, so every line is yours to read.</dd></div>
         </dl>
       </div>
@@ -198,7 +268,7 @@
     <section class="section" id="start" aria-labelledby="start-title">
       <div class="wrap">
         <header class="section-head" data-reveal>
-          <h2 id="start-title">Running in 2 minutes. <span class="dim">Browser or Mac.</span></h2>
+          <h2 id="start-title">Get it running. <span class="dim">Browser or Mac.</span></h2>
         </header>
         <div class="paths visual" data-reveal>
           <section class="path" aria-labelledby="path-browser">
@@ -218,7 +288,7 @@
               </button>
             </div>
           </section>
-          <section class="path" aria-labelledby="path-mac">
+          <section class="path" aria-labelledby="path-mac" data-hug-target>
             <div class="path-scene scene-mac" data-arrive aria-hidden="true">
               <div class="mini-dock">
                 <img class="dock-icon" src="assets/dock/figma.svg" width="52" height="52" alt="">
@@ -236,9 +306,11 @@
                 <svg class="icon icon-check" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#i-Check"/></svg>
               </button>
             </div>
+            <span class="avatar" data-avatar="start" data-mood="idle" data-look="-0.6,0.8" data-size="120" data-size-sm="88" data-hug="perch" data-corner="tr" aria-hidden="true"></span>
           </section>
         </div>
         <p class="paths-note">Needs Node 20.9+ and a React, Angular or HTML app. The Mac app runs in Chrome or Electron.</p>
+        <p class="paths-note">Or let your coding agent set it up: copy the <a href="https://github.com/phil8-li/dezzi#with-an-ai-agent" target="_blank" rel="noopener">setup prompt</a> from the README.</p>
       </div>
     </section>
 
@@ -249,18 +321,19 @@
         </header>
         <ol class="ways visual" data-reveal>
           <li>
-            <a class="way" href="https://github.com/phil8-li/dezzi/issues/new?template=bug_report.yml" target="_blank" rel="noopener">
+            <a class="way" href="https://github.com/phil8-li/dezzi/issues/new?template=bug_report.yml" data-hug-target target="_blank" rel="noopener">
               <span class="way-pin" aria-hidden="true">1</span>
               <h3>Report a bug</h3>
-              <p>What you did and what happened. About 2 minutes.</p>
+              <p>What you did and what happened. About 2&nbsp;minutes.</p>
               <span class="way-cta">Open a bug report<svg class="icon" width="14" height="14" aria-hidden="true"><use href="assets/icons.svg#i-ArrowRight"/></svg></span>
+              <span class="avatar" data-avatar="contribute" data-mood="oops" data-size="120" data-size-sm="88" data-hug="peek" data-at="0.74" data-enter="pop" aria-hidden="true"></span>
             </a>
           </li>
           <li>
             <a class="way" href="https://github.com/phil8-li/dezzi/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">
               <span class="way-pin" aria-hidden="true">2</span>
               <h3>Fix it yourself</h3>
-              <p>All 139 test suites pass on a fresh clone.</p>
+              <p>A fresh clone is green: 144 test suites.</p>
               <span class="way-cta">Read the contributing guide<svg class="icon" width="14" height="14" aria-hidden="true"><use href="assets/icons.svg#i-ArrowRight"/></svg></span>
             </a>
           </li>
@@ -268,7 +341,7 @@
             <a class="way" href="https://github.com/phil8-li/dezzi/issues/new?template=feature_request.yml" target="_blank" rel="noopener">
               <span class="way-pin" aria-hidden="true">3</span>
               <h3>Ask for a tool</h3>
-              <p>Missing a Figma tool you rely on? Say so.</p>
+              <p>Missing a design tool you rely on? Say so.</p>
               <span class="way-cta">Suggest a feature<svg class="icon" width="14" height="14" aria-hidden="true"><use href="assets/icons.svg#i-ArrowRight"/></svg></span>
             </a>
           </li>
@@ -277,42 +350,75 @@
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="footer-blinds" data-blinds aria-hidden="true"></div>
-    <div class="endcard" data-endcard>
-      <div class="specimen" data-specimen aria-hidden="true">
-        <span class="specimen-tag">Wordmark</span>
-        <span class="endcard-word">Dezzi</span>
-        <i></i><i></i><i></i><i></i>
+  <footer class="footer" id="footer" data-hug-target>
+    <div class="footer-band">
+      <div class="footer-lead">
+        <a class="brand footer-brand" href="#top" aria-label="Dezzi, back to top">
+          <span class="avatar footer-brand-avatar" data-avatar="footer-brand" data-form="point" data-mood="idle" data-size="32" data-size-sm="32" aria-hidden="true"><img src="assets/brand/mark.svg" width="32" height="32" alt=""></span>
+          <span>Dezzi</span>
+        </a>
+        <p class="footer-promise">Edit your running app like a Figma file.</p>
+        <p class="footer-line">Your coding agent puts every change in your source code.</p>
+        <a class="btn btn-primary footer-gh" href="https://github.com/phil8-li/dezzi" target="_blank" rel="noopener">
+          <svg class="gh" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use href="#gh"/></svg>
+          Get Dezzi on GitHub
+        </a>
+        <p class="footer-small">MIT license. No cookies, no analytics. Made with care by <a href="https://github.com/phil8-li" target="_blank" rel="noopener">Phil Li</a>.</p>
       </div>
-      <form class="tweak" data-tweak aria-labelledby="tweak-title">
-        <p class="tweak-title" id="tweak-title">Try it on this page</p>
-        <div class="tweak-field">
-          <span class="tweak-label" id="wheel-label">Color</span>
-          <div class="wheel" data-wheel>
-            <div class="wheel-window"></div>
-            <span class="wheel-frame" aria-hidden="true"></span>
-            <input type="range" min="0" max="15" step="1" value="0" aria-labelledby="wheel-label" aria-valuetext="Indigo">
-          </div>
+      <nav class="footer-cols" aria-label="Footer">
+        <div>
+          <p class="footer-head" id="footer-use">Use it</p>
+          <ul aria-labelledby="footer-use">
+            <li><a href="#start">Get started</a></li>
+            <li><a href="https://github.com/phil8-li/dezzi/blob/main/docs/agent-handoff.md" target="_blank" rel="noopener">With your agent</a></li>
+            <li><a href="#mac">Mac app</a></li>
+            <li><a href="https://github.com/phil8-li/dezzi#readme" target="_blank" rel="noopener">Docs</a></li>
+          </ul>
         </div>
-        <label class="tweak-field"><span class="tweak-label">Weight <output>620</output></span><span class="tweak-track"><span class="tweak-fill"></span><span class="tweak-ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="tweak-thumb"></span><input type="range" aria-label="Weight" name="weight" min="400" max="700" step="10" value="620"></span></label>
-        <label class="tweak-field"><span class="tweak-label">Spacing <output>-6%</output></span><span class="tweak-track"><span class="tweak-fill"></span><span class="tweak-ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="tweak-thumb"></span><input type="range" aria-label="Spacing" name="spacing" min="-10" max="4" step="1" value="-6"></span></label>
-      </form>
-    </div>
-    <div class="wrap-wide footer-inner" data-blinds-text>
-      <a class="brand" href="#top" aria-label="Dezzi, back to top">
-        <img src="assets/brand/mark.svg" width="20" height="20" alt="">
-        <span>Dezzi</span>
-      </a>
-      <p class="footer-note">Made with care by <a href="https://github.com/phil8-li" target="_blank" rel="noopener">Phil Li</a>. MIT, no cookies, no analytics.</p>
-      <nav class="footer-links" aria-label="Footer">
-        <a href="https://github.com/phil8-li/dezzi" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://github.com/phil8-li/dezzi#readme" target="_blank" rel="noopener">Docs</a>
-        <a href="https://github.com/phil8-li/dezzi/issues/new?template=bug_report.yml" target="_blank" rel="noopener">Report a bug</a>
-        <a href="https://github.com/phil8-li/dezzi/blob/main/SECURITY.md" target="_blank" rel="noopener">Security</a>
-        <a href="https://github.com/phil8-li/dezzi/blob/main/THIRD_PARTY_NOTICES.md" target="_blank" rel="noopener">Notices</a>
+        <div>
+          <p class="footer-head" id="footer-project">Project</p>
+          <ul aria-labelledby="footer-project">
+            <li><a href="https://github.com/phil8-li/dezzi" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://github.com/phil8-li/dezzi/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a></li>
+            <li><a href="https://github.com/phil8-li/dezzi/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contributing</a></li>
+            <li><a href="https://github.com/phil8-li/dezzi/blob/main/SECURITY.md" target="_blank" rel="noopener">Security</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-head" id="footer-help">Help</p>
+          <ul aria-labelledby="footer-help">
+            <li><a href="https://github.com/phil8-li/dezzi/issues/new?template=bug_report.yml" target="_blank" rel="noopener">Report a bug</a></li>
+            <li><a href="https://github.com/phil8-li/dezzi/issues/new?template=feature_request.yml" target="_blank" rel="noopener">Ask for a tool</a></li>
+            <li><a href="https://github.com/phil8-li/dezzi/blob/main/THIRD_PARTY_NOTICES.md" target="_blank" rel="noopener">Notices</a></li>
+          </ul>
+        </div>
       </nav>
     </div>
+    <form class="tweak" data-tweak aria-labelledby="tweak-title">
+      <p class="tweak-title" id="tweak-title">Try it on this page</p>
+      <div class="tweak-field">
+        <span class="tweak-label"><span id="wheel-label">Color</span><output aria-hidden="true">Indigo</output></span>
+        <div class="wheel" data-wheel>
+          <div class="wheel-window"></div>
+          <span class="wheel-frame" aria-hidden="true"></span>
+          <input type="range" min="0" max="7" step="1" value="0" aria-labelledby="wheel-label" aria-valuetext="Indigo">
+        </div>
+      </div>
+      <label class="tweak-field"><span class="tweak-label">Size <output aria-hidden="true">880</output></span><span class="tweak-track"><span class="tweak-fill"></span><span class="tweak-ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="tweak-thumb"></span><input type="range" name="size" aria-label="Size" min="480" max="960" step="10" value="880"></span></label>
+      <div class="tweak-field">
+        <span class="tweak-label"><span id="mood-label">Mood</span><output aria-hidden="true">Idle</output></span>
+        <div class="moods" role="radiogroup" aria-labelledby="mood-label">
+          <label class="mood"><input type="radio" name="mood" value="idle" aria-label="Idle" checked><span class="avatar" data-avatar="pick-idle" data-mood="idle" data-size="32" data-size-sm="32" data-still aria-hidden="true"></span></label>
+          <label class="mood"><input type="radio" name="mood" value="happy" aria-label="Happy"><span class="avatar" data-avatar="pick-happy" data-mood="happy" data-size="32" data-size-sm="32" data-still aria-hidden="true"></span></label>
+          <label class="mood"><input type="radio" name="mood" value="think" aria-label="Think"><span class="avatar" data-avatar="pick-think" data-mood="think" data-size="32" data-size-sm="32" data-still aria-hidden="true"></span></label>
+          <label class="mood"><input type="radio" name="mood" value="wink" aria-label="Wink"><span class="avatar" data-avatar="pick-wink" data-mood="wink" data-size="32" data-size-sm="32" data-still aria-hidden="true"></span></label>
+          <label class="mood"><input type="radio" name="mood" value="oops" aria-label="Oops"><span class="avatar" data-avatar="pick-oops" data-mood="oops" data-size="32" data-size-sm="32" data-still aria-hidden="true"></span></label>
+          <label class="mood"><input type="radio" name="mood" value="sleep" aria-label="Sleep"><span class="avatar" data-avatar="pick-sleep" data-mood="sleep" data-size="32" data-size-sm="32" data-still aria-hidden="true"></span></label>
+        </div>
+      </div>
+    </form>
+    <div class="footer-sel" data-sel aria-hidden="true"><span class="footer-sel-tag">Avatar</span><i></i><i></i><i></i><i></i></div>
+    <span class="avatar footer-giant" data-avatar="footer" data-form="point" data-mood="idle" data-size="880" data-size-sm="440" data-hug="rise" data-show="0.63" data-show-sm="0.7" aria-hidden="true"></span>
   </footer>
 
   <!-- The editor's toolbar, drawn at its real size (1px = 1 CSS px of the

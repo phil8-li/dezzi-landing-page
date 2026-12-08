@@ -1,0 +1,67 @@
+/* ---------- Private ---------- */
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-frame);
+  background: var(--line);
+}
+
+.facts > div {
+  padding: 24px;
+  background: var(--bg);
+}
+
+.facts dt {
+  font-family: var(--display);
+  font-size: clamp(30px, 3.6vw, 44px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.facts dd {
+  max-width: 18ch;
+  margin-top: 8px;
+  color: var(--text-2);
+  font-size: 14px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+@media (max-width: 900px) {
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  .facts > div {
+    padding: 20px 16px;
+  }
+}
+
+/* Phones: the 72px sleeper fills the cell's width, so its line starts under it. */
+@media (max-width: 699.98px) {
+  #private .fact-zero dd {
+    margin-top: 58px;
+  }
+}
+
+/* The "0" line clears the 96px sleeper: beside it at full width, under it in narrow cells. */
+@media (min-width: 700px) {
+  #private .fact-zero dd {
+    max-width: min(18ch, 100% - 104px);
+  }
+}
+
+@media (min-width: 900.02px) and (max-width: 1199.98px) {
+  #private .fact-zero dd {
+    max-width: 18ch;
+    margin-top: calc(110px - 1.1 * clamp(30px, 3.6vw, 44px));
+  }
+}

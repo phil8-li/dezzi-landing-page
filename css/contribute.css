@@ -1,0 +1,109 @@
+/* ---------- Contribute ---------- */
+
+/* Three ways in, numbered with the editor's own note pins. */
+.ways {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.way {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-frame);
+  background: rgb(255 255 255 / 0.02);
+  color: var(--text);
+  text-decoration: none;
+  transition:
+    border-color 150ms var(--ease-hover),
+    background-color 150ms var(--ease-hover),
+    transform 300ms var(--ease-out);
+}
+
+.way-pin {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin-bottom: 20px;
+  border-radius: 50%;
+  background: var(--accent-fill);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--accent-fill) 45%, transparent);
+  color: var(--accent-on);
+  font: 600 13px/1 var(--font);
+  transition: transform 300ms var(--ease-out);
+}
+
+.way h3 {
+  font-family: var(--display);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+}
+
+.way p {
+  margin-top: 8px;
+  color: var(--text-2);
+  font-size: 15px;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.way-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 20px;
+  color: var(--accent-text);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.way-cta .icon {
+  transition: transform 200ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .way:hover {
+    border-color: color-mix(in srgb, var(--accent-text) 40%, transparent);
+    background: color-mix(in srgb, var(--accent) 6%, transparent);
+    transform: translateY(-2px);
+  }
+
+  .way:hover .way-pin {
+    transform: scale(1.12);
+  }
+
+  .way:hover .way-cta .icon {
+    transform: translateX(3px);
+  }
+}
+
+@media (max-width: 860px) {
+  .ways {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* One card on the page: the get-started cards' padding, line and fill. */
+@media (max-width: 420px) {
+  .way {
+    padding: 20px;
+  }
+}
+
+/* Room over the bug card for the peeking avatar and its shock lines. */
+#contribute .ways {
+  margin-top: 112px;
+}
+
+@media (max-width: 699.98px) {
+  #contribute .ways {
+    margin-top: 84px;
+  }
+}

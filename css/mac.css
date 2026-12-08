@@ -1,0 +1,102 @@
+/* #mac: the Mac app's window (assets/mac/mac-start, a 1024x816 window at
+   2x, so 960px shows it at 0.94), 275px (167) under the h2: the avatar's
+   painted height over the edge (251, 143) plus 24px. .mac-bar moves the
+   tab strip 84px right for the traffic lights, as the Electron window
+   draws it (cqw of the 1024px capture). */
+#mac .mac-window {
+  width: min(960px, 100%);
+  margin: 275px auto 0;
+}
+
+#mac .mac-view {
+  position: relative;
+  aspect-ratio: 1024 / 816;
+  overflow: hidden;
+  container-type: inline-size;
+  border-radius: var(--radius-shot);
+  background: #252525;
+}
+
+#mac .mac-view::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
+#mac .mac-view img {
+  display: block;
+  width: 100cqw;
+  height: auto;
+}
+
+#mac .mac-bar {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 46.875cqw;
+  height: 3.809cqw;
+  overflow: hidden;
+}
+
+#mac .mac-bar img {
+  position: absolute;
+  top: 0;
+  left: -39.063cqw;
+  max-width: none;
+}
+
+#mac .mac-bar img + img {
+  left: 8.203cqw;
+}
+
+#mac .mac-bar i {
+  position: absolute;
+  top: 1.27cqw;
+  left: 1.27cqw;
+  width: 1.172cqw;
+  height: 1.172cqw;
+  border-radius: 50%;
+  background: #ff5f57;
+}
+
+#mac .mac-bar i + i {
+  left: 3.223cqw;
+  background: #febc2e;
+}
+
+#mac .mac-bar i + i + i {
+  left: 5.176cqw;
+  background: #28c840;
+}
+
+/* The recent row's More menu, open: a crop of the same window captured with
+   the menu open (Start server lit, as the product focuses it on open), at
+   (504, 310) of the capture. js/mac.js replays the click. */
+#mac .mac-lift {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+#mac .mac-view .mac-lift > * {
+  position: absolute;
+  left: 49.219cqw;
+  top: 30.273cqw;
+  width: 25cqw;
+}
+
+@media (max-width: 699.98px) {
+  #mac .mac-window {
+    margin-top: 167px;
+  }
+
+  #mac .mac-view {
+    border-radius: 8px;
+  }
+}
+
+/* No script, no avatar: the shared head gap. */
+:root:not(.js) #mac .mac-window {
+  margin-top: var(--head-gap);
+}

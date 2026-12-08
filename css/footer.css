@@ -1,0 +1,451 @@
+/* ---------- Footer ----------
+   The last screen: a top band (brand, promise, button, links) over the giant
+   avatar rising out of the bottom edge, selected like a layer, with the
+   inspector that restyles it. js/footer.js places the frame and the panel;
+   stacked (1000px and under) it sets --giant-room, the bottom edge to the
+   frame's tag plus 24px. */
+
+#footer {
+  --giant-room: 0px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: max(100vh, 860px);
+  padding-bottom: var(--giant-room);
+  color: var(--text-2);
+}
+
+.footer-band {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 40px;
+  width: 100%;
+  max-width: calc(var(--wrap) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 88px var(--gutter) 0;
+}
+
+.footer-brand {
+  display: flex;
+  width: fit-content;
+  min-height: 32px;
+  color: var(--text);
+  font: 600 20px/1 var(--display);
+  letter-spacing: -0.015em;
+}
+
+.footer-brand-avatar {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 32px;
+  height: 32px;
+}
+
+.footer-promise {
+  margin-top: 24px;
+  color: var(--text);
+  font: 600 20px/1.3 var(--display);
+  letter-spacing: -0.015em;
+}
+
+.footer-line {
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.footer-gh {
+  margin-top: 22px;
+}
+
+.footer-small {
+  margin-top: 20px;
+  color: var(--text-3);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.footer-small a {
+  color: var(--text-2);
+  text-decoration-color: rgb(255 255 255 / 0.25);
+  text-underline-offset: 3px;
+}
+
+.footer-cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  align-content: start;
+  padding-top: 6px;
+}
+
+.footer-head {
+  margin-bottom: 13px;
+  color: var(--text);
+  font: 600 15px/1.2 var(--font);
+}
+
+.footer-cols ul {
+  display: grid;
+  justify-items: start;
+  gap: 11px;
+}
+
+.footer-cols li {
+  display: flex;
+}
+
+.footer-cols a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  color: var(--text-2);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.footer-cols a,
+.footer-small a {
+  transition: color 150ms var(--ease-hover);
+}
+
+.footer-cols a:hover,
+.footer-small a:hover {
+  color: var(--text);
+}
+
+/* ---------- The selection: an accent outline, four handles, the tag ---------- */
+
+.footer-sel {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  border: 1.25px solid var(--accent);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.footer-sel.is-on {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .footer-sel.is-easing {
+    transition-property: transform, width, height;
+    transition-duration: 250ms;
+    transition-timing-function: var(--ease-out);
+  }
+}
+
+.footer-sel i {
+  position: absolute;
+  top: -4.1px;
+  left: -4.1px;
+  width: 7px;
+  height: 7px;
+  border: 1.25px solid var(--accent);
+  border-radius: 1.5px;
+  background: #fff;
+}
+
+.footer-sel i:nth-of-type(even) { left: auto; right: -4.1px; }
+.footer-sel i:nth-of-type(n+3) { top: auto; bottom: -4.1px; }
+
+.footer-sel-tag {
+  position: absolute;
+  bottom: calc(100% + 9px);
+  left: -1.25px;
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: var(--accent-fill);
+  color: var(--accent-on);
+  font: 500 12px/16px var(--font);
+  white-space: nowrap;
+}
+
+/* ---------- The inspector, in the editor's dark glass ---------- */
+
+.tweak {
+  position: absolute;
+  z-index: 4;
+  top: 450px;
+  right: 32px;
+  display: grid;
+  gap: 12px;
+  width: 264px;
+  padding: 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  background: rgb(18 18 22 / 0.86);
+  -webkit-backdrop-filter: var(--frost);
+  backdrop-filter: var(--frost);
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.5);
+  color: var(--text);
+  font-size: 13px;
+}
+
+html:not(.js) .tweak,
+html:not(.js) .footer-sel {
+  display: none;
+}
+
+html:not(.js) #footer {
+  min-height: 0;
+  padding-bottom: 88px;
+}
+
+.tweak-title {
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.tweak-field {
+  display: grid;
+  gap: 7px;
+}
+
+.tweak-label {
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-2);
+  font: 500 12px/1.2 var(--font);
+}
+
+.tweak-label output {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The color wheel, after graphicalui.com's: touching 24px swatches that slide
+   under a fixed frame, wrapping around. js/footer.js places each swatch. */
+.wheel {
+  position: relative;
+  height: 40px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.wheel[data-dragging] {
+  cursor: grabbing;
+}
+
+.wheel-window {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.wheel-window span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 24px;
+}
+
+.wheel-frame {
+  position: absolute;
+  top: 0;
+  left: calc(50% - 12px);
+  width: 24px;
+  height: 100%;
+  border-radius: 6px;
+  background: var(--wheel, var(--accent-fill));
+  box-shadow: 0 0 0 3px #fff, 0 2px 10px rgb(0 0 0 / 0.5);
+  pointer-events: none;
+  transition: scale 200ms var(--ease-out);
+}
+
+.wheel[data-dragging] .wheel-frame {
+  scale: 1.06;
+}
+
+.wheel input,
+.tweak-track input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.wheel:has(:focus-visible),
+.tweak-track:not([data-pointer]):has(:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+/* The slider: a 40px track with 8px corners, the fill up to a 24 by 32 thumb
+   inset 4px. js/footer.js reads --inset and --knob-w. */
+.tweak-track {
+  --p: 0.5;
+  --inset: 4px;
+  --knob-w: 24px;
+  --knob-h: 32px;
+  --travel: calc(100% - var(--knob-w) - 2 * var(--inset));
+  position: relative;
+  display: block;
+  height: calc(var(--knob-h) + 2 * var(--inset));
+  border-radius: 8px;
+  background: rgb(255 255 255 / 0.07);
+  cursor: ew-resize;
+  touch-action: none;
+  user-select: none;
+}
+
+.tweak-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--knob-w) + 2 * var(--inset) + var(--travel) * var(--p));
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent-fill), var(--accent));
+}
+
+.tweak-ticks {
+  position: absolute;
+  inset: 0 calc(var(--inset) + var(--knob-w) / 2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.tweak-ticks i {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.28);
+}
+
+.tweak-thumb {
+  position: absolute;
+  top: var(--inset);
+  left: calc(var(--inset) + var(--travel) * var(--p));
+  width: var(--knob-w);
+  height: var(--knob-h);
+  border-radius: calc(8px - var(--inset));
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 10px rgb(0 0 0 / 0.25);
+  pointer-events: none;
+  transition: scale 150ms var(--ease-out);
+}
+
+.tweak-track[data-dragging] .tweak-thumb {
+  scale: 1.06;
+}
+
+/* Mood: six faces in one row; the pick is filled. */
+.moods {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 2px;
+  padding: 3px;
+  border-radius: 10px;
+  background: rgb(255 255 255 / 0.05);
+}
+
+.mood {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 40px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background-color 150ms var(--ease-hover);
+}
+
+.mood:has(:checked) {
+  background: rgb(255 255 255 / 0.14);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16);
+}
+
+.mood:has(:focus-visible) {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mood:not(:has(:checked)):hover {
+    background: rgb(255 255 255 / 0.07);
+  }
+}
+
+/* The radio fills its cell, under the face, so the whole cell is its target
+   and the face still answers the pointer. */
+.mood input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.mood .avatar {
+  z-index: 1;
+  display: block;
+  width: 32px;
+  height: 32px;
+}
+
+/* Each face centered on its ink, marks included (measured at 4x), so no mark meets the row's edge. */
+.mood [data-avatar="pick-idle"] { translate: -3px -1.5px; }
+.mood [data-avatar="pick-happy"] { translate: -3px 4.5px; }
+.mood [data-avatar="pick-think"] { translate: -4.5px -0.5px; }
+.mood [data-avatar="pick-wink"] { translate: -1.5px -2.5px; }
+.mood [data-avatar="pick-oops"] { translate: -2px 3px; }
+.mood [data-avatar="pick-sleep"] { translate: -5.5px -1px; }
+
+/* At 1000px and under the band stacks on one left edge, and there is no room
+   beside the giant's eyes: the inspector sits above its tag. */
+@media (max-width: 1000px) {
+  #footer {
+    --giant-room: 600px;
+  }
+
+  .footer-band {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-cols {
+    max-width: 640px;
+  }
+
+  #footer .tweak {
+    position: relative;
+    top: auto;
+    right: auto;
+    margin: 56px auto 0;
+  }
+}
+
+@media (max-width: 699.98px) {
+  #footer {
+    --giant-room: 344px;
+  }
+
+  .footer-band {
+    gap: 48px;
+    padding-top: 96px;
+  }
+
+  .footer-promise {
+    font-size: 30px;
+    line-height: 1.15;
+  }
+
+  .footer-cols {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 24px;
+  }
+}
