@@ -4,7 +4,7 @@
  * Bare capture: the stage is the editor's real capture, edge to edge, with no
  * window around it. The story is two trips of one object, the live page:
  *
- *   0 Board  ⇧1: the page (hero's column, x 280–1320) shrinks as one layer
+ *   0 Board  ⇧1: the page (the column between the panels) shrinks as one layer
  *            into exactly its own frame on the board while canvas fades in
  *            beneath; the layer fades out as it lands, so the capture's own
  *            frame takes over and the whole board shows, with nothing lifted.
@@ -13,10 +13,12 @@
  *   1 Live   press Live; the same layer grows from the frame back to the
  *            full page while hero returns beneath.
  *
- * The layer is cut from hero-bare (hero without the floating toolbar), so
- * the toolbar is not part of the page that travels; a still slice of the
- * toolbar stays on top through both trips. Capture px are CSS px of the
- * 1600 × 1000 midday captures. Poster: beat 0. Open: preview.html?stage=board
+ * Today's editor (the dezzi captures, app commit c44f91a): edit-base is the
+ * live page, canvas the board. The layer is cut from edit-base above the
+ * floating toolbar's band (y 940), so the toolbar is not part of the page
+ * that travels; a still slice of it stays on top through both trips. Capture
+ * px are CSS px of the 1600 × 1000 captures. Poster: beat 0.
+ * Open: preview.html?stage=board
  */
 
 import { createStage, director, keycaps, shots, ease, reduced } from "./stagekit.js"
@@ -35,14 +37,16 @@ export const meta = {
 const SPRITE = new URL("../assets/icons.svg", import.meta.url).href
 const CSS_ID = "stage-css-board"
 const CAP = { w: 1600, h: 1000 }
-const SHOT = name => new URL(`../assets/shots/midday/${name}-2400.webp`, import.meta.url).href
-const SHOTS = { hero: SHOT("hero"), canvas: SHOT("canvas") }
-const BARE = SHOT("hero-bare")
+const SHOT = name => new URL(`../assets/shots/dezzi/${name}-2400.webp`, import.meta.url).href
+const SHOTS = { hero: SHOT("edit-base"), canvas: SHOT("canvas") }
 
 // Capture regions (CSS px of the 1600-wide captures).
-const COLUMN = { x: 280, y: 0, w: 1040, h: 1000 }   // the live page between the panels
-const FOCUS = { x: 312, y: 158, w: 298, h: 286 }    // the current page's frame on the board
-const TOOLBAR = { x: 636, y: 948, w: 328, h: 40 }   // the editor toolbar, floating over the page
+// The layer is the page down to the toolbar's band; the frame is cut by the
+// same share (940 / 1000), so both keep one aspect.
+const COLUMN = { x: 240, y: 0, w: 1100, h: 940 }    // the live page between the panels, above the toolbar
+const FOCUS = { x: 334.3, y: 70, w: 288.4, h: 246.5 } // the "/" frame on the board (its top 94%)
+const FRAME = { ...FOCUS, h: 262.2 }                   // the whole frame, for its hover ring
+const TOOLBAR = { x: 618, y: 948, w: 364, h: 40 }   // the editor toolbar, floating over the page
 
 // The trips' timing. Down: the layer lands on the frame and hands over to it
 // in its last 150ms. Up: it shows over the frame in 150ms, and hero returns
@@ -54,9 +58,9 @@ const UP = { ms: 1000, in: 150, hero: 450 }
 // Cursor rests, in capture px: the page's ground off the board, the frame
 // itself on it (the hover that shows Live).
 const REST = {
-  "-1": { x: 1010, y: 470 },  // the page's ground, right of Get started
-  0: { x: 470, y: 330 },      // on the current frame, under its headline
-  1: { x: 1010, y: 470 },
+  "-1": { x: 930, y: 528 },   // the page's ground, right of Get started
+  0: { x: 470, y: 190 },      // on the current frame, under its headline
+  1: { x: 930, y: 528 },
 }
 
 function ensureCss() {
@@ -126,7 +130,7 @@ export function mount(root) {
   }
 
   // The layer's one scale is the width ratio; the frame and the column share
-  // the page's aspect (298 × 286 against 1040 × 1000), so it fits both.
+  // the page's aspect (214 × 183 against 1100 × 940), so it fits both.
   function transformFor(r) {
     return `translate(${r.x}px, ${r.y}px) scale(${r.w / ui.natural.w})`
   }
@@ -140,7 +144,7 @@ export function mount(root) {
 
     // The live page as one layer, nothing inside it but the page.
     const page = h("div", "bd-page")
-    page.append(crop(BARE, COLUMN, k, "bd-clip"))
+    page.append(crop(SHOTS.hero, COLUMN, k, "bd-clip"))
     const natural = { w: COLUMN.w * k, h: COLUMN.h * k }
     page.style.width = `${natural.w}px`
     page.style.height = `${natural.h}px`
@@ -152,7 +156,7 @@ export function mount(root) {
     const hot = h("div", "bd-hot")
     const live = h("div", "bd-live", icon("i-Play"), h("span", null, "Live"))
     hot.append(h("div", "bd-ring"), live)
-    const f = cap(FOCUS)
+    const f = cap(FRAME)
     hot.style.cssText = `left: ${f.x}px; top: ${f.y}px; width: ${f.w}px; height: ${f.h}px; --bk: ${k * 1.4};`
 
     // The toolbar floats over the page in the editor; a still slice of it
@@ -230,13 +234,15 @@ export function mount(root) {
     setTool(board ? "canvas" : "hero")
     ui.keys.removeAttribute("data-show")
     ui.hot.toggleAttribute("data-hover", board)
+    root.dispatchEvent(new CustomEvent("stage:beat", { detail: k, bubbles: true }))
     // A jump lands on a rest that shows its cursor (the kit fades it after
     // 4s); the opening still and a layout switch only place it, hidden.
     if (via !== "act") stage.cursor.at(cap(REST[k]))
-    if (via === "jump" && k >= 0) stage.cursor.kind("arrow").show().rest()
+    if (via === "jump" && k >= 0) stage.cursor.kind("point").show().rest()
   }
 
   async function act(k, a) {
+    a.step(() => root.dispatchEvent(new CustomEvent("stage:beat", { detail: k, bubbles: true })))
     await cssReady
     if (a.signal.aborted) return
     const c = stage.cursor
@@ -266,13 +272,13 @@ export function mount(root) {
       // Landed: the board shows whole. The cursor comes to the frame, and
       // the hover shows the ring and Live.
       await a.wait(300)
-      a.step(() => c.kind("arrow").show())
+      a.step(() => c.kind("point").show())
       await c.moveTo(cap(REST[0]), { dur: 750, ...sig })
       a.step(() => ui.hot.setAttribute("data-hover", ""))
       await a.wait(200)
     }
     if (k === 1) {
-      c.kind("arrow").show()
+      c.kind("point").show()
       await c.moveTo(ui.live, { at: { x: 0.6, y: 0.6 }, dur: 420, ...sig })
       await c.press(ui.live, sig)
       let trip = Promise.resolve()

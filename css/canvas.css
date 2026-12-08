@@ -1,0 +1,18 @@
+/* #canvas: room over the frame for the perched avatar (styles.css, pinned
+   sections, --av-room); no tablist under the frame. */
+#canvas {
+  --av-room: calc(var(--tabs-gap) + 94px);
+  --tabs-h: 0px;
+}
+
+@media (max-height: 520px) and (min-width: 560px) {
+  #canvas {
+    --av-room: calc(var(--tabs-gap) + 100px);
+  }
+}
+
+@media (max-width: 699.98px) {
+  #canvas {
+    --av-room: 88px;
+  }
+}

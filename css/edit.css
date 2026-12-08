@@ -1,0 +1,45 @@
+/* Design like Figma (#edit). It starts under the hero's last 160vh: its stage
+   pins while the hero's mock lands in its frame (js/top.js, handOff), hidden
+   until then. */
+.js #edit {
+  margin-top: -160vh;
+  padding-top: 0;
+}
+
+.js #edit .tabs-track {
+  height: calc(160vh + var(--tabs, 2) * var(--stretch));
+}
+
+/* Unseen but still in the Tab order (js/edit.js). */
+.js #edit .tabs-track.is-waiting .tabs-stage {
+  opacity: 0;
+}
+
+/* Until then it lies over the hero's lower half; clicks go through to it. */
+.js #edit:has(.is-waiting) {
+  pointer-events: none;
+}
+
+/* The shared room (--lockup-room) fits the 140px avatar; a phone's 132px
+   one takes its own. */
+@media (max-width: 699.98px) {
+  #edit {
+    --av-room: 107px;
+  }
+}
+
+/* The hero's avatar holds this edge until the hand-off (js/top.js). */
+#edit[data-await-avatar] [data-avatar="edit"] {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js #edit .tabs-track {
+    height: auto;
+  }
+
+  .js #edit {
+    margin-top: 0;
+    padding-top: var(--section);
+  }
+}

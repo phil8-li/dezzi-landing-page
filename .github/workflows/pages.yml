@@ -35,12 +35,19 @@ jobs:
       # DESIGN.md tokens against styles.css, and the get-started commands.
       - run: npm test
 
-      # Publish only what the page loads, not the tools that build and check it
-      # (the stage kit's preview, specimen, smoke stage, filming script and notes
-      # stay out; the stage modules, looks and LICENSES.md ship). The leading slash
-      # anchors each pattern to the repository root, so `/film` (the film's sources
-      # and iterations) does not also drop assets/film/.
-      - run: rsync -a --exclude /.git --exclude /.github --exclude /tools --exclude /film --exclude /test --exclude /check.mjs --exclude /serve.mjs --exclude /README.md --exclude /AGENTS.md --exclude /DESIGN.md --exclude /package.json --exclude /.check --exclude /stages/preview.html --exclude /stages/specimen.html --exclude /stages/demo-smoke.js --exclude /stages/film.mjs --exclude /stages/README.md --exclude .gitignore --exclude .gitattributes ./ "$RUNNER_TEMP/site/"
+      # Publish only what the page loads, not the tools and manuals that build
+      # and check it: the stage kit's preview, specimen, unused App Builder look,
+      # smoke stage, filming script and notes, the avatar's lab and notes, and the
+      # sections' manual (js/README.md) stay out; the stage modules, the Dezzi
+      # look and LICENSES.md ship. The leading slash anchors each pattern to the
+      # repository root, so `/film` (the film's sources and iterations) does not
+      # also drop assets/film/. The old editor's captures (assets/shots/midday,
+      # demos.json: the film's sources) and the capture records (manifest.json)
+      # stay out: they name the old product. So does any picture the page does
+      # not use: the old launch film and its poster (the old editor), the unused
+      # 512px icon and two unused captures (check.mjs fails on a published image
+      # or video nothing references).
+      - run: rsync -a --exclude /assets/film --exclude /assets/brand/icon-512.png --exclude '/assets/shots/dezzi/color-*' --exclude '/assets/shots/dezzi/mac-start-*' --exclude /assets/shots/midday --exclude /assets/shots/demos.json --exclude /assets/shots/dezzi/manifest.json --exclude '/avatar/lab.*' --exclude /avatar/README.md --exclude /js/README.md --exclude /.git --exclude /.github --exclude /tools --exclude /film --exclude /test --exclude /check.mjs --exclude /serve.mjs --exclude /README.md --exclude /AGENTS.md --exclude /DESIGN.md --exclude /package.json --exclude /.check --exclude /stages/preview.html --exclude /stages/specimen.html --exclude /stages/look-appbuilder.css --exclude /stages/demo-smoke.js --exclude /stages/film.mjs --exclude /stages/README.md --exclude .gitignore --exclude .gitattributes ./ "$RUNNER_TEMP/site/"
 
       - uses: actions/upload-pages-artifact@v5
         if: github.event_name != 'pull_request'

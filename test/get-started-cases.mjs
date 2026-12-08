@@ -37,7 +37,9 @@ const start = page.slice(page.indexOf('id="start"'), page.indexOf("</section>\n 
 
 check("the get-started section installs from a clone, with no security prompt", () => {
   assert.doesNotMatch(page, /\|\s*(ba)?sh\b/, "the page pipes nothing into a shell")
-  assert.doesNotMatch(page, /right-click/i, "the page must not send users to right-click > Open")
+  // "right-click" alone is allowed (the Notes stage names the right-click
+  // menu); sending people to right-click > Open past Gatekeeper is not.
+  assert.doesNotMatch(page, /right-click[\s>→,]*(then\s+|and\s+(choose\s+)?)?Open\b/i, "the page must not send users to right-click > Open")
   assert.doesNotMatch(start, /\.zip|\.command/, "the section offers no quarantined download")
   // One line per command; the copy button joins these lines (main.js setupCopy).
   const shown = [...start.matchAll(/<code>([\s\S]*?)<\/code>/g)].map(([, code]) => [...code.matchAll(/<span class="t-cmd">(.*?)<\/span>/g)].map(([, line]) => line))

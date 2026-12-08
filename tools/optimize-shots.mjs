@@ -14,9 +14,7 @@
  * WebP because a UI screenshot is a third of the bytes it is as a JPEG at the
  * same sharpness: the 2400px hero is ~170 KB against ~500 KB.
  *
- * Also writes assets/shots/demos.json from each demo's manifest.json, and
- * assets/og.jpg (1200x630, JPEG because share cards want one) from the
- * first demo's hero.
+ * Also writes assets/shots/demos.json from each demo's manifest.json.
  *
  * Encoding is Pillow's (`python3 -m pip install pillow`). Point SITE_PYTHON at
  * another interpreter if the default python3 lacks it.
@@ -266,11 +264,7 @@ const demos = demoDirs
 fs.writeFileSync(path.join(shotsDir, "demos.json"), `${JSON.stringify(demos, null, 2)}\n`)
 console.log(`✓ demos.json — ${demos.map((d) => `${d.slug}${d.missing.length ? ` (missing ${d.missing.join(", ")})` : ""}`).join(", ")}`)
 
-// og.jpg: the default demo's hero, 1200 wide, cropped to 630 tall.
-const heroSource = demos[0] && path.join(shotsDir, demos[0].slug, "hero-2400.webp")
-if (heroSource && fs.existsSync(heroSource)) {
-  const og = path.join(site, "assets", "og.jpg")
-  encode([{ source: heroSource, out: og, width: 1200, format: "jpeg", quality: 82, crop: [1200, 630] }])
-  console.log(`✓ assets/og.jpg  ${kb(og)}`)
-}
+// assets/og.jpg is no longer written here: it is the page's own first view
+// (the hero at 1680x882 with reduced motion, scaled to 1200x630), and the
+// old demo's hero would put the old editor back in every share card.
 console.log(jobs.length ? `${jobs.length} images written` : "nothing to re-encode")

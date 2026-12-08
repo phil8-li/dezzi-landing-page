@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Avatar kit lab · Dezzi</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="lab.css">
+</head>
+<body>
+  <main>
+    <h1>The avatar kit</h1>
+    <p class="lede">Every avatar the landing page shows, grown in the browser by the app's own generator (<code>avatar/generator.js</code>) and driven by <code>avatar/index.js</code>. Point at one: its eyes follow when you come near, pointing at its body plays its mood's move, and a press squashes it and lets it hop. The manual is <code>avatar/README.md</code>.</p>
+    <div class="accents" role="group" aria-label="Accent" data-accents><span>Accent</span></div>
+
+    <h2 id="moods">Eleven moods, at the size each ships</h2>
+    <p class="note">Each at its section's size at 1440 wide, still. With motion off each frame stays the same: the eyes, the still body pose and the mark carry the mood.</p>
+    <div class="grid" data-moods style="--cell: 210px; --h: 250px"></div>
+
+    <h2 id="hugs">Seven hugs, on a card and on a screenshot</h2>
+    <p class="note">The target is the nearest ancestor with <code>data-hug-target</code>. Back hugs (hold, peek, behind, rise) cut the body at the target's edge; front hugs (perch, tag, inside) sit over it.</p>
+    <div class="hugs" data-hugs></div>
+    <div data-edge></div>
+
+    <h2 id="sizes">Every size each mood ships at</h2>
+    <p class="note">The size at 1440 and under 700px wide (<code>data-size</code>, <code>data-size-sm</code>). Below 40px the generator grows bigger eyes and bolder strands; from 80px the lids carry fur.</p>
+    <div class="grid" data-sizes style="--cell: 150px; --h: 200px"></div>
+
+    <h2 id="pointer">Under the pointer, and from a lane</h2>
+    <p class="note">The buttons call the handle (<code>avatar(name)</code>) the way a section's script does.</p>
+    <div class="hugs" data-pointer></div>
+
+    <h2 id="cursor">The demo cursor</h2>
+    <p class="note"><code>cursorMarkup("point")</code> and <code>cursorMarkup("talk")</code>: 32px, hot spot at the tip and at the tail's end (the cross), painted with the tone properties.</p>
+    <div class="grid" data-cursors style="--cell: 260px; --h: 150px"></div>
+
+    <h2 id="reduced">With motion off</h2>
+    <p class="note">The still frame of each mood, as <code>prefers-reduced-motion: reduce</code> shows it (here forced with <code>data-motion="off"</code>). Pointing changes the pose at once and nothing travels.</p>
+    <div class="grid" data-reduced style="--cell: 150px; --h: 190px"></div>
+
+    <h2 id="giant">The footer's giant</h2>
+    <p class="note">880px (440px under 700px wide) with its denser coat, rising from the bottom edge (<code>show()</code>; Play the rise runs the footer's scroll-linked rise from 25%), resized live by the slider (a transform while dragging, a regrown coat when it ends), its mood set by the six faces. Shown starts at <code>showFloor()</code>, so both eyes stay above the edge in every mood. The frame is <code>bounds()</code>, the strands' own box plus 8px.</p>
+    <div data-giant></div>
+  </main>
+  <script type="module" src="lab.js"></script>
+</body>
+</html>

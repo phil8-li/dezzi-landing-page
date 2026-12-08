@@ -1,7 +1,11 @@
 /**
  * DESIGN.md copies its token values from styles.css, and a copy drifts. These
  * cases hold every frontmatter value to its source: the `:root` custom
- * properties and the rules the Colors/Typography/Shapes sections name.
+ * properties and the rules the Colors/Typography/Shapes sections name. Since
+ * the page split its rules by section, a rule may live in css/<id>.css (the
+ * hero's pills in css/top.css, the stats in css/private.css, the card titles
+ * in css/start.css, the inspector in css/footer.css): the lookup reads every
+ * sheet index.html links, in its order, as one cascade.
  *
  * The mapping table below is the contract, one row per frontmatter token. A
  * token with no row fails, a row whose source is gone fails, a row with no
@@ -194,7 +198,11 @@ export function parseCss(text) {
   return rules
 }
 
-const landingCss = fs.readFileSync(path.join(ROOT, "styles.css"), "utf8")
+// The page's own sheets in the order index.html links them: styles.css (tokens,
+// base, shared rules), then css/<id>.css per section. Their concatenation is
+// one cascade, so a lookup reads it as one file.
+const SHEETS = [...fs.readFileSync(path.join(ROOT, "index.html"), "utf8").matchAll(/<link\s+rel="stylesheet"\s+href="([^"#?:]+\.css)"/g)].map((m) => m[1])
+const landingCss = SHEETS.map((sheet) => fs.readFileSync(path.join(ROOT, sheet), "utf8")).join("\n")
 
 /**
  * The cascade-last value of `property` across the rules whose selector is
@@ -207,7 +215,7 @@ function cssValue(rules, selector, property, media = "") {
     for (const [name, v] of rule.declarations) if (name === property) value = v
   }
   if (value === undefined) {
-    throw new Error(`no ${property} in \`${selector}\`${media ? ` inside ${media}` : ""} in styles.css`)
+    throw new Error(`no ${property} in \`${selector}\`${media ? ` inside ${media}` : ""} in the page's stylesheets`)
   }
   return value
 }
@@ -318,6 +326,7 @@ function landingTable(rules) {
     "colors.primary": root("--accent"),
     "colors.primary-text": root("--accent-text"),
     "colors.primary-fill": root("--accent-fill"),
+    "colors.primary-on": root("--accent-on"),
     "colors.primary-glow": root("--accent-glow"),
     "colors.canvas": root("--bg"),
     "colors.line": root("--line"),
@@ -406,9 +415,14 @@ const landingBaseline = compareTokens(landingMd, LANDING)
 
 const report = (problems) => `${problems.length} drifted:\n       ${problems.join("\n       ")}`
 
-check(`DESIGN.md frontmatter equals styles.css (${Object.keys(LANDING).length} mapped tokens)`, () => {
+check(`DESIGN.md frontmatter equals the page's stylesheets (${Object.keys(LANDING).length} mapped tokens, ${SHEETS.length} sheets)`, () => {
   const problems = landingBaseline
   assert.equal(problems.length, 0, report(problems))
+})
+
+check("index.html links styles.css first, then the section sheets", () => {
+  assert.equal(SHEETS[0], "styles.css", `sheets in order: ${SHEETS.join(", ")}`)
+  for (const sheet of SHEETS.slice(1)) assert.match(sheet, /^css\/[a-z][a-z0-9-]*\.css$/, `unexpected sheet ${sheet}`)
 })
 
 // The check itself can fail. Each case drifts an in-memory copy, never the file.
@@ -440,7 +454,7 @@ check("an unmapped token and a stale row each fail", () => {
 check("a rule that loses its declaration reports the source as gone", () => {
   const rules = parseCss(landingCss.replace("  --art-radius: 0.175em;\n", ""))
   assert.deepEqual(added(compareTokens(landingMd, landingTable(rules)), landingBaseline), [
-    "rounded.sticker: source is gone (no --art-radius in `.token` in styles.css)",
+    "rounded.sticker: source is gone (no --art-radius in `.token` in the page's stylesheets)",
   ])
 })
 

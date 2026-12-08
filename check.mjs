@@ -15,6 +15,16 @@
  * target=_blank links carry rel=noopener, no inline on* handlers, the WebGL
  * backgrounds' colours are --accent tokens, and the weight budget.
  *
+ * The page's layout in files (js/README.md): index.html is the page's only
+ * markup. The head links styles.css and then css/<id>.css per section; main.js
+ * imports js/core.js, js/top.js and avatar/index.js. All of those count
+ * toward the first view. Every other section's script, js/<id>.js, the
+ * runtime only sections use (LAZY_RUNTIME in main.js: js/stages.js), and every
+ * stage, stages/<name>.js, load with a computed import() when a section comes
+ * near: not counted, and checked instead for existing and exporting setup
+ * (sections), the named function (runtime) or mount (stages), with their own
+ * literal imports resolved.
+ *
  * Browser checks load the page through serve.mjs in headless Chromium at four
  * viewports, in light and dark when the page declares both (color-scheme,
  * a prefers-color-scheme query, or light-dark()), otherwise in its own scheme:
@@ -47,8 +57,12 @@ const HERE = path.dirname(fileURLToPath(import.meta.url))
 const VIEWPORTS = [[375, 812], [768, 1024], [1440, 900], [1920, 1080]]
 const KB = 1024
 // core was 150 KB until the WebGL backgrounds (backgrounds.js, 11 KB) joined the first view,
-// then 165 KB until the hero's app token and the footer's inspector (about 12 KB) joined it.
-const BUDGET = { core: 180 * KB, image: 700 * KB, video: 4 * KB * KB, firstView: 2.5 * KB * KB }
+// then 165 KB until the hero's app token and the footer's inspector (about 12 KB) joined it,
+// then 180 KB until the avatar joined it (Dec 8 2026): the hero's avatar needs the kit at load,
+// so index.html modulepreloads it and it counts here (avatar/runtime.js 47 KB, draw.js 23 KB,
+// generator.js 20 KB, the app's own generator; 90 KB in all, about 32 KB gzipped). The first
+// view was 238.7 KB then; the owner may lower this again with a smaller or split kit.
+const BUDGET = { core: 240 * KB, image: 700 * KB, video: 4 * KB * KB, firstView: 2.5 * KB * KB }
 const IMAGE_EXT = new Set([".png", ".jpg", ".jpeg", ".webp", ".avif", ".gif", ".svg", ".ico"])
 const VIDEO_EXT = new Set([".webm", ".mp4", ".mov", ".ogv"])
 const FONT_EXT = new Set([".woff2", ".woff", ".ttf", ".otf"])
@@ -174,7 +188,7 @@ function parseHtml(src) {
       i = j
       continue
     }
-    const tag = { name, attrs, line, text: "" }
+    const tag = { name, attrs, line, text: "", parent: stack.at(-1)?.name ?? null }
     tags.push(tag)
     i = j
     if (RAW_TEXT.has(name) && !selfClose) {
@@ -380,6 +394,36 @@ function staticChecks() {
       if (target && !target.escapes) queueJs(target.file)
     }
   }
+  // Modules the page loads with a computed address are not in the first view
+  // and their address is never a literal to follow, so check them here: every
+  // section the entry loads (each <section id> in <main>, and the <footer id>)
+  // has js/<id>.js exporting setup, and every [data-stage] has
+  // stages/<name>.js exporting mount. Their own literal imports must resolve.
+  const lazyProblems = []
+  const lazyFiles = []
+  const exportsName = (src, name) => new RegExp(`export\\s+(?:async\\s+)?function\\s*\\*?\\s*${name}\\s*\\(|export\\s+(?:const|let|var)\\s+${name}\\b|export\\s*\\{[^}]*\\b${name}\\b[^}]*\\}`).test(src)
+  const sectionIds = tags.filter((t) => t.attrs.id && ((t.name === "section" && t.parent === "main") || (t.name === "footer" && t.parent === "body"))).map((t) => t.attrs.id)
+  const entry = jsFiles.find((file) => rel(file) === "main.js")
+  const entrySrc = entry ? fs.readFileSync(entry, "utf8") : ""
+  const loadsSections = /import\(\s*`\.\/js\/\$\{[^}]+\}\.js`\s*\)/.test(entrySrc)
+  if (sectionIds.length && entry && !loadsSections) lazyProblems.push("main.js no longer loads js/${id}.js with a computed import(); update this check with the entry")
+  for (const id of loadsSections ? sectionIds : []) lazyFiles.push({ file: path.join(ROOT, "js", `${id}.js`), name: "setup", where: `<section id="${id}">` })
+  // Runtime the entry loads with the first section script: LAZY_RUNTIME in
+  // main.js names each js/<name>.js and the function it must export.
+  const runtimeList = /\bLAZY_RUNTIME\s*=\s*\{([^}]*)\}/.exec(entrySrc)?.[1] ?? ""
+  for (const m of runtimeList.matchAll(/([\w$]+)\s*:\s*["']([\w$]+)["']/g)) lazyFiles.push({ file: path.join(ROOT, "js", `${m[1]}.js`), name: m[2], where: `main.js LAZY_RUNTIME.${m[1]}` })
+  for (const tag of tags) if (tag.attrs["data-stage"]) lazyFiles.push({ file: path.join(ROOT, "stages", `${tag.attrs["data-stage"]}.js`), name: "mount", where: `[data-stage="${tag.attrs["data-stage"]}"] line ${tag.line}` })
+  for (const { file, name, where } of lazyFiles) {
+    if (!exists(file)) {
+      lazyProblems.push(`${where}: ${rel(file)} does not exist`)
+      continue
+    }
+    const src = fs.readFileSync(file, "utf8")
+    if (!exportsName(src, name)) lazyProblems.push(`${where}: ${rel(file)} does not export ${name}`)
+    for (const ref of jsImports(src)) refs.push({ ref, from: file, where: rel(file) })
+  }
+  report("lazily loaded modules exist and export their entry", lazyProblems.length === 0, `${lazyFiles.filter((f) => f.name === "setup").length} section script(s), ${lazyFiles.filter((f) => f.where.startsWith("main.js")).length} runtime module(s), ${lazyFiles.filter((f) => f.name === "mount").length} stage(s)`, lazyProblems)
+
   const broken = []
   let checked = 0
   for (const { ref, from, where, broken: known } of refs) {
@@ -393,6 +437,52 @@ function staticChecks() {
   }
   report("local references resolve", broken.length === 0, `${checked} checked`, broken)
 
+  // What the deploy publishes (every file but pages.yml's rsync excludes)
+  // names no old product, no other vendor's demo and no agent by its brand:
+  // the page says "Your agent" and "Another agent", and the old captures and
+  // the records that name them stay out of the published folder.
+  const workflow = path.join(ROOT, ".github", "workflows", "pages.yml")
+  if (exists(workflow)) {
+    const glob = (pattern) => new RegExp(`^${pattern.replace(/[.+^${}()|[\]\\]/g, "\\$&").replace(/\*/g, "[^/]*").replace(/\?/g, "[^/]")}$`)
+    const patterns = [...fs.readFileSync(workflow, "utf8").matchAll(/--exclude\s+(\S+)/g)].map((m) => m[1].replace(/^(["'])(.*)\1$/, "$2"))
+    const rules = patterns.map((p) => (p.startsWith("/") ? { anchored: true, re: glob(p.slice(1)) } : { anchored: false, re: glob(p) }))
+    const excluded = (file) => {
+      const parts = rel(file).split(path.sep)
+      return rules.some(({ anchored, re }) => (anchored ? parts.some((_, k) => re.test(parts.slice(0, k + 1).join("/"))) : parts.some((part) => re.test(part))))
+    }
+    const TEXT = new Set([".html", ".css", ".js", ".mjs", ".json", ".md", ".txt", ".svg", ".xml", ".webmanifest"])
+    const OLD = /\b(?:CloudCode|JetSki|Design ?Layer|Midday)\b/i
+    const published = walkFiles(ROOT).filter((file) => !excluded(file))
+    const named = []
+    for (const file of published.filter((f) => TEXT.has(path.extname(f).toLowerCase()))) {
+      fs.readFileSync(file, "utf8").split("\n").forEach((line, k) => {
+        const hit = OLD.exec(line)
+        if (hit) named.push(`${rel(file)}:${k + 1} "${hit[0]}"`)
+      })
+    }
+    report("published files name no old product or agent brand", named.length === 0, `${published.length} published file(s)`, named)
+
+    // Pictures carry old names the text scan cannot read (the old film's
+    // poster showed the old editor), so every published image or video under
+    // assets/ must be one the page uses: its file name appears in a published
+    // text file (index.html, a section or stage script, a stylesheet, the web
+    // manifest) as its path from the root, or, for a stage's computed address
+    // (`../assets/shots/dezzi/${name}-2400.webp`), a file that builds addresses
+    // in its folder names it quoted, without the width suffix. Exclude an
+    // unused one in pages.yml or delete it.
+    const texts = published.filter((f) => TEXT.has(path.extname(f).toLowerCase())).map((f) => fs.readFileSync(f, "utf8"))
+    const media = published.filter((f) => rel(f).split(path.sep)[0] === "assets" && (IMAGE_EXT.has(path.extname(f).toLowerCase()) || VIDEO_EXT.has(path.extname(f).toLowerCase())))
+    const used = (f) => {
+      const at = rel(f).split(path.sep).join("/")
+      if (texts.some((t) => t.includes(at))) return true
+      const stem = /^(.+)-\d+\.\w+$/.exec(path.basename(f))?.[1]
+      const builder = `${path.posix.dirname(at)}/\${`
+      return Boolean(stem) && texts.some((t) => t.includes(builder) && ['"', "'", "`"].some((q) => t.includes(`${q}${stem}${q}`)))
+    }
+    const unused = media.filter((f) => !used(f)).map((f) => `${rel(f)} is published but nothing the page serves references it`)
+    report("published images and videos are used by the page", unused.length === 0, `${media.length} published media file(s)`, unused)
+  }
+
   // External links opened in a new tab.
   const openers = all("a").concat(all("area")).filter((t) => t.attrs.target === "_blank" && isExternal(t.attrs.href ?? "") && !/^(mailto|tel):/i.test(t.attrs.href))
   const unsafe = openers.filter((t) => !relList(t).some((r) => r === "noopener" || r === "noreferrer")).map((t) => `line ${t.line} ${t.attrs.href}`)
@@ -401,6 +491,16 @@ function staticChecks() {
   // Inline handlers.
   const handlers = tags.flatMap((t) => Object.keys(t.attrs).filter((a) => /^on[a-z]+$/.test(a)).map((a) => `line ${t.line} <${t.name} ${a}>`))
   report("no inline event handlers", handlers.length === 0, handlers.length ? `${handlers.length} found` : "", handlers)
+
+  // An avatar is decoration unless it is a control (spec/rules.md, DESIGN.md
+  // "Avatar markup"): its host is aria-hidden="true" with no Tab stop, or a
+  // real <button> named by aria-label or aria-labelledby.
+  const hosts = tags.filter((t) => "data-avatar" in t.attrs)
+  const loud = hosts.filter((t) => {
+    if (t.name === "button") return !(t.attrs["aria-label"]?.trim() || t.attrs["aria-labelledby"]?.trim())
+    return t.attrs["aria-hidden"] !== "true" || Number(t.attrs.tabindex ?? -1) >= 0
+  }).map((t) => `line ${t.line} <${t.name} data-avatar="${t.attrs["data-avatar"]}"> is neither aria-hidden with no Tab stop nor a named button`)
+  report("every avatar host is aria-hidden or a named button", hosts.length > 0 && loud.length === 0, `${hosts.length} host(s)`, hosts.length ? loud : ["no [data-avatar] host found"])
 
   // Explanations live in the visual (DESIGN.md): in a pinned feature section,
   // no text follows the frame except the terminal, which is part of the visual.
@@ -478,6 +578,15 @@ function staticChecks() {
 }
 
 /* ---------- Playwright ---------- */
+
+/**
+ * The star count in the nav is the page's one call to another origin, and GitHub allows 60 calls an
+ * hour without a token. The checker answers in GitHub's place, so a busy hour of checks does not
+ * show up as a console error that the page did not cause.
+ */
+const answerForGitHub = (context) =>
+  context.route("https://api.github.com/**", (route) => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ stargazers_count: 4 }) }))
+
 
 function loadPlaywright() {
   const require = createRequire(import.meta.url)
@@ -825,6 +934,7 @@ async function browserChecks(url) {
   const origin = new URL(url).origin
   try {
     const probe = await browser.newPage()
+    await answerForGitHub(probe)
     await probe.goto(`${url}/`, { waitUntil: "load" })
     await probe.evaluate(PAGE_HELPERS)
     const schemes = await probe.evaluate(() => window.__siteCheck.schemes())
@@ -849,6 +959,7 @@ async function browserChecks(url) {
       for (const scheme of schemes) {
         const label = `${width}x${height} ${scheme}`
         const context = await browser.newContext({ viewport: { width, height }, colorScheme: scheme, reducedMotion: "no-preference" })
+        await answerForGitHub(context)
         await context.addInitScript(MOTION_RECORDER)
         const page = await context.newPage()
         const errors = []
