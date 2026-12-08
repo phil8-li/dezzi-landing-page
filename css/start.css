@@ -113,8 +113,22 @@
   background: rgb(255 255 255 / 0.06);
 }
 
+.mini-tab-avatar {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+
+.mini-tab-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .dock-icon,
-.dock-app img {
+.dock-tile {
   display: block;
   width: 52px;
   height: 52px;
@@ -124,8 +138,20 @@
   position: relative;
 }
 
-.dock-app img {
-  filter: drop-shadow(0 8px 16px rgb(74 93 249 / 0.35));
+.dock-tile {
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  corner-shape: superellipse(2);
+  background: linear-gradient(#232836, #0d1118);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14);
+  filter: drop-shadow(0 8px 16px color-mix(in srgb, var(--accent-fill) 35%, transparent));
+}
+
+.dock-tile img {
+  display: block;
+  width: 52px;
+  height: 52px;
 }
 
 .dock-dot {
@@ -144,7 +170,7 @@
   transition: opacity 300ms var(--ease-out) 1300ms;
 }
 
-.scene-mac.is-in .dock-app img {
+.scene-mac.is-in .dock-app .dock-tile {
   animation: dock-bounce 1000ms var(--ease-out) 300ms both;
 }
 

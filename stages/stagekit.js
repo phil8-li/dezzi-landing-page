@@ -9,7 +9,7 @@
  * No dependencies and no build step. See stages/README.md for the contract.
  */
 
-import { cursorMarkup } from "../avatar/index.js"
+import { cursorMarkup, loadKit } from "../avatar/index.js"
 
 // ---------- Reduced motion ----------
 
@@ -295,6 +295,17 @@ const BAKED = {
 // "arrow" is today's name for point; stages written before talk keep working.
 const KIND_ALIAS = { arrow: "point" }
 
+function applyKitGlyph(box, form, markup) {
+  box.innerHTML = markup
+  box.dataset.drawn = "kit"
+  const svg = box.firstElementChild
+  const named = (svg?.getAttribute("data-hot") || "").split(",").map(Number)
+  // The kit's cursor() already translates its svg by its hot spot
+  // (data-hot-x/y), so the box must not move it again.
+  const hot = svg?.hasAttribute("data-hot-x") ? [0, 0] : named.length === 2 && named.every(Number.isFinite) ? named : KIT_HOT[form]
+  Object.assign(box.style, { left: `${-hot[0]}px`, top: `${-hot[1]}px`, width: "32px", height: "32px", transformOrigin: `${hot[0]}px ${hot[1]}px` })
+}
+
 function avatarGlyph(form) {
   let markup = ""
   try {
@@ -303,27 +314,18 @@ function avatarGlyph(form) {
     console.warn(`Avatar cursor ${form} off:`, error)
   }
   const box = el("span", `sk-cursor-glyph ${form}`, { "aria-hidden": "true" })
-  let size
-  let hot
   if (markup) {
-    box.innerHTML = markup
-    box.dataset.drawn = "kit"
-    const svg = box.firstElementChild
-    const named = (svg?.getAttribute("data-hot") || "").split(",").map(Number)
-    // The kit's cursor() already translates its svg by its hot spot
-    // (data-hot-x/y), so the box must not move it again.
-    hot = svg?.hasAttribute("data-hot-x") ? [0, 0] : named.length === 2 && named.every(Number.isFinite) ? named : KIT_HOT[form]
-    size = 32
+    applyKitGlyph(box, form, markup)
   } else {
     const baked = BAKED[form]
     box.innerHTML = `<img src="${baked.src}" width="${baked.size}" height="${baked.size}" alt="">`
     box.dataset.drawn = "baked"
-    hot = baked.hot
-    size = baked.size
+    Object.assign(box.style, { left: `${-baked.hot[0]}px`, top: `${-baked.hot[1]}px`, width: `${baked.size}px`, height: `${baked.size}px`, transformOrigin: `${baked.hot[0]}px ${baked.hot[1]}px` })
+    loadKit().then(() => {
+      const live = cursorMarkup(form)
+      if (live) applyKitGlyph(box, form, live)
+    }).catch(() => {})
   }
-  // The element's origin is the hot spot: the glyph's box is pulled up and
-  // left by it, and presses scale about it.
-  Object.assign(box.style, { left: `${-hot[0]}px`, top: `${-hot[1]}px`, width: `${size}px`, height: `${size}px`, transformOrigin: `${hot[0]}px ${hot[1]}px` })
   return box
 }
 
