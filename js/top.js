@@ -132,11 +132,11 @@ function createHero(root) {
   const editHost = $("#edit [data-avatar='edit']")
   const editRoot = editHost?.closest("#edit")
   const small = matchMedia("(max-width: 699.98px)")
-  const SHUFFLE = [0.22, 0.34] // q: it walks along the edge over the turn's last stretch, as the planes flatten
-  const SHRINK = [0.14, 0.28] // q: it comes to the edit host's size as they flatten, before #edit's title shows above it
-  const SWAP = 0.6 // f: the edit host takes over as #edit's frame starts to come up under the landed mock
+  const GLIDE = [0.02, 0.34] // q: walks and scales in one continuous arc with TURN, so paws stay planted
+  const XFADE = [0.56, 0.78] // f: edit dissolves in over the landed hero host (no hard cut or alpha dip)
   let avatar = null // the hero host's handle, once the kit has grown it
-  let swapped = null
+  let natural = null // hero fur { w, h } at its grown size (scale 1), to match edit's painted fur box
+  let synced = false
   let along = -1 // where on the edge it holds now (0 to 1)
   let sized = 0 // its size now, while the walk draws it smaller than it was grown
   let last = null // the last scene frame's clocks, { q, f }
@@ -314,7 +314,16 @@ function createHero(root) {
 
   const size = () => Number((small.matches && host.dataset.sizeSm) || host.dataset.size)
   const head = () => 0.7 * size() // above the edge in a hold, to the fur's painted top
-  const endSize = () => Number((small.matches && editHost?.dataset.sizeSm) || editHost?.dataset.size) || size()
+  const endSize = () => {
+    const fallback = Number((small.matches && editHost?.dataset.sizeSm) || editHost?.dataset.size) || size()
+    if (!natural && avatar && !sized) {
+      const b = avatar.bounds()
+      if (b?.width && b?.height) natural = { w: b.width, h: b.height }
+    }
+    const eb = ctx.avatar("edit")?.bounds()
+    if (natural && eb?.width && eb?.height) return size() * Math.sqrt((eb.width / natural.w) * (eb.height / natural.h))
+    return fallback
+  }
   const endAt = () => {
     const at = Number.parseFloat(small.matches ? editHost?.dataset.atSm ?? editHost?.dataset.at : editHost?.dataset.at)
     return Number.isFinite(at) ? at : small.matches ? 0.6 : 0.74
@@ -334,36 +343,55 @@ function createHero(root) {
     avatar.place({ x: a.x - box.left, y: a.y - box.top, slope: Math.round(slope * 100) / 100, show })
   }
 
-  /** Each scene frame: it holds at 50%, walks to the edit host's place as the
-   *  planes flatten, and hands over to the edit host as #edit's frame comes up. */
+  /** Each scene frame: glides and scales smoothly along the edge with the planes,
+   *  keeping paws planted, then dissolves cleanly into the edit host. */
   function hold(q, f) {
     if (!avatar) return
-    const p = easeInOut(range(q, ...SHUFFLE))
+    const p = easeInOut(range(q, ...GLIDE))
     const at = lerp(0.5, endAt(), p)
     if (Math.abs(at - along) > 1e-4) edge.at.style.setProperty("--at", (along = at).toFixed(4))
-    // The edit host can be smaller: it is that size before the walk ends, so the swap shows no step.
-    // Set on every frame while it differs, because the kit drops a live size when it grows the coat again.
-    const k = easeInOut(range(q, ...SHRINK))
-    const px = lerp(size(), endSize(), k)
-    if (k > 0 || sized) avatar.resize(px, { live: true })
-    sized = k > 0 ? px : 0
-    // Two steps on the way: the body dips 2% of its size twice, the paws stay on the edge.
-    pin(1 - 0.03 * Math.abs(Math.sin(2 * Math.PI * p)))
-    swap(f >= SWAP, f)
+    const px = lerp(size(), endSize(), p)
+    if (p > 0 || sized) avatar.resize(px, { live: true })
+    sized = p > 0 ? px : 0
+    pin(1)
+    swap(f)
   }
 
-  function swap(on, f) {
+  function swap(f) {
     if (!editHost) {
       // No edit avatar on this page (a preview of the hero alone): it leaves with the mock.
       host.style.opacity = film.style.opacity
       host.style.visibility = f >= 1 ? "hidden" : ""
       return
     }
-    if (on === swapped) return
-    swapped = on
-    if (on) ctx.avatar("edit")?.sync(avatar)
-    host.style.visibility = on ? "hidden" : ""
-    editRoot.toggleAttribute("data-await-avatar", !on)
+    const mix = range(f, ...XFADE)
+    if (mix <= 0) {
+      synced = false
+      host.style.visibility = ""
+      host.style.opacity = ""
+      editRoot.setAttribute("data-await-avatar", "")
+      editHost.style.opacity = ""
+      editHost.style.pointerEvents = ""
+      return
+    }
+    if (!synced) {
+      synced = true
+      ctx.avatar("edit")?.sync(avatar)
+    }
+    editRoot.removeAttribute("data-await-avatar")
+    if (mix < 1) {
+      host.style.visibility = ""
+      // Edit reaches full opacity before hero fades out, so neither the fur
+      // alpha dips nor the hero's outer tips snap off at the end of the dissolve.
+      editHost.style.opacity = easeOut(range(mix, 0, 0.65)).toFixed(3)
+      host.style.opacity = (1 - easeOut(range(mix, 0.45, 1))).toFixed(3)
+      editHost.style.pointerEvents = "none"
+    } else {
+      host.style.visibility = "hidden"
+      host.style.opacity = ""
+      editHost.style.opacity = ""
+      editHost.style.pointerEvents = ""
+    }
   }
 
   /** Reduced motion: the planes rest flat; it holds at 50% with no travel, and
@@ -374,18 +402,24 @@ function createHero(root) {
     along = 0.5
     if (sized) avatar.resize(size(), { live: true })
     sized = 0
+    natural = null
     host.style.removeProperty("visibility")
     host.style.removeProperty("opacity")
     pin(1)
-    swapped = null
+    synced = false
     editRoot?.removeAttribute("data-await-avatar")
+    editHost?.style.removeProperty("opacity")
+    editHost?.style.removeProperty("pointer-events")
   }
+  small.addEventListener?.("change", () => (natural = null))
 
   // The entrance: 300ms after the headline paints, once per load (the kit
   // rises it from behind the edge and lands the paws), then one blink.
   const born = performance.now()
   if (host) ready("hero").then((a) => {
     avatar = a
+    const b = a.bounds()
+    if (b?.width && b?.height) natural = { w: b.width, h: b.height }
     if (ctx.reduced.matches) still()
     else if (last) hold(last.q, last.f)
     else ctx.requestTick()

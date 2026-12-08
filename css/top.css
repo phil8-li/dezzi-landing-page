@@ -171,12 +171,23 @@ h1 {
   box-shadow: 0 0 0 var(--ring) #fff, 0 0.1em 0.22em rgb(0 0 0 / 0.55);
 }
 
-/* The app stickers wear the brand mark's colors (assets/brand/mark.svg): its
-   dark ground and its layer's indigo, fixed like the mark's, so all three
-   stickers read as one family. */
+/* Both hero stickers sit on the dark icon ground and follow the active accent. */
 span.token-art {
   background: linear-gradient(#1e222d, #0c1014);
-  color: #7c8eff;
+  color: var(--accent);
+}
+
+.token-art-brand .avatar {
+  display: block;
+  width: 0.64em !important;
+  height: 0.64em !important;
+}
+
+.token-art-brand .avatar svg,
+.token-art-brand .avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .token-art .icon {
@@ -410,7 +421,7 @@ button.token:active {
   height: 32px;
   border-radius: 12px;
   corner-shape: superellipse(2);
-  background: #4a5df9;
+  background: var(--accent-fill);
   transform: translateX(calc(var(--chip) * 36px));
 }
 
@@ -463,7 +474,7 @@ button.token:active {
 }
 
 .tb-tool.is-on {
-  color: #fff;
+  color: var(--accent-on);
 }
 
 /* A pressed glyph draws half a unit heavier (css/icons.ts). */

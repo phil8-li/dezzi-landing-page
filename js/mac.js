@@ -1,21 +1,14 @@
-// Dezzi in your Dock (#mac): the window rises with the shared [data-rise],
-// then the avatar behind it plays the Mac app's launch greeting, once: it
-// rises from behind the window's top edge and blinks twice (the kit's
-// "behind" entrance). Its host is data-enter="manual", so it waits hidden
-// until then; under reduced motion the kit shows it at rest from the start.
-//
-// After the greeting, the Mac's arrow opens the More menu of the recent row
-// (marketing-site, not running) and rests on Start server, once. The fragment's markup is that
-// final frame (the open menu), so with no script or reduced motion it shows
-// at rest; this script closes it first and replays the click. The beat's
-// rules live here, not in css/mac.css, so the first view does not pay for
-// them.
+// Dezzi in your Dock (#mac): the greeting avatar rises smoothly with scroll
+// from behind the Mac window's top edge, reaching full height well before the
+// window passes mid-screen so a visitor never scrolls past it while small. Once
+// it reaches full height, it plays two blinks and the Mac arrow opens the
+// recent row's More menu (marketing-site, not running) and rests on Start
+// server, once. Under reduced motion or no script, both rest in their final
+// frame immediately.
 import { ready } from "../avatar/index.js"
 
-// The window's rise is 700ms of fade and 900ms of --ease-out travel, which
-// has landed to the eye by 700ms; the greeting starts 120ms after that.
-const LANDED_MS = 700 + 120
-// enter() resolves when the rise lands; the two blinks end about 500ms later.
+const FROM = 0.28 // already peeking as the window enters the lower viewport
+const REST = 0.835 // full greeting height above the window edge
 const BLINKS_MS = 560
 
 // The Mac's own arrow (the start screen is not the editor, so not the avatar
@@ -91,25 +84,47 @@ export function setup(root, ctx) {
     for (const [ms, step] of BEAT) later(ms, () => step(win))
   }
 
-  const greet = () =>
-    ready("mac")
-      .then((a) => a.enter())
-      .then(() => animate && !ctx.reduced.matches && later(BLINKS_MS, () => inView(lift.querySelector(".mac-menu")).then(click)))
+  let avatar = null
+  let shown = -1
+  let greeted = false
 
-  const arrive = () => {
-    if (ctx.reduced.matches) greet()
-    else later(LANDED_MS, greet)
+  const target = (top = win.getBoundingClientRect().top, vh = window.innerHeight) => {
+    if (ctx.reduced.matches) return REST
+    const p = ctx.easeOut(ctx.range(top, 1.08 * vh, 0.56 * vh))
+    return FROM + (REST - FROM) * p
   }
-  if (win.classList.contains("is-in")) arrive()
-  else ctx.onArrive(win, arrive)
 
-  // Reduced motion turned on part way: the rest frame, menu open, no cursor.
+  const update = (rect = win.getBoundingClientRect(), vh = window.innerHeight) => {
+    if (!avatar) return
+    const f = target(rect.top, vh)
+    if (Math.abs(f - shown) > 0.0005) {
+      shown = f
+      avatar.show(f)
+    }
+    if (!greeted && f >= REST - 0.04) {
+      greeted = true
+      if (animate && !ctx.reduced.matches) {
+        avatar.greeting(true)
+        later(BLINKS_MS, () => inView(lift.querySelector(".mac-menu")).then(click))
+      }
+    }
+  }
+
+  ctx.addScene(win, update)
+  ready("mac").then((a) => {
+    avatar = a
+    update()
+    ctx.requestTick()
+  })
+
+  // Reduced motion turned on part way: the rest frame, full avatar, menu open, no cursor.
   const rest = () => {
     if (!ctx.reduced.matches) return
     timers.forEach(clearTimeout)
     io?.disconnect()
     for (const key of ["menu", "cursor", "cursorOn", "cursorPress"]) delete win.dataset[key]
     lift?.querySelector(".mac-cursor")?.remove()
+    if (avatar) avatar.show((shown = REST))
   }
   ctx.reduced.addEventListener?.("change", rest)
 

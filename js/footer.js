@@ -12,7 +12,6 @@ const PAD = 8 // the selection frame around the coat's drawn bounds
 const EDGE = 16 // the frame stops this far inside the screen's sides
 const TAG = 9 + 22 // the tag's gap above the frame, and its height
 const GAP = 24 // between the inspector and the tag, when it sits above
-const FROM = 0.25 // the share of the body showing when the rise starts
 const phone = matchMedia("(max-width: 699.98px)")
 const stacked = matchMedia("(max-width: 1000px)") // the band stacked, the inspector above the giant
 const RANGE = { phone: [240, 480, 440], wide: [480, 960, 880] }
@@ -148,6 +147,8 @@ function wheel(form) {
 
 export function setup(root, runtime) {
   ctx = runtime
+  const stage = $(".footer-stage", root) || root
+  const band = $(".footer-band", root)
   const form = $("[data-tweak]", root)
   const host = $('[data-avatar="footer"]', root)
   const sel = $("[data-sel]", root)
@@ -156,14 +157,15 @@ export function setup(root, runtime) {
   const track = sizeInput.closest(".tweak-track")
   let giant = null
   let shown = -1 // the share of the body above the bottom edge, as applied
+  let lastLag = -1
   let regrow = 0
 
   form.addEventListener("submit", (event) => event.preventDefault())
   wheel(form)
 
   const final = () => (phone.matches ? 0.7 : 0.63)
-  let geo = null // the coat at `final`, in px of the footer, and the px it moves per unit of show
-  let ceiling = 0 // the highest the frame's top may go: under the band, or under the inspector
+  let geo = null // the coat at `final`, in px of .footer-stage, and the px it moves per unit of show
+  let ceiling = 0 // the highest the frame's top may go at rest (keeps room for the tag + parallax)
 
   // The coat's drawn bounds: the strands' own paths, not the eyes' clipped lids.
   function coat() {
@@ -181,19 +183,40 @@ export function setup(root, runtime) {
     giant.show(final() - 0.1)
     const b = coat()
     giant.show(Math.max(0, shown))
-    const box = root.getBoundingClientRect()
+    const box = stage.getBoundingClientRect()
     geo = { left: a.l - box.left, right: a.r - box.left, top: a.t - box.top, unit: (b.t - a.t) / 0.1 }
   }
 
   // At rest it shows 63% (70% on phones); a giant grown past the room sinks
-  // instead, so its tag never meets the text above it.
+  // instead, so its tag never clips the top edge or meets the inspector.
   const rest = () => final() - Math.max(0, ceiling - (geo.top - PAD)) / geo.unit
-  // The rise, scroll-linked: from 25% shown to its rest as the landed coat's
-  // top crosses from 1.47 to 0.87 screens down, so it is up before the page ends.
-  function target(top = root.getBoundingClientRect().top) {
-    if (ctx.reduced.matches) return rest()
-    const vh = innerHeight
-    return FROM + (rest() - FROM) * ctx.easeOut(ctx.range(top + geo.top, 1.47 * vh, 0.87 * vh))
+
+  // Linear three-layer scroll parallax as #footer enters the viewport (p: 0 -> 1,
+  // settling at 0px at the bottom of the page). Staying linear keeps the depth
+  // separation vivid the whole time .footer-band and the giant are on screen
+  // together: the giant drifts slower in back, the inspector floats mid-depth,
+  // and the bottom menu glides faster in front across the giant's lower fur.
+  function parallaxLag(top = root.getBoundingClientRect().top, vh = innerHeight) {
+    if (ctx.reduced.matches) return 0
+    const p = ctx.clamp((vh - top) / Math.max(1, root.offsetHeight))
+    return p >= 0.996 ? 0 : 1 - p
+  }
+  function target(lag = parallaxLag()) {
+    const r = rest()
+    if (!lag) return r
+    const maxShift = stacked.matches ? 36 : 64
+    const floorTop = stacked.matches ? form.offsetTop + form.offsetHeight + GAP : 4
+    const roomAbove = Math.max(0, geo.top + (final() - r) * geo.unit - PAD - TAG - floorTop)
+    const shift = Math.min(maxShift, roomAbove)
+    return Math.min(0.92, r + (shift / geo.unit) * lag)
+  }
+  function paintParallax(lag) {
+    if (Math.abs(lag - lastLag) < 0.0005) return
+    lastLag = lag
+    const menuShift = stacked.matches ? 64 : 110
+    const tweakShift = stacked.matches ? 18 : 28
+    if (band) band.style.transform = lag > 0.004 ? `translate3d(0, ${(menuShift * lag).toFixed(1)}px, 0)` : ""
+    form.style.transform = lag > 0.004 ? `translate3d(0, ${(-tweakShift * lag).toFixed(1)}px, 0)` : ""
   }
   function show(f = target()) {
     shown = f
@@ -201,15 +224,15 @@ export function setup(root, runtime) {
     frame()
   }
 
-  // The selection: the coat's drawn bounds plus 8px, cut by the footer's
-  // bottom edge, and never closer than 16px to the screen's sides.
+  // The selection: the coat's drawn bounds plus 8px, extending down behind the
+  // bottom menu so the menu occludes it cleanly as parallax moves.
   function frame() {
-    const h = root.offsetHeight
+    const h = stage.offsetHeight
     const left = Math.max(EDGE, geo.left - PAD)
-    const right = Math.min(root.clientWidth - EDGE, geo.right + PAD)
+    const right = Math.min(stage.clientWidth - EDGE, geo.right + PAD)
     const top = geo.top + (final() - shown) * geo.unit - PAD
     sel.style.width = `${right - left}px`
-    sel.style.height = `${h - top + 40}px`
+    sel.style.height = `${h - top + 160}px`
     sel.style.transform = `translate(${left}px, ${top}px)`
   }
 
@@ -227,35 +250,45 @@ export function setup(root, runtime) {
     }, 280)
   }
 
-  // Lays out on the giant. Wide, the footer is one screen (CSS) and the giant
-  // sinks to fit under the band; stacked, the footer grows to hold the giant at
-  // its rest under the inspector. Then the inspector goes beside the frame.
+  // Lays out on the giant inside .footer-stage. Wide, the giant sits above the
+  // bottom menu with room for its tag + parallax; stacked, .footer-stage grows
+  // under the inspector to hold the giant at its rest.
   function measure() {
     if (!giant) return
     capture()
-    // Stacked: the frame's distance from the bottom edge, plus the tag and the gap.
-    const room = stacked.matches ? Math.ceil(root.offsetHeight - geo.top + PAD + TAG + GAP) : 0
+    const room = stacked.matches ? Math.ceil(stage.offsetHeight - geo.top + PAD + TAG + GAP + 44) : 0
     root.style.setProperty("--giant-room", `${room}px`)
     capture()
-    const above = stacked.matches ? form : $(".footer-band", root)
-    ceiling = above.offsetTop + above.offsetHeight + GAP + TAG
+    ceiling = stacked.matches ? form.offsetTop + form.offsetHeight + GAP + TAG + 44 : TAG + 32
     if (stacked.matches) form.style.left = form.style.top = form.style.right = ""
     else {
       const top = geo.top - PAD + (final() - rest()) * geo.unit
-      form.style.left = `${Math.min(root.clientWidth - 32 - form.offsetWidth, geo.right + PAD + 28)}px`
-      form.style.top = `${Math.max(top + 60, 450)}px`
+      const maxTop = Math.max(88, stage.offsetHeight - form.offsetHeight - 28)
+      form.style.left = `${Math.min(stage.clientWidth - 32 - form.offsetWidth, geo.right + PAD + 28)}px`
+      form.style.top = `${Math.round(ctx.clamp(top + 96, 88, maxTop))}px`
       form.style.right = "auto"
     }
-    show()
+    const lag = parallaxLag()
+    lastLag = -1
+    paintParallax(lag)
+    show(target(lag))
     ctx.requestTick()
   }
 
-  ctx.addScene(root, (rect) => {
+  ctx.addScene(root, (rect, vh) => {
     if (!geo) return
-    const f = target(rect.top)
+    const lag = parallaxLag(rect.top, vh)
+    paintParallax(lag)
+    const f = target(lag)
     if (Math.abs(f - shown) > 0.0005) show(f)
   })
-  ctx.reduced.addEventListener("change", () => geo && show())
+  ctx.reduced.addEventListener("change", () => {
+    if (!geo) return
+    const lag = parallaxLag()
+    lastLag = -1
+    paintParallax(lag)
+    show(target(lag))
+  })
 
   // Size: a transform while it moves, the coat grown again 150ms after.
   const grow = () => {
