@@ -1,0 +1,18 @@
+/* Point at it. Leave a note. (#notes): the pinned feature layout, shared
+   from styles.css. The talk avatar tags the stage's lifted unit; js/notes.js
+   places it, and it shows only while a unit is up. */
+#notes [data-avatar="notes"] {
+  transition: opacity 200ms var(--ease-out);
+}
+
+#notes .frame:not([data-tagged]) [data-avatar="notes"] {
+  opacity: 0;
+}
+
+/* Phones: the list's avatar rises above the frame's top edge (styles.css,
+   pinned sections, --av-room). */
+@media (max-width: 699.98px) {
+  #notes {
+    --av-room: 84px;
+  }
+}

@@ -1,0 +1,77 @@
+/* The avatar kit's lab page: every mood, hug and pointer behavior on one page. */
+@font-face { font-family: "Inter"; src: url("../assets/fonts/InterVariable-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url("../assets/fonts/InstrumentSans-latin.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+:root {
+  --bg: #000; --raised: #111; --line: rgb(255 255 255 / 0.08); --line-strong: rgb(255 255 255 / 0.14);
+  --text: #fafafa; --text-2: #a1a1aa; --text-3: #8a8a93;
+  --font: "Inter", -apple-system, system-ui, sans-serif; --display: "Instrument Sans", var(--font); --mono: ui-monospace, "SF Mono", Menlo, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 var(--font); }
+main { overflow-x: clip; max-width: 1240px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 40px) 160px; }
+h1 { font: 600 44px/1.1 var(--display); letter-spacing: -0.02em; margin: 0 0 12px; }
+h2 { font: 600 26px/1.2 var(--display); letter-spacing: -0.01em; margin: 96px 0 6px; }
+.lede, .note { color: var(--text-2); max-width: 70ch; margin: 0 0 28px; }
+.note { font-size: 13px; color: var(--text-3); margin: 0 0 24px; }
+code { font: 13px var(--mono); color: var(--text-2); }
+
+/* Accent switcher */
+.accents { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 12px 0; background: rgb(0 0 0 / 0.86); backdrop-filter: blur(12px); }
+.accents span { color: var(--text-3); font-size: 13px; margin-right: 6px; }
+.accents button { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px 0 8px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--raised); color: var(--text-2); font: 500 13px var(--font); cursor: pointer; }
+.accents button i { width: 16px; height: 16px; border-radius: 5px; }
+.accents button[aria-pressed="true"] { color: var(--text); border-color: rgb(255 255 255 / 0.4); }
+.accents button:focus-visible, .lab-controls button:focus-visible { outline: 2px solid #90a3ff; outline-offset: 2px; }
+
+/* Grids of labeled cells */
+.grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(var(--cell, 200px), 1fr)); }
+.cell { position: relative; border-radius: 16px; background: #0a0a0a; border: 1px solid var(--line); padding: 14px 14px 12px; display: flex; flex-direction: column; gap: 10px; min-height: var(--h, 220px); }
+.cell .stage { flex: 1; display: grid; place-items: center; min-height: calc(var(--s, 0px) + 30px); }
+.cell.wide { grid-column: span 2; }
+.cell b { font: 600 15px var(--font); }
+.cell small { display: block; color: var(--text-3); font-size: 12px; line-height: 1.4; }
+
+/* Hug samples: a card and a screenshot, each the target */
+.hugs { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.hug { border-radius: 20px; background: #070707; border: 1px solid var(--line); padding: 18px 18px 22px; min-width: 0; }
+.hug header { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+.hug header b { font: 600 15px var(--font); }
+.hug header small { color: var(--text-3); font-size: 12px; text-align: right; }
+.room { position: relative; display: flex; align-items: flex-end; justify-content: center; padding-top: var(--room, 150px); }
+.card { position: relative; width: 100%; max-width: 420px; border-radius: 20px; background: var(--raised); border: 1px solid var(--line); padding: 22px 22px 24px; }
+.card h3 { margin: 0 0 6px; font: 600 19px/1.3 var(--display); }
+.card p { margin: 0; color: var(--text-2); font-size: 14px; max-width: 18ch; }
+.card .big { font: 600 44px/1 var(--display); margin-bottom: 10px; }
+.shot { position: relative; width: 100%; max-width: 520px; aspect-ratio: 16 / 10; border-radius: 14px; background: #111 url("../assets/shots/dezzi/edit-base-1280.webp") center top / cover; }
+.footer-band { position: relative; width: 100%; height: 260px; border-radius: 14px; overflow: clip; background: #000; border: 1px solid var(--line); }
+.footer-band.is-shot { background: #000 url("../assets/shots/dezzi/canvas-1280.webp") center 20% / cover; }
+.footer-band p { position: relative; z-index: 2; margin: 18px 20px; color: var(--text-2); font-size: 13px; max-width: 22ch; }
+
+/* Pointer demos */
+.lab-controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
+.lab-controls button { height: 32px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--raised); color: var(--text); font: 500 13px var(--font); cursor: pointer; }
+.lab-controls button[aria-pressed="true"] { background: rgb(255 255 255 / 0.14); }
+
+/* A unit near the screen's side: under 700px wide the card sits on main's 20px gutter. */
+.edge { margin-top: 28px; }
+.edge header { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 76px; }
+.edge header b { font: 600 15px var(--font); }
+.edge header small { color: var(--text-3); font-size: 12px; text-align: right; }
+.edge .card { padding-left: 22px; }
+
+/* Tall enough that the frame's "Avatar" tag (26px over the frame) clears the box's clip and the band's copy. */
+.giant { position: relative; height: 784px; border-radius: 20px; border: 1px solid var(--line); overflow: clip; background: #000; }
+.giant .band { position: relative; z-index: 2; padding: 32px; max-width: 360px; }
+.giant .band b { font: 600 20px var(--display); display: block; }
+.giant .band p { color: var(--text-2); margin: 6px 0 0; }
+.frame { position: absolute; z-index: 3; border: 1.25px solid var(--accent-ring, #798cff); pointer-events: none; }
+.frame::before { content: "Avatar"; position: absolute; left: -1px; top: -26px; padding: 2px 7px; border-radius: 6px; background: #4a5df9; color: #fff; font: 500 12px/18px var(--font); }
+
+@media (max-width: 699px) {
+  .cell.wide { grid-column: auto; }
+  .cell .stage { min-height: calc(var(--s-sm, var(--s, 0px)) + 30px); }
+  h1 { font-size: 30px; }
+  .hugs { grid-template-columns: 1fr; }
+  .giant { height: 560px; }
+}

@@ -1,0 +1,683 @@
+/* The hero (#top): the pinned scene, the token, the three planes and the
+   editor's toolbar. Its script is js/top.js. */
+
+/* ---------- Hero: a pinned scene ----------
+   The track is tall and the stage sticks, so scrolling plays the scene:
+   the planes turn flat and land. js/top.js maps scroll to each transform. */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: 900px;
+  background: radial-gradient(60% 40% at 50% 0%, var(--accent-glow), transparent 70%);
+  pointer-events: none;
+}
+
+/* With WebGL, the blinds take the glow's place (backgrounds.js). */
+.js:not(.no-webgl) .hero::before {
+  display: none;
+}
+
+/* The blinds behind the mockup, from the top of the viewport. */
+.hero-blinds {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: 100vh;
+  height: 100svh;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1200ms var(--ease-out);
+}
+
+/* The footer's fade turned over: full at the top, gone at the bottom. */
+.hero-blinds {
+  --rise: 100%;
+  --fade-to: 0deg;
+}
+
+.hero-track {
+  position: relative;
+  /* The stage and one screen of landing, whose last 60vh is the next
+     track's lead-in (data-lead). */
+  height: 200vh;
+}
+
+.hero-stage {
+  --caption-h: 40px;
+  --film-w: min(var(--wrap), calc(100vw - 2 * var(--gutter)), calc((100svh - 92px - var(--caption-h) - 12px) * 1.6 + 12px));
+  --film-h: calc((var(--film-w) - 12px) / 1.6 + 12px);
+  /* The window and its caption sit centred in the space under the nav. */
+  --film-top: max(84px, calc(64px + (100svh - 64px - var(--film-h) - var(--caption-h)) / 2));
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+/* Above the film: the tilted stack reaches up behind the buttons and would
+   take their clicks. */
+.hero-copy {
+  position: absolute;
+  top: clamp(56px, 13vh, 150px);
+  left: 0;
+  right: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  will-change: transform, opacity;
+}
+
+h1 {
+  max-width: 18em;
+  font-family: var(--display);
+  font-size: clamp(34px, 5.4vw, 68px);
+  font-weight: 500;
+  line-height: 1.36;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+/* Hard breaks keep the cycling word from rewrapping the lines above it: the
+   first line ends at "to", so only the second line moves. A phone breaks
+   after "the" and "your" instead, so only the last line moves. */
+.br-sm {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .br-lg {
+    display: none;
+  }
+
+  .br-sm {
+    display: inline;
+  }
+
+  .hero-copy {
+    top: max(56px, 17vh);
+  }
+
+  /* Its widest line, "Bring Dezzi to your" with the pill, is about 10em:
+     the size that keeps it on one line between the gutters. */
+  h1 {
+    font-size: min(34px, (100vw - 2 * var(--gutter)) / 10.2);
+  }
+}
+
+/* Words as objects: a solid pill behind a word, and a sticker, die-cut in
+   white, at the pill's start. The pill is opaque so it reads as one object,
+   not a tint over the page. It is a ::before, so the word keeps the heading's
+   own line box; the button one cycles the kind of app (js/top.js), its old and
+   new words stacked in one clipped cell.
+   The sticker is 0.8em with the brand mark's corners (7 of its 32), ringed in
+   white. The pill clears the ring by the same gap above, below and before
+   it, and its corners are the ring's plus that gap, so the two are
+   concentric. */
+.token {
+  --pill: color-mix(in oklab, var(--accent-fill) 36%, #050505);
+  --art: 0.8em;
+  --art-radius: 0.175em;
+  --ring: 0.05em;
+  --gap: 0.17em;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: baseline;
+  margin-inline: 0.02em;
+  padding: 0 0.42em 0 calc(var(--ring) + var(--gap));
+  border: 0;
+  border-radius: calc(var(--art-radius) + var(--ring) + var(--gap));
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  white-space: nowrap;
+  vertical-align: baseline;
+}
+
+.token::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  z-index: -1;
+  height: calc(var(--art) + 2 * (var(--ring) + var(--gap)));
+  border-radius: inherit;
+  background: var(--pill);
+  transform: translateY(-50%);
+  transition: background-color 180ms var(--ease-hover);
+}
+
+.token-art {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  align-self: center;
+  width: var(--art);
+  height: var(--art);
+  margin-right: 0.24em;
+  border-radius: var(--art-radius);
+  box-shadow: 0 0 0 var(--ring) #fff, 0 0.1em 0.22em rgb(0 0 0 / 0.55);
+}
+
+/* The app stickers wear the brand mark's colors (assets/brand/mark.svg): its
+   dark ground and its layer's indigo, fixed like the mark's, so all three
+   stickers read as one family. */
+span.token-art {
+  background: linear-gradient(#1e222d, #0c1014);
+  color: #7c8eff;
+}
+
+.token-art .icon {
+  width: 0.58em;
+  height: 0.58em;
+  stroke-width: 2.4;
+}
+
+.token-words {
+  display: inline-grid;
+  overflow-x: clip;
+}
+
+.token-word {
+  grid-area: 1 / 1;
+  justify-self: start;
+}
+
+button.token {
+  cursor: pointer;
+}
+
+button.token:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  button.token:hover {
+    --pill: color-mix(in oklab, var(--accent-fill) 46%, #050505);
+  }
+}
+
+button.token:active {
+  --pill: color-mix(in oklab, var(--accent-fill) 54%, #050505);
+}
+
+/* The staged entrance: the copy arrives in reading order, 100ms apart, once. */
+.hero-copy > * {
+  animation: hero-rise 800ms var(--ease-out) both;
+}
+
+.hero-copy > :nth-child(2) { animation-delay: 100ms; }
+.hero-copy > :nth-child(3) { animation-delay: 200ms; }
+.hero-copy > :nth-child(4) { animation-delay: 300ms; }
+.hero-copy > :nth-child(5) { animation-delay: 380ms; }
+
+/* It waits for js/top.js to place it, or 600ms without it. */
+.js .hero-copy:not(.is-placed) > * {
+  animation-delay: 600ms;
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+    filter: blur(6px);
+  }
+}
+
+/* Three planes in one 3D stack: the app at the bottom, Dezzi's panels
+   on a sheet of glass above it, and the toolbar on top. js/top.js holds them
+   apart in a gentle 3/4 view, then lands them one after another on scroll,
+   where they line up pixel for pixel into the real screenshot. */
+.hero-film {
+  position: absolute;
+  top: var(--film-top);
+  left: 50%;
+  width: var(--film-w);
+  margin-left: calc(var(--film-w) / -2);
+  perspective: 2200px;
+  animation: film-arrive 900ms var(--ease-out) 300ms both;
+}
+
+@keyframes film-arrive {
+  from {
+    opacity: 0;
+  }
+}
+
+/* No will-change on the stack or its planes: a layer promoted at the small
+   opening scale keeps that raster, and the flat frame would come out soft.
+   The 3D transforms promote them anyway, re-rastered at each scale. */
+.stack {
+  position: relative;
+  transform-style: preserve-3d;
+  transform-origin: 50% 50%;
+}
+
+/* Edges of turned planes: a transparent outline and a hidden back face make
+   the browser antialias them instead of stepping them. */
+.plane-app,
+.plane {
+  outline: 1px solid transparent;
+  backface-visibility: hidden;
+}
+
+/* The app dims while Dezzi's layer hovers over it, so the eye goes to the layer. */
+.plane-app .frame-view::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: #0a0a0b;
+  opacity: var(--dim, 0);
+  pointer-events: none;
+}
+
+.plane {
+  position: absolute;
+  inset: calc(var(--frame-inset) + 1px);
+  border-radius: var(--radius-shot);
+  pointer-events: none;
+}
+
+.plane-chrome {
+  --lift: 0;
+  --seam-l: 0.15;
+  --seam-r: 0.8375;
+  overflow: hidden;
+  box-shadow: 0 32px 64px -32px rgb(0 0 0 / calc(0.55 * var(--lift)));
+}
+
+/* The layer itself: a sheet of clear glass the panels sit on, lit along its
+   top edge. */
+.plane-chrome::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.22);
+  opacity: var(--lift);
+}
+
+.plane-tools {
+  overflow: visible;
+}
+
+/* Lifted, the toolbar casts its shadow; landed (lift 0) it lies on the
+   capture's own toolbar, whose shadow is in the picture. */
+.plane-tools .tb {
+  box-shadow:
+    0 calc(18px + 6px * var(--lift, 0)) 56px rgb(0 0 0 / calc(0.55 * var(--lift, 0))),
+    0 0 0 1px rgb(255 255 255 / 0.08),
+    inset 0 1px 0 rgb(255 255 255 / 0.1);
+}
+
+/* edit-base has the toolbar in it. While the drawn one floats, this hides
+   it: the page's canvas color over the toolbar and its shadow, stopping
+   under the selection line above (capture px 556-1044, 939-1000). */
+.tb-patch {
+  position: absolute;
+  left: 34.75%;
+  top: 93.9%;
+  width: 30.5%;
+  height: 6.1%;
+  background: #faf8f4;
+  opacity: var(--patch, 0);
+  -webkit-mask: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+  mask: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+}
+
+/* Where the app plane's top edge is on screen (js/top.js reads them). */
+.hero-edge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.hero-edge[data-edge="r"] {
+  left: 100%;
+}
+
+.hero-edge[data-edge="at"] {
+  left: calc(var(--at, 0.5) * 100%);
+}
+
+/* The avatar holds that edge; js/top.js places it. */
+.hero-stage > .avatar {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/* A coordinate space the size of the captures (1600x1000), scaled to the
+   frame, so drawings laid over a screenshot land on its pixels at any width. */
+.shot-space {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1600px;
+  height: 1000px;
+  transform: scale(var(--k, 0.75));
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+/* ---------- The editor's toolbar, redrawn at its real size ----------
+   Every number is the running editor's computed style (1600x1000 viewport):
+   a 364x40 pill 12px off the bottom, ten 32px squares 4px apart. */
+.tb {
+  position: absolute;
+  left: 618px;
+  top: 948px;
+  display: flex;
+  gap: 4px;
+  padding: 3px;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 16px;
+  corner-shape: superellipse(2); /* the editor's squircle, on every corner in the bar */
+  background: #171717;
+  box-shadow:
+    0 18px 56px rgb(0 0 0 / 0.42),
+    0 0 0 1px rgb(255 255 255 / 0.08),
+    inset 0 1px 0 rgb(255 255 255 / 0.1);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transform-origin: 50% 100%;
+  pointer-events: auto;
+}
+
+.tb-chip {
+  --chip: 0;
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 32px;
+  height: 32px;
+  border-radius: 12px;
+  corner-shape: superellipse(2);
+  background: #4a5df9;
+  transform: translateX(calc(var(--chip) * 36px));
+}
+
+.tb.is-touring .tb-chip {
+  transition: transform 520ms var(--ease-out);
+}
+
+.tb-tool {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 12px;
+  corner-shape: superellipse(2);
+  color: #fafafa;
+  transition:
+    color 200ms var(--ease-out),
+    background-color 150ms var(--ease-out);
+}
+
+/* The editor's hover square (bgHoverQuiet), shown with the tip it arms. */
+.tb-tool:hover:not(.is-on),
+.tb-tool.show-tip:not(.is-on) {
+  background: #2e2e2e;
+}
+
+.tb-tool.is-dim {
+  color: rgb(255 255 255 / 0.62);
+}
+
+.tb-tool svg {
+  grid-area: 1 / 1;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: opacity 200ms var(--ease-out);
+}
+
+.tb-tool .tb-on,
+.tb-tool.is-on .tb-off {
+  opacity: 0;
+}
+
+.tb-tool.is-on .tb-on {
+  opacity: 1;
+}
+
+.tb-tool.is-on {
+  color: #fff;
+}
+
+/* A pressed glyph draws half a unit heavier (css/icons.ts). */
+.tb-tool.is-on svg {
+  stroke-width: 2.5;
+}
+
+.tb-tool::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  width: var(--tip-w, auto); /* whole pixels, as the editor sizes its tip (js/top.js) */
+  padding: 6px 12px;
+  text-align: center;
+  border-radius: 12px;
+  corner-shape: superellipse(2);
+  background: #171717;
+  box-shadow:
+    0 14px 44px rgb(0 0 0 / 0.36),
+    0 0 0 1px rgb(255 255 255 / 0.08),
+    inset 0 1px 0 rgb(255 255 255 / 0.1);
+  color: #fafafa;
+  font: 400 12px/16px -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "SF Pro", ui-sans-serif, system-ui, sans-serif;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, 4px) scale(0.96);
+  transform-origin: 50% 100%;
+  transition:
+    opacity 150ms ease,
+    transform 220ms var(--ease-out);
+  pointer-events: none;
+}
+
+.tb-tool:hover::after,
+.tb-tool.show-tip::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Measured: centred on the tool and snapped to a whole pixel, as the editor
+   places it (Math.round of the left edge). */
+.tb-tool.is-sized::after {
+  left: round(50% - var(--tip-w) / 2, 1px);
+  transform: translateY(4px) scale(0.96);
+}
+
+.tb-tool.is-sized:hover::after,
+.tb-tool.is-sized.show-tip::after {
+  transform: none;
+}
+
+/* The hero's app sits bare, with no rim, matte or hairline around the shot:
+   only its cast shadow. The planes above it cover the shot edge to edge. */
+.frame.frame-hero {
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-shot);
+  background: none;
+  box-shadow: 0 24px 80px -24px rgb(0 0 0 / 0.7);
+}
+
+.frame-hero .frame-view {
+  outline: 0;
+}
+
+.stack > .plane {
+  inset: 0;
+}
+
+/* The hero's mock (1600x1000) lands in Design like Figma's frame; the edit
+   stage is designed at 1000x625, the same 1.6, so the frame needs no
+   letterbox and the mock lands on the stage's exact rect. */
+
+/* The camera: scroll pushes in and pans across this layer, never the frame. */
+.frame-zoom {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+.frame-zoom > img,
+.strip > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The editor, cut into the three columns it really has: the left panel, the
+   app, and the inspector (edit-base's panel edges: 240 and 1340 of 1600).
+   Each strip is the whole shot clipped to its column, so the pixels line up
+   exactly at rest, and the panels can slide in from the edges they dock to. */
+.strip {
+  position: absolute;
+  inset: 0;
+  will-change: transform, opacity;
+}
+
+.frame-zoom {
+  --seam-l: 0.15;
+  --seam-r: 0.8375;
+}
+
+.strip-left {
+  clip-path: inset(0 calc((1 - var(--seam-l)) * 100%) 0 0);
+}
+
+.strip-center {
+  clip-path: inset(0 calc((1 - var(--seam-r)) * 100%) 0 calc(var(--seam-l) * 100%));
+}
+
+.strip-right {
+  clip-path: inset(0 0 0 calc(var(--seam-r) * 100%));
+}
+
+/* In the hero the panels lift off the app, where the editor's 1px divider at
+   each seam would read as a light rim on the panel. Its strips stop 3 shot
+   pixels short of the seam (the divider plus its resampling blur); landed,
+   the gap shows the frame's #171717, the panel's own fill. */
+.plane-chrome .strip-left {
+  clip-path: inset(0 calc((1 - var(--seam-l)) * 100% + 0.1875%) 0 0);
+}
+
+.plane-chrome .strip-right {
+  clip-path: inset(0 0 0 calc(var(--seam-r) * 100% + 0.1875%));
+}
+
+@media (max-width: 760px) {
+  .hero-stage {
+    --caption-h: 28px;
+  }
+}
+
+/* Grain (NOISE in backgrounds.js) masked onto the CSS glow the hero falls
+   back to without WebGL. */
+.hero::before {
+  -webkit-mask: var(--grain) 0 0 / 256px 256px;
+  mask: var(--grain) 0 0 / 256px 256px;
+}
+
+/* ---------- Without script ----------
+   The scenes are laid out for js/top.js to play. Without it, they rest in
+   their final frame, stacked like the rest of the page. */
+
+html:not(.js) .hero-track {
+  height: auto;
+}
+
+html:not(.js) .hero-stage {
+  position: relative;
+  height: auto;
+  overflow: visible;
+}
+
+html:not(.js) .hero-copy {
+  position: relative;
+  top: auto;
+  padding-top: calc(64px + clamp(48px, 8vw, 96px));
+}
+
+/* The capture has its own toolbar; the drawn one needs script. */
+html:not(.js) .plane-tools {
+  display: none;
+}
+
+html:not(.js) .hero-film {
+  position: relative;
+  top: auto;
+  left: auto;
+  margin: clamp(48px, 7vw, 72px) auto 0;
+}
+
+/* Reduced motion: the hero rests in its final frame (see styles.css). */
+@media (prefers-reduced-motion: reduce) {
+  .hero-track {
+    height: auto;
+  }
+
+  .hero-stage {
+    position: relative;
+    height: auto;
+    overflow: visible;
+  }
+
+  .hero-copy {
+    position: relative;
+    top: auto;
+    padding-top: clamp(64px, 10vw, 112px);
+  }
+
+  .hero-film {
+    position: relative;
+    top: auto;
+    left: auto;
+    margin: clamp(48px, 7vw, 72px) auto 0;
+  }
+
+  .hero-film,
+  .stack,
+  .plane {
+    transform: none !important;
+  }
+
+  /* Room for the avatar's head (0.67 of 224px) and 56px above it. */
+  .js .hero-film {
+    margin-top: 206px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) and (max-width: 699.98px) {
+  .js .hero-film {
+    margin-top: 144px;
+  }
+}

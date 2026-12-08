@@ -1,8 +1,11 @@
 /*
- * Stage "edit": the real editor (a midday capture) bare, filling the stage,
- * and the one unit each beat is about rebuilt and lifted in place over it.
- * Every px here is a capture CSS px (the 1600 × 1000 page the 2400 files were
- * shot from); edit.js owns placement. Scoped under .st-edit.
+ * Stage "edit": today's editor (a dezzi capture) bare, filling the stage, and
+ * the one unit each beat is about rebuilt and lifted in place over it. Every
+ * px here is a capture CSS px (the 1600 × 1000 page the 2400 files were shot
+ * from); edit.js owns placement. Values from the app's tokens (tokens.ts,
+ * dark): panel #171717, field lift 6% (#252525), raised lift 12% (#333),
+ * border 10% white, strong border 15%, muted ink 75%, accent #798cff, guide
+ * #f14445. Scoped under .st-edit.
  */
 
 @font-face {
@@ -18,38 +21,35 @@
   font-display: block;
 }
 
-/* The capture: the whole scene, under everything. */
 .st-edit .sk-screen { position: absolute; inset: 0; overflow: hidden; }
 
-/* ---------- Lifted units ---------- */
+/* ---------- Capture-px layers over the capture ---------- */
 
-/* A unit is a piece of the page (or of a panel) cut out with 16px of its own
-   ground, so at the lift's first frame it lies on the capture seamlessly. */
-.st-edit .unit {
-  position: absolute;
-  left: 0;
-  top: 0;
-  z-index: 5;
-  box-sizing: border-box;
-  opacity: 0;
-  border-radius: 12px;
-  transition: opacity 300ms cubic-bezier(0.4, 0, 0.2, 1);
-}
+.st-edit .cap { transform-origin: 0 0; pointer-events: none; }
+/* Above the shown capture layer (z 1), under the wash (z 2); the editor's own
+   overlays above it. */
+.st-edit .cap-under { z-index: 1; }
+.st-edit .cap-over { z-index: 3; }
+.st-edit .crop { background-size: 1600px 1000px; background-repeat: no-repeat; }
+.st-edit .pcover { background: #faf8f4; }
+.st-edit .group { position: absolute; inset: 0; }
 
-.st-edit .unit.page {
-  background: #faf8f4;
-  color: #121212;
-  font-family: "Inter Stage", var(--sk-font);
-}
+/* Each beat's page layer shows only in its beat. */
+.st-edit .sk-screen:not([data-beat="1"]) .g-spacing,
+.st-edit .sk-screen:not([data-beat="2"]) .headp { visibility: hidden; }
 
-.st-edit .unit.panel {
-  background: var(--sk-surface);
-  color: var(--sk-text);
-  font-size: 12px;
-  line-height: 16px;
-}
+/* The rulers' cover fades with the capture's own crossfade (240ms). */
+.st-edit .g-rulers { opacity: 0; transition: opacity 240ms cubic-bezier(0.4, 0, 0.2, 1); }
+.st-edit .sk-screen[data-beat="3"] .g-rulers { opacity: 1; }
 
-.st-edit .abs { position: absolute; }
+/* Spacing: everything under the h1 moves down by the padding. */
+.st-edit .pshift { overflow: hidden; background: #faf8f4; }
+.st-edit .pshift > .moved { transform: translateY(var(--p, 0px)); transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1); }
+/* The note each edit becomes (pin 1, "Actions 1"): it fades in as the edit lands. */
+.st-edit .g-noted { opacity: 0; transition: opacity 200ms cubic-bezier(0.4, 0, 0.2, 1); }
+.st-edit [data-noted] > .g-noted { opacity: 1; }
+/* On the lifted headline the pin straddles the card's edge: its disc only. */
+.st-edit .unit .pin { clip-path: circle(11.75px at 14.5px 15px); }
 
 /* The editor's selection: a 1px indigo outline, white handles on an indigo rim. */
 .st-edit .sel {
@@ -68,308 +68,329 @@
   box-shadow: inset 0 0 0 1px var(--sk-accent);
 }
 
-/* ---------- The headline (Direct edit, Measure) ---------- */
+.st-edit .osel { inset: auto; outline-offset: -1px; transition: height 160ms cubic-bezier(0.23, 1, 0.32, 1); }
+.st-edit .sk-screen:not([data-beat="1"]):not([data-beat="2"]) .osel { visibility: hidden; }
+
+/* The side's band on the page, as the canvas draws padding: red hatching and
+   the red tag under it. */
+.st-edit .band {
+  background: repeating-linear-gradient(-45deg, rgb(241 68 69 / 0.42) 0 1px, rgb(241 68 69 / 0.14) 1px 5px);
+  transition: height 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.st-edit .band-tag,
+.st-edit .gbadge {
+  border-radius: 3px;
+  background: #f14445;
+  color: #1c0607;
+  font: 500 11px / 15px "Inter Stage", var(--sk-font);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.st-edit .band-tag {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 4px);
+  min-width: 23px;
+  padding: 0 4px;
+  translate: -50% 0;
+  box-sizing: border-box;
+}
+
+.st-edit .sk-screen:not([data-beat="1"]) .band,
+.st-edit .band:not([data-tag]) .band-tag { visibility: hidden; }
+
+/* Rulers: the guide and its badge while it is dragged. */
+.st-edit .guide { background: #f14445; }
+.st-edit .gbadge { line-height: 17px; font-weight: 600; }
+.st-edit .cap:not([data-guide]) > .guide,
+.st-edit .cap:not([data-guide]) > .gbadge { visibility: hidden; }
+
+/* ⌥ over the subtitle: the product's measure readout (canvas/selection.ts):
+   the hovered target in the selection's 1px outline, a 1px line across the
+   gap and its badge centered 14px right of it, both in the guide's red. */
+.st-edit .cap:not([data-measure]) > .meas { visibility: hidden; }
+.st-edit .meas-target { outline: 1px solid var(--sk-accent); outline-offset: -1px; }
+.st-edit .meas-line { background: #f14445; }
+.st-edit .meas-badge {
+  position: absolute;
+  min-width: 21px;
+  padding: 0 4px;
+  translate: -50% -50%;
+  border-radius: 3px;
+  background: #f14445;
+  color: #1c0607;
+  font: 600 11px / 17px "Inter Stage", var(--sk-font);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+/* ---------- The headline (Direct edit, Color) ---------- */
 
 .st-edit .head {
+  position: relative;
   box-sizing: border-box;
   width: 768px;
-  height: 120px;
-  padding: 0 7.5px;
   color: #121212;
   font: 400 60px / 60px "Hedvig Letters Serif", Georgia, serif;
   letter-spacing: -1.5px;
   text-align: center;
-  white-space: nowrap;
+  text-wrap: balance;
 }
 
-.st-edit .head .line { display: block; }
-
+/* Hedvig sits 5px higher in the capture's 60px line than in this one
+   (measured against edit-base, 2x). */
+.st-edit .head .ht { position: relative; top: -5px; left: 0.5px; display: block; }
+.st-edit .headp { background: #faf8f4; }
+.st-edit .headp .head { color: var(--ink, #121212); transition: color 120ms linear; }
 .st-edit .word { border-radius: 2px; transition: background-color 120ms cubic-bezier(0.4, 0, 0.2, 1); }
 .st-edit .word[data-sel] { background: color-mix(in srgb, #798cff 34%, transparent); }
 .st-edit .head .sk-caret { --sk-caret: #121212; width: 2px; height: 0.9em; vertical-align: -0.08em; }
 
-.st-edit .sub {
-  width: 768px;
-  color: #5c5c5c;
-  font-size: 18px;
-  line-height: 29px;
-  text-align: center;
-  white-space: nowrap;
-}
+/* ---------- Lifted units ---------- */
 
-.st-edit .cta {
-  display: grid;
-  place-items: center;
-  width: 120px;
-  height: 44px;
-  border-radius: 999px;
-  background: #121212;
-  color: #fafafa;
-  font-size: 15px;
-  font-weight: 450;
-  box-shadow: 0 6px 16px rgb(0 0 0 / 0.16);
-  transition: background-color 160ms cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.st-edit .cta[data-hover] { background: #2e3032; }
-
-/* The hover box: square, on the button's edge, as measure-2400.webp draws it. */
-.st-edit .cta .hov {
-  position: absolute;
-  inset: 0;
-  outline: 1px solid var(--sk-accent);
-  opacity: 0;
-  transition: opacity 120ms cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.st-edit .cta[data-hover] .hov { opacity: 1; }
-
-/* ⌥ distance: a 1px red guide from the headline's foot to the button's top,
-   drawn from the top in 400ms, and the red "120" tag on it. */
-.st-edit .guide {
-  width: 1px;
-  background: #d24545;
-  transform-origin: 50% 0;
-  scale: 1 0;
-  transition: scale 400ms cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-/* 13px, so the number reads at 11px or more on the page at 1440. */
-.st-edit .guide-label {
-  height: 18px;
-  padding: 0 5px;
-  border-radius: 3px;
-  background: #fa3e47;
-  color: #fff;
-  font: 500 13px / 18px var(--sk-font);
-  font-variant-numeric: tabular-nums;
-  translate: 0 -50%;
-  opacity: 0;
-  transition: opacity 200ms cubic-bezier(0.4, 0, 0.2, 1) 200ms;
-}
-
-.st-edit .unit[data-measure] .guide { scale: 1 1; }
-.st-edit .unit[data-measure] .guide-label { opacity: 1; }
-
-/* ---------- The feature cards (Align) ---------- */
-
-.st-edit .card {
-  width: 150px;
-  height: 118px;
-  translate: 0 var(--dy, 0px);
-  transition: translate 700ms cubic-bezier(0.45, 0, 0.1, 1);
-}
-
-.st-edit .unit[data-aligned] .card { translate: 0 0; }
-
-/* The tile is the capture's own pixels: the demo app's Lucide glyphs are not
-   in the editor's sprite, and drawing them is not allowed. */
-.st-edit .tile {
-  position: absolute;
-  left: 45px;
-  top: 2px;
-  width: 60px;
-  height: 58px;
-  background-image: var(--shot);
-  background-size: 1600px 1000px;
-  background-position: var(--bx) var(--by);
-}
-
-.st-edit .card .t,
-.st-edit .card .s {
-  position: absolute;
-  left: -20px;
-  right: -20px;
-  font-size: 15px;
-  line-height: 20px;
-  text-align: center;
-  white-space: nowrap;
-}
-
-.st-edit .card .t { top: 76px; color: #121212; }
-.st-edit .card .s { top: 97px; color: #6e6e6e; }
-
-.st-edit .card .sel,
-.st-edit .gbox {
-  opacity: 0;
-  transition: opacity 120ms cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.st-edit .card[data-sel] .sel { opacity: 1; }
-
-/* The multi-selection's box, as the editor draws it: a dim outline that hugs
-   all three cards (the 47px stair included) and closes to 118px as they
-   level, on the same curve. A little outside the cards so it never sits on
-   their own outlines. */
-.st-edit .gbox {
-  position: absolute;
-  left: 12px;
-  top: 12px;
-  width: 618px;
-  height: 173px;
-  outline: 1px solid color-mix(in srgb, var(--sk-accent) 45%, transparent);
-  pointer-events: none;
-  transition: opacity 160ms cubic-bezier(0.4, 0, 0.2, 1), height 700ms cubic-bezier(0.45, 0, 0.1, 1);
-}
-
-.st-edit .unit[data-group] .gbox { opacity: 1; }
-.st-edit .unit[data-aligned] .gbox { height: 126px; }
-
-/* ---------- The inspector's Align top button (Align) ---------- */
-
-/* Built at the capture's own button size (edit.js places it at the capture's
-   scale, on the button): the inspector itself stays the capture. Hidden at
-   rest; on hover it lifts out of the wash, on the press it takes the editor's
-   pressed fill for 120ms. */
-.st-edit .align-btn {
+.st-edit .unit {
   position: absolute;
   left: 0;
   top: 0;
-  z-index: 6;
+  z-index: 5;
+  box-sizing: border-box;
+  opacity: 0;
+  border-radius: 12px;
+  transition: opacity 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.st-edit .unit.page { background: #faf8f4; }
+
+.st-edit .unit.panel,
+.st-edit .tl,
+.st-edit .pop {
+  color: #fafafa;
+  font: 400 12px / 16px "Inter Stage", var(--sk-font);
+}
+
+.st-edit .unit.panel { background: #171717; }
+
+/* ---------- The Spacing box (Spacing) ---------- */
+
+.st-edit .bx { border-radius: 6px; background: #252525; }
+.st-edit .bx-label { color: rgb(255 255 255 / 0.75); }
+
+.st-edit .bx-pad,
+.st-edit .bx-content {
+  box-sizing: border-box;
+  border: 1px solid rgb(255 255 255 / 0.15);
+  border-radius: 4px;
+}
+
+.st-edit .bx-content {
+  color: rgb(255 255 255 / 0.75);
+  line-height: 16px;
+  text-align: center;
+}
+
+.st-edit .bx-cell {
   display: grid;
   place-items: center;
   box-sizing: border-box;
-  border-radius: 5px;
-  background: #2b2b2b;
-  color: #f2f2f2;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 120ms cubic-bezier(0.4, 0, 0.2, 1), background-color 90ms cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: #252525;
+  color: rgb(255 255 255 / 0.75);
+  isolation: isolate;
+  transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.st-edit .align-btn[data-hover] { opacity: 1; }
-.st-edit .align-btn[data-press] { background: #46505a; }
-.st-edit .align-btn svg { width: 15px; height: 15px; }
+.st-edit .bx-cell[data-state="plain"],
+.st-edit .bx-cell[data-state="bound"] { color: #fafafa; }
 
-/* The cards' unit holds the 47px drop, then closes to the cards as they level. */
-.st-edit .cards-u { height: 197px; transition: opacity 300ms cubic-bezier(0.4, 0, 0.2, 1), height 700ms cubic-bezier(0.45, 0, 0.1, 1); }
-.st-edit .cards-u[data-aligned] { height: 150px; }
-
-.st-edit svg.fillicon { fill: currentColor; stroke: none; }
-
-/* The button's tooltip, in the keycaps' dark pill: scene px (not capture
-   px), so its 12px text reads in both layouts. edit.js places it. */
-.st-edit .align-tip {
+/* Bound: the token's last name on the raised chip a bound field draws. */
+.st-edit .bx-cell[data-state="bound"]::before {
+  content: "";
   position: absolute;
-  left: 0;
-  top: 0;
-  z-index: 7;
+  inset: 3px -1px;
+  z-index: -1;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 4px;
+  background: #333;
+}
+
+.st-edit .bx-cell[data-hover] { background: #2e2e2e; }
+.st-edit .bx-cell[data-focus] { border-color: var(--sk-accent); }
+
+/* ---------- The spacing token list (Spacing) ---------- */
+
+.st-edit .tl-u { position: absolute; left: 0; top: 0; z-index: 6; transform-origin: 0 0; pointer-events: none; }
+
+.st-edit .tl,
+.st-edit .pop {
+  box-sizing: border-box;
+  border-radius: 12px;
+  background: #333;
+  box-shadow: 0 14px 44px rgb(0 0 0 / 0.5), 0 0 0 1px rgb(255 255 255 / 0.1), inset 0 1px 0 rgb(255 255 255 / 0.06);
+}
+
+.st-edit .tl {
+  width: 264px;
+  height: 266px;
+  opacity: 0;
+  scale: 0.97;
+  transform-origin: 100% 0;
+  transition: opacity 150ms cubic-bezier(0.23, 1, 0.32, 1), scale 150ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.st-edit .tl-u[data-open] .tl { opacity: 1; scale: 1; }
+
+.st-edit .tl-head,
+.st-edit .tl-search,
+.st-edit .pop-head,
+.st-edit .pop-search {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: 32px;
+  border-bottom: 1px solid rgb(255 255 255 / 0.1);
+}
+
+.st-edit .tl-head,
+.st-edit .pop-head { justify-content: space-between; padding: 0 12px; font-weight: 500; }
+.st-edit .pop-head { padding-left: 16px; }
+.st-edit .tl-search,
+.st-edit .pop-search { gap: 10px; padding: 0 12px; }
+.st-edit .pop-search { border-top: 1px solid rgb(255 255 255 / 0.1); }
+.st-edit .tl .sk-icon,
+.st-edit .pop .sk-icon { width: 12px; height: 12px; color: rgb(255 255 255 / 0.75); }
+.st-edit .tl-ph { color: rgb(255 255 255 / 0.5); }
+
+.st-edit .tl-group {
+  padding: 6px 11px;
+  color: rgb(255 255 255 / 0.75);
+  font-weight: 500;
+}
+
+.st-edit .pop .tl-group { padding: 0 12px; }
+
+.st-edit .tl-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  height: 28px;
+  margin: 0 6px;
+  padding: 0 7px 0 29px;
+  border-radius: 8px;
+}
+
+.st-edit .tl-px { color: rgb(255 255 255 / 0.75); font-variant-numeric: tabular-nums; }
+.st-edit .tl-row[data-hover] { background: rgb(255 255 255 / 0.06); box-shadow: inset 0 0 0 1px var(--sk-accent); }
+
+/* ---------- The color popover (Color) ---------- */
+
+.st-edit .pop[data-closing] { transition: opacity 150ms cubic-bezier(0.4, 0, 0.2, 1); }
+
+.st-edit .pop-area {
+  border-radius: 4px;
+  background: linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, #f00);
+}
+
+.st-edit .pop-knob,
+.st-edit .pop-hue-knob {
+  position: absolute;
+  box-sizing: border-box;
+  translate: -50% -50%;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.35);
+}
+
+.st-edit .pop-knob { width: 13px; height: 13px; border-radius: 50%; background: var(--c, #121212); }
+
+.st-edit .pop-hue {
+  border-radius: 4px;
+  background: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+}
+
+.st-edit .pop-hue-knob { left: 0; top: 50%; width: 12px; height: 18px; border-radius: 4px; background: #f00; }
+
+.st-edit .pop-value {
+  box-sizing: border-box;
+  padding: 0 12px;
+  border-radius: 6px;
+  background: #252525;
+  line-height: 28px;
+  font-variant-numeric: tabular-nums;
+}
+
+.st-edit .pop-grid {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-left: auto;
+  border-radius: 4px;
+  background: color-mix(in srgb, #798cff 22%, transparent);
+}
+
+.st-edit .pop .pop-grid .sk-icon { color: #90a3ff; }
+.st-edit .pop-sw { border-radius: 3px; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08); }
+
+/* The editor's tooltip: at once, never faded. */
+.st-edit .pop-tip {
+  box-sizing: border-box;
   height: 22px;
   padding: 0 8px;
+  translate: -50% -100%;
   border: 1px solid rgb(255 255 255 / 0.16);
   border-radius: 6px;
-  background: #262626;
+  background: #1f1f1f;
   box-shadow: 0 6px 16px rgb(0 0 0 / 0.28);
-  color: #fafafa;
-  font: 500 12px / 20px var(--sk-font);
+  line-height: 20px;
   white-space: nowrap;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  visibility: hidden;
 }
 
-.st-edit .align-tip[data-show] { opacity: 1; }
+.st-edit .pop-tip[data-show] { visibility: visible; }
 
-/* Keycaps sit above the capture's toolbar (scene y 592 wide, 212 compact),
-   never on it. */
+/* ---------- The Fill row (Color) ---------- */
+
+.st-edit .fill-f {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  padding: 0 5px;
+  border-radius: 6px;
+  background: #252525;
+}
+
+.st-edit .fill-well { width: 14px; height: 14px; border-radius: 3px; background: #ef4444; }
+
+.st-edit .fill-chip {
+  padding: 0 6px;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 4px;
+  background: #333;
+}
+
+.st-edit .fill-o { justify-content: space-between; padding: 0 10px; font-variant-numeric: tabular-nums; }
+.st-edit .fill-pct { color: rgb(255 255 255 / 0.75); }
+
+/* Keycaps sit above the capture's toolbar (scene y 592 wide, 212 compact). */
 .st-edit .sk-keys { bottom: 52px; }
 .st-edit[data-layout="compact"] .sk-keys { bottom: 16px; }
 
-/* ---------- Rulers and snap guide (Rulers · ⇧R) ---------- */
+/* ---------- The visitor's control over the bottom padding side ---------- */
 
-.st-edit .rulers {
+/* It sits beside the inert scene, over the cell's painted box. */
+.pad-ctl {
   position: absolute;
-  left: 0;
-  top: 0;
-  z-index: 6;
-  overflow: hidden;
-  transform-origin: 0 0;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 220ms cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.st-edit .rulers[data-show] { opacity: 1; }
-
-.st-edit .ruler {
-  position: absolute;
-  background: #171717;
-  color: rgb(255 255 255 / 0.56);
-  font: 500 10px / 1 var(--sk-font);
-  font-variant-numeric: tabular-nums;
-}
-
-.st-edit .ruler-top {
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 20px;
-  border-bottom: 1px solid rgb(255 255 255 / 0.12);
-  background-image:
-    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.22) 0 1px, transparent 1px 100px),
-    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.1) 0 1px, transparent 1px 20px);
-  background-size: 100% 7px, 100% 4px;
-  background-position: 20px 100%, 20px 100%;
-  background-repeat: no-repeat;
-}
-
-.st-edit .ruler-left {
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 20px;
-  border-right: 1px solid rgb(255 255 255 / 0.12);
-  background-image:
-    repeating-linear-gradient(180deg, rgb(255 255 255 / 0.22) 0 1px, transparent 1px 100px),
-    repeating-linear-gradient(180deg, rgb(255 255 255 / 0.1) 0 1px, transparent 1px 20px);
-  background-size: 7px 100%, 4px 100%;
-  background-position: 100% 20px, 100% 20px;
-  background-repeat: no-repeat;
-}
-
-.st-edit .ruler-corner {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 20px;
-  height: 20px;
-  background: #171717;
-  border-right: 1px solid rgb(255 255 255 / 0.12);
-  border-bottom: 1px solid rgb(255 255 255 / 0.12);
-}
-
-.st-edit .ruler-band {
-  background: color-mix(in srgb, var(--sk-accent) 28%, transparent);
-}
-
-.st-edit .rtick.v {
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
-}
-
-.st-edit .rguide {
-  position: absolute;
-  left: 0;
-  top: 20px;
-  bottom: 0;
-  width: 1px;
-  background: var(--sk-guide);
-  transform: translateX(var(--gx, 20px));
-  opacity: 0;
-  transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.st-edit .rulers[data-guide] .rguide { opacity: 1; }
-
-.st-edit .rguide-tag {
-  position: absolute;
-  left: 6px;
-  top: 10px;
-  padding: 2px 6px;
+  z-index: 3;
   border-radius: 4px;
-  background: var(--sk-guide);
-  color: #fff;
-  font: 600 12px / 14px var(--sk-font);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
+  cursor: ew-resize;
+  touch-action: pan-y;
 }
+
+.pad-ctl:focus { outline: none; }
+.pad-ctl:focus-visible { outline: 2px solid var(--accent-text, #90a3ff); outline-offset: 2px; }

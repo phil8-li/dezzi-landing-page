@@ -1,0 +1,23 @@
+/* Send it to your agent (#agent). The avatar holds the frame's top edge in
+   the shared lockup room (styles.css, pinned sections; js/README.md shared
+   rule 1): 112px, so its happy face and sparks (about 0.96 of its size over
+   the edge) clear the heading in 104px, and the frame takes the shared size
+   and place (930 by 581 at 1440 by 900). The phone room stays 104px. */
+#agent {
+  --av-room: 104px;
+}
+
+/* A phone on its side: the stage takes its compact, taller design (358 by
+   420), so the larger room keeps the frame narrow enough to fit the screen's
+   height. */
+@media (max-height: 520px) and (min-width: 560px) {
+  #agent {
+    --av-room: 136px;
+  }
+}
+
+@media (max-width: 699.98px) {
+  #agent {
+    --av-room: 104px;
+  }
+}

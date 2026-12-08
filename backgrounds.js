@@ -1,8 +1,7 @@
-// WebGL backgrounds: gradient blinds under the hero's mockup and again in the
-// footer. A port of React Bits' GradientBlinds (https://reactbits.dev, © 2026
-// David Haz), lit in the hero by the average light of its LightRays. This
-// file stays under their license, MIT + Commons Clause, in
-// backgrounds.LICENSE.txt, not the repo's MIT. Same shaders on bare WebGL
+// WebGL backgrounds: gradient blinds under the hero's mockup. A port of React
+// Bits' GradientBlinds (https://reactbits.dev, © 2026 David Haz), lit by the
+// average light of its LightRays. This file stays under their license, MIT +
+// Commons Clause, in backgrounds.LICENSE.txt, not the repo's MIT. Same shaders on bare WebGL
 // instead of React and OGL, keeping only the options the page uses.
 //
 // Each canvas draws only while it is on screen; reduced motion gets one still
@@ -14,15 +13,11 @@ export const NOISE = 0.3
 const MAX_DPR = 2
 
 // reactbits.dev/backgrounds/gradient-blinds?noise=0.42 in the site's indigo,
-// --accent to --accent-fill. Away from the light the original goes black;
-// these keep a glow along the bottom, `floor` of full at the edge and gone
-// `glow` of the way up, so the blinds run to the bottom of the page.
+// with a glow kept along the bottom (`floor` at the edge, gone at `glow`).
 const BLINDS = { colors: ["#798cff", "#4a5df9"], angle: 20, noise: 0.42, count: 16, minWidth: 60, radius: 0.5, softness: 1, floor: 0.5, glow: 0.6, dampening: 0.15 }
 
-// The same blinds as the hero's background, lit from above the top center as
-// LightRays' two rays light on average (reactbits.dev/backgrounds/light-rays,
-// spread 0.5, length 3, fade 1.3): `strength` of full where that light is as
-// bright as `peak`, never under `floor` of that.
+// Lit from above as LightRays' two rays light on average
+// (reactbits.dev/backgrounds/light-rays, spread 0.5, length 3, fade 1.3).
 const HERO_BLINDS = { strength: 0.2, peak: 0.5, floor: 0.5 }
 
 const VERTEX = `
@@ -72,26 +67,6 @@ float light(vec2 coord) {
 void main() {
   float lit = mix(uFloor, 1.0, min(light(vec2(gl_FragCoord.x, uResolution.y - gl_FragCoord.y)) / uPeak, 1.0));
   vec3 color = max(blindsColor(gl_FragCoord.xy / uResolution, uNoise), 0.0) * uStrength * lit;
-  gl_FragColor = vec4(color, max(color.r, max(color.g, color.b)));
-}`
-
-const BLINDS_FRAGMENT = `
-uniform float uTime, uNoise, uRadius, uSoftness, uFloor, uGlow;
-uniform vec2 uResolution, uMouse;
-${BLINDS_GLSL}
-
-void main() {
-  vec2 uv0 = gl_FragCoord.xy / uResolution;
-  float spot = 1.0 - 2.0 * pow(length(uv0 - uMouse) / max(uRadius, 1e-4), uSoftness);
-  vec3 blinds = blindsColor(uv0, uNoise);
-  // The light adds as in the original. Its dark side dims the blinds instead of
-  // subtracting, which would turn them pure blue, then black, and never below
-  // a glow along the bottom: uFloor of full at the edge, gone by uGlow up.
-  float glow = uFloor * (1.0 - smoothstep(0.0, uGlow, uv0.y));
-  vec3 color = clamp(spot > 0.0 ? blinds + spot : blinds * max(1.0 + spot, glow), 0.0, 1.0);
-  // The original draws opaque and relies on mix-blend-mode: lighten. Over the
-  // page's near-black, alpha from brightness lands on the same colours without
-  // depending on which stacking context the canvas ends up in.
   gl_FragColor = vec4(color, max(color.r, max(color.g, color.b)));
 }`
 
@@ -190,8 +165,7 @@ function mountShader(host, reducedMotion, { fragment, premultiplied, init, resiz
 
 const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
 
-// The blinds' two colours. The footer's inspector retints them, and the rest
-// of the page's accent, with an "accent" event carrying two hex colours.
+// The page's "accent" event retints the blinds: [ink, fill].
 let tint = BLINDS.colors.map(rgb)
 const views = []
 addEventListener("accent", (event) => {
@@ -226,9 +200,7 @@ function heroBlinds(host, reducedMotion) {
       set("uFloor", HERO_BLINDS.floor)
     },
     resize(set, width, height, rect) {
-      // The light sits 20% of the height above the canvas. LightRays measures
-      // its reach in canvas widths, which leaves a stub on a phone; the longer
-      // of the width and 1.5 heights reaches as far down a portrait screen.
+      // The light sits 20% of the height above; 1.5 heights reach down a phone.
       set("uOrigin", width / 2, -0.2 * height)
       set("uScale", Math.max(width, 1.5 * height))
       set("uCount", blindCount(rect.width))
@@ -238,62 +210,6 @@ function heroBlinds(host, reducedMotion) {
       set("uTime", time)
     },
   })
-}
-
-/**
- * Gradient blinds lit by a spotlight that follows the pointer across `host`'s
- * parent. The spotlight stays high enough above `[data-blinds-text]`, the small
- * print at the bottom, to fade to the floor before it, so the print keeps its
- * contrast wherever the pointer goes.
- */
-function gradientBlinds(host, reducedMotion) {
-  const text = host.parentElement.querySelector("[data-blinds-text]")
-  // How far the light reaches before it is down to the floor, in canvas heights.
-  const reach = BLINDS.radius * ((2 - BLINDS.floor) / 2) ** (1 / BLINDS.softness)
-  let lowest = 0 // canvas fraction, y up
-  const target = { x: 0.5, y: 0.5 } // canvas fractions, y up
-  const spot = { ...target }
-  const view = mountShader(host, reducedMotion, {
-    fragment: BLINDS_FRAGMENT,
-    premultiplied: true,
-    watch: text ? [text] : [],
-    init(set) {
-      initBlinds(set)
-      set("uNoise", BLINDS.noise)
-      set("uRadius", BLINDS.radius)
-      set("uSoftness", BLINDS.softness)
-      set("uFloor", BLINDS.floor)
-      set("uGlow", BLINDS.glow)
-    },
-    resize(set, width, height, rect) {
-      set("uCount", blindCount(rect.width))
-      lowest = text ? Math.min(1, (rect.bottom - text.getBoundingClientRect().top) / rect.height + reach) : 0
-      target.y = Math.max(target.y, lowest)
-      spot.y = Math.max(spot.y, lowest)
-    },
-    frame(set, time, dt) {
-      if (!reducedMotion.matches) {
-        const k = 1 - Math.exp(-dt / BLINDS.dampening)
-        spot.x += (target.x - spot.x) * k
-        spot.y += (target.y - spot.y) * k
-      }
-      paintBlinds(set)
-      set("uTime", time)
-      set("uMouse", spot.x, spot.y)
-    },
-  })
-  // The parent, not the canvas: in the footer the pointer is over the name and
-  // the links, which sit on top of the blinds.
-  host.parentElement.addEventListener("pointermove", (event) => {
-    if (!view?.visible) return
-    const rect = host.getBoundingClientRect()
-    target.x = (event.clientX - rect.left) / rect.width
-    target.y = Math.max(1 - (event.clientY - rect.top) / rect.height, lowest)
-    if (!reducedMotion.matches) return
-    Object.assign(spot, target)
-    view.draw()
-  })
-  return view
 }
 
 /**
@@ -318,7 +234,7 @@ function grain(tile = 256) {
 /** Mounts the backgrounds the page has, and the grain for its CSS glow. */
 export function mountBackgrounds(reducedMotion) {
   grain()
-  for (const [selector, mount] of [["[data-hero-blinds]", heroBlinds], ["[data-blinds]", gradientBlinds]]) {
+  for (const [selector, mount] of [["[data-hero-blinds]", heroBlinds]]) {
     const host = document.querySelector(selector)
     const view = host && mount(host, reducedMotion)
     if (view) views.push(view)

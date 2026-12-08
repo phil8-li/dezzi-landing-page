@@ -9,6 +9,8 @@
  * No dependencies and no build step. See stages/README.md for the contract.
  */
 
+import { cursorMarkup } from "../avatar/index.js"
+
 // ---------- Reduced motion ----------
 
 const reducedQuery = typeof matchMedia === "function"
@@ -278,9 +280,53 @@ function track(animation, signal) {
 
 // ---------- Cursor ----------
 
-// Dezzi's furry pointer avatar as the live cursor, tip at (4, 1) in a 28px box.
-const AVATAR_CURSOR = new URL("../assets/brand/mark.svg", import.meta.url).href
-const ARROW = `<img class="sk-cursor-glyph arrow" src="${AVATAR_CURSOR}" width="28" height="28" alt="" aria-hidden="true">`
+// The demo cursor is the product's avatar cursor: "point" (Inspect) and
+// "talk" (Notes), 32px, drawn by the avatar kit (cursorMarkup in
+// avatar/index.js) and painted with its tone properties, so it follows the
+// page's accent. While the kit returns no markup, a baked Indigo image shows
+// instead: today's mark.svg (28px) for point, cursor-talk.svg (32px) for talk.
+// Hot spots, in the glyph's own box: point at the tip, talk at the tail's end.
+// Kit markup may name its own with data-hot="x,y" on its root element.
+const KIT_HOT = { point: [4, 3], talk: [4, 28] }
+const BAKED = {
+  point: { src: new URL("../assets/brand/mark.svg", import.meta.url).href, size: 28, hot: [4, 1] },
+  talk: { src: new URL("./cursor-talk.svg", import.meta.url).href, size: 32, hot: [4, 28] },
+}
+// "arrow" is today's name for point; stages written before talk keep working.
+const KIND_ALIAS = { arrow: "point" }
+
+function avatarGlyph(form) {
+  let markup = ""
+  try {
+    markup = cursorMarkup(form) || ""
+  } catch (error) {
+    console.warn(`Avatar cursor ${form} off:`, error)
+  }
+  const box = el("span", `sk-cursor-glyph ${form}`, { "aria-hidden": "true" })
+  let size
+  let hot
+  if (markup) {
+    box.innerHTML = markup
+    box.dataset.drawn = "kit"
+    const svg = box.firstElementChild
+    const named = (svg?.getAttribute("data-hot") || "").split(",").map(Number)
+    // The kit's cursor() already translates its svg by its hot spot
+    // (data-hot-x/y), so the box must not move it again.
+    hot = svg?.hasAttribute("data-hot-x") ? [0, 0] : named.length === 2 && named.every(Number.isFinite) ? named : KIT_HOT[form]
+    size = 32
+  } else {
+    const baked = BAKED[form]
+    box.innerHTML = `<img src="${baked.src}" width="${baked.size}" height="${baked.size}" alt="">`
+    box.dataset.drawn = "baked"
+    hot = baked.hot
+    size = baked.size
+  }
+  // The element's origin is the hot spot: the glyph's box is pulled up and
+  // left by it, and presses scale about it.
+  Object.assign(box.style, { left: `${-hot[0]}px`, top: `${-hot[1]}px`, width: `${size}px`, height: `${size}px`, transformOrigin: `${hot[0]}px ${hot[1]}px` })
+  return box
+}
+
 // A pointing hand in the arrow's materials (black, white edge), fingertip at 7.5,2.
 const HAND = `<svg class="sk-cursor-glyph hand" viewBox="0 0 22 26" aria-hidden="true"><path d="M7.5 2c1.1 0 1.9.9 1.9 2v6.1c.3-.2.7-.3 1.1-.3.9 0 1.6.5 1.9 1.3.3-.2.7-.3 1.1-.3 1 0 1.7.6 2 1.5.3-.1.6-.2.9-.2 1.1 0 2 .9 2 2v4.1c0 3.5-2.7 6.3-6.2 6.3h-1.5c-2 0-3.6-.8-4.8-2.5L2.6 16.4c-.6-.8-.5-1.9.3-2.5s1.9-.5 2.5.3l.2.3V4c0-1.1.8-2 1.9-2Z" fill="#0b0b0c" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>`
 // The I-beam: an edge stroke under an ink stroke; colors flip on dark stages (CSS).
@@ -289,15 +335,17 @@ const IBEAM = `<svg class="sk-cursor-glyph ibeam" viewBox="0 0 10 24" aria-hidde
 
 /**
  * One drawn cursor per scene, positioned in scene px. Its hotspot is the
- * arrow's tip. Kinds: "arrow", "hand", "ibeam". See README for the API.
+ * element's origin. Kinds: "point" (alias "arrow"), "talk", "hand", "ibeam".
+ * See README for the API.
  */
-export function createCursor(scene, { kind = "arrow" } = {}) {
+export function createCursor(scene, { kind = "point" } = {}) {
   const existing = scene.querySelector(":scope > .sk-cursor")
   if (existing?._skCursor) return existing._skCursor
 
-  const node = el("div", "sk-cursor", { "aria-hidden": "true", "data-kind": kind })
+  const node = el("div", "sk-cursor", { "aria-hidden": "true", "data-kind": KIND_ALIAS[kind] ?? kind })
   const press = el("div", "sk-cursor-press")
-  press.innerHTML = ARROW + HAND + IBEAM
+  press.append(avatarGlyph("point"), avatarGlyph("talk"))
+  press.insertAdjacentHTML("beforeend", HAND + IBEAM)
   node.append(press)
 
   let x = 0
@@ -403,7 +451,7 @@ export function createCursor(scene, { kind = "arrow" } = {}) {
     },
     /** Morph to another kind with a 120ms fade-scale. */
     kind(name) {
-      if (name) node.dataset.kind = name
+      if (name) node.dataset.kind = KIND_ALIAS[name] ?? name
       return name ? api : node.dataset.kind
     },
     /** Start the 4s idle fade; any move cancels it. */
@@ -442,6 +490,7 @@ export function director(stage, { render, rest, act, beats }) {
   const cursor = stage.cursor
   let beat = -1
   let destroyed = false
+  let acting = false // an act is playing and has not settled on its rest
 
   // No transition plays for a frame: mount, layout change, reduced motion.
   function snap(fn) {
@@ -463,6 +512,7 @@ export function director(stage, { render, rest, act, beats }) {
 
   const offLayout = stage.onLayout(layout => {
     tl.cancel()
+    acting = false
     cursor.hide()
     render(layout)
     snap(() => rest(beat, { instant: true, via: "layout" }))
@@ -477,13 +527,23 @@ export function director(stage, { render, rest, act, beats }) {
       const from = beat
       beat = k
       if (k === from + 1 && k >= 0 && !instant && !reduced.matches) {
+        // A fast scroll can start this act while the last one still plays: the
+        // cut act's beat settles first, so no unit it lifted rides into this one.
+        if (acting) {
+          tl.cancel()
+          cursor.hide()
+          snap(() => rest(from, { instant: true, via: "catch" }))
+        }
+        acting = true
         return tl.run(async a => {
           await act(k, a)
           if (a.signal.aborted) return
+          acting = false
           rest(k, { instant: false, via: "act" })
           cursor.rest()
         })
       }
+      acting = false
       settle(k, { instant: reduced.matches })
       return Promise.resolve()
     },
@@ -867,6 +927,8 @@ function runLift(unit, keyframes, final, { ms, signal }) {
  * the region, for a unit that already matches the capture pixel for pixel.
  */
 export function lift(unit, { from, to, ms = 700, signal, fade = true } = {}) {
+  // A cut act's later steps still run: they must not mark a unit the next act owns.
+  if (signal?.aborted) return Promise.resolve()
   prepUnit(unit)
   const n = naturalSize(unit)
   const a = liftTransform(toRect(from), n)
@@ -893,6 +955,7 @@ export function lift(unit, { from, to, ms = 700, signal, fade = true } = {}) {
  * (fade: false keeps it visible there). Removes data-lifted.
  */
 export function setDown(unit, { to, ms = 500, signal, fade = true } = {}) {
+  if (signal?.aborted) return Promise.resolve()
   const n = naturalSize(unit)
   prepUnit(unit)
   const start = unit.style.transform || getComputedStyle(unit).transform

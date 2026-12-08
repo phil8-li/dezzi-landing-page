@@ -13,7 +13,8 @@ Read the Stageshow references (stage-ui skill,
 
 | File | What it is |
 | --- | --- |
-| `stagekit.js` | runtime: stage, cursor, timeline, director, typing, keycaps, bars, window chrome, glass browser window, screenshot layers, lift |
+| `stagekit.js` | runtime: stage, cursor (the avatar cursor, through `avatar/index.js`), timeline, director, typing, keycaps, bars, window chrome, glass browser window, screenshot layers, lift |
+| `cursor-talk.svg` | the baked Notes cursor, shown while the avatar kit draws none |
 | `stagekit.css` | tokens (`--sk-*`), light and dark, and every small part |
 | `look-dezzi.css` | Dezzi editor, dark (`.look-dezzi`) |
 | `look-appbuilder.css` | App builder, Luminous light (`.look-appbuilder`) |
@@ -32,8 +33,8 @@ export const meta = {
   name: "edit",
   width: 1000, height: 600,                         // design size in px; the host scales it to fit
   compact: { below: 560, width: 358, height: 420 }, // second design for phone columns (host width < 560)
-  beats: ["Direct edit", "Align", "Measure", "Hide"], // beat names, in order
-  poster: 3,                                        // the beat whose rest frame tells the story alone
+  beats: ["Direct edit", "Spacing", "Color", "Rulers"], // beat names, in order
+  poster: 1,                                        // the beat whose rest frame tells the story alone
   theme: "dark",                                    // or "light"
 }
 
@@ -100,7 +101,7 @@ export function mount(root) {
   async function act(k, a) {
     const c = stage.cursor
     if (k === 0) {
-      c.kind("arrow").show()
+      c.kind("point").show()
       await c.moveTo(ui.button, { signal: a.signal })
       await c.press(ui.button, { signal: a.signal })
       a.step(() => ui.win.setAttribute("data-published", ""))
@@ -163,14 +164,30 @@ Returns `{ scene, root, meta, layout, scale, design, onLayout(cb), rect(el), cur
 - `rect(el)`: `{ x, y, width, height }` of an element in scene px (unscaled).
 - `cursor`: the scene's one cursor, created on first use.
 
-### `createCursor(scene, { kind = "arrow" })`
+### `createCursor(scene, { kind = "point" })`
 
 One `.sk-cursor` per scene, positioned in scene px, hidden until shown. Use
-`stage.cursor` rather than calling this. Kinds: `"arrow"` (the macOS arrow
-from `styles.css` `.cue-hand`, tip is the hotspot), `"hand"` (pointer,
-fingertip is the hotspot), `"ibeam"` (center is the hotspot; white with a dark
-edge on a dark stage). The cursor re-attaches itself to the scene if your
-`render` cleared it.
+`stage.cursor` rather than calling this. The cursor re-attaches itself to the
+scene if your `render` cleared it.
+
+The demo cursor is the product's own avatar cursor, 32px:
+
+| Kind | Where | Drawn by | Hot spot (the element's origin) |
+| --- | --- | --- | --- |
+| `"point"` (alias `"arrow"`, so stages written before it keep working) | Inspect: every stage but Notes | `cursorMarkup("point")` of `avatar/index.js`; while that returns `""`, the baked `assets/brand/mark.svg` at 28px | the pointer's tip: (4, 3) in the kit's 32px box, (4, 1) in the baked 28px image |
+| `"talk"` | Notes | `cursorMarkup("talk")`; while that returns `""`, the baked `stages/cursor-talk.svg` (Indigo, 32px) | the bubble's tail end: (4, 28) in either |
+| `"hand"` | links | a drawn hand | the fingertip |
+| `"ibeam"` | not used on the page: a demo keeps the avatar cursor while text types (DESIGN.md, Feature demos) | a drawn I-beam, white with a dark edge on a dark stage | its middle |
+
+The kit's markup is painted with the avatar tone properties that
+`applyAccent` writes on `<html>`, so a kit-drawn cursor follows the page's
+accent (`ctx.accent.set`); the baked images stay Indigo. The kit's
+`cursor()` svg carries `data-hot-x`/`data-hot-y` and already translates itself
+by them, so its hot spot lands on the origin with no further offset (a second
+offset put the talk cursor 28px above its click). Kit markup without those may
+name its hot spot with `data-hot="x,y"` on its root, else the defaults above.
+Each glyph is a `span.sk-cursor-glyph.<kind>` with `data-drawn="kit"` or
+`data-drawn="baked"`, which a check can read.
 
 | Method | Does |
 | --- | --- |
@@ -181,10 +198,10 @@ edge on a dark stage). The cursor re-attaches itself to the scene if your
 | `kind(name)` | morph by a 120 ms fade-scale, never a pop. `kind()` returns the current kind |
 | `rest(ms = 4000)` | start the idle fade; any move, `at` or `press` cancels it |
 
-Pick the kind from what is under it: an arrow on native buttons, an I-beam
-over text you will select or type into, a hand on links. Switch it as the
-cursor crosses the edge (`c.kind("ibeam")` partway through a move), never
-after it arrives.
+Pick the kind from the mode, as the product does: `point` in Inspect (on
+buttons, on anything selected, and while text types, moved off the line it
+would cover), `talk` in Notes. Switch it as the cursor crosses into the mode's
+area, partway through a move, never after it arrives.
 
 ### `timeline()`
 
