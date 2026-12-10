@@ -58,9 +58,9 @@ const UP = { ms: 1000, in: 150, hero: 450 }
 // Cursor rests, in capture px: the page's ground off the board, the frame
 // itself on it (the hover that shows Live).
 const REST = {
-  "-1": { x: 930, y: 528 },   // the page's ground, right of Get started
+  "-1": { x: 1160, y: 500 },  // empty white ground below the headlines
   0: { x: 470, y: 190 },      // on the current frame, under its headline
-  1: { x: 930, y: 528 },
+  1: { x: 1160, y: 500 },
 }
 
 function ensureCss() {

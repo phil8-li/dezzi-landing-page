@@ -500,8 +500,7 @@ function setupToken() {
   const token = $("[data-token]")
   if (!token) return
   const words = $(".token-words", token)
-  const art = $(".token-art", token)
-  const KINDS = [["vibe-coded", "Sparkles"], ["React", "Code"], ["Angular", "Component"], ["HTML", "Code"]]
+  const KINDS = ["vibe-coded", "React", "Angular", "HTML"]
   const ease = "cubic-bezier(0.23, 1, 0.32, 1)"
   let at = 0
   let timer = 0
@@ -514,15 +513,13 @@ function setupToken() {
     const from = words.offsetWidth
     const word = document.createElement("span")
     word.className = "token-word"
-    word.textContent = KINDS[at][0]
+    word.textContent = KINDS[at]
     words.append(word)
-    $("use", art).setAttribute("href", `assets/icons.svg#i-${KINDS[at][1]}`)
     if (ctx.reduced.matches) return old.remove()
     old.setAttribute("aria-hidden", "true")
     old.animate({ opacity: [1, 0], transform: ["none", "translateY(-0.32em)"], filter: ["none", "blur(4px)"] }, { duration: 240, easing: "cubic-bezier(0.4, 0, 1, 1)", fill: "forwards" }).finished.then(() => old.remove(), () => old.remove())
     word.animate({ opacity: [0, 1], transform: ["translateY(0.32em)", "none"], filter: ["blur(4px)", "none"] }, { duration: 460, delay: 90, easing: ease, fill: "backwards" })
     words.animate({ width: [`${from}px`, `${word.offsetWidth}px`] }, { duration: 560, easing: "cubic-bezier(0.65, 0, 0.35, 1)" })
-    art.animate({ transform: ["scale(0.6)", "none"] }, { duration: 560, easing: "cubic-bezier(0.34, 1.56, 0.64, 1)" })
   }
 
   function schedule() {

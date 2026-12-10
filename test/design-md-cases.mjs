@@ -341,9 +341,6 @@ function landingTable(rules) {
     "colors.pill": oklabMixAsHex(rules, ".token", "--pill"),
     "colors.pill-hover": oklabMixAsHex(rules, "button.token:hover", "--pill", "@media (hover: hover) and (pointer: fine)"),
     "colors.pill-active": oklabMixAsHex(rules, "button.token:active", "--pill"),
-    "colors.sticker-ground-top": () => gradientStop(cssValue(rules, "span.token-art", "background"), 0),
-    "colors.sticker-ground": () => gradientStop(cssValue(rules, "span.token-art", "background"), 1),
-    "colors.sticker-glyph": () => resolveVars(rules, cssValue(rules, "span.token-art", "color")),
     "colors.nav-frost": rule(".nav::before", "background"),
     // Typography: display sizes hold the clamp's maximum (Known Gaps).
     "typography.display.fontFamily": family("h1"),
@@ -391,7 +388,7 @@ function landingTable(rules) {
           "--inset": cssValue(rules, ".tweak-track", "--inset"),
         })
       ),
-    "rounded.sticker": rule(".token", "--art-radius"),
+    "rounded.pill": rule(".token", "--pill-radius"),
     // Layout (styles.css:51-58) and insets.
     "spacing.wrap": root("--wrap"),
     "spacing.wrap-wide": root("--wrap-wide"),
@@ -452,9 +449,9 @@ check("an unmapped token and a stale row each fail", () => {
 })
 
 check("a rule that loses its declaration reports the source as gone", () => {
-  const rules = parseCss(landingCss.replace("  --art-radius: 0.175em;\n", ""))
+  const rules = parseCss(landingCss.replace("  --pill-radius: 0.22em;\n", ""))
   assert.deepEqual(added(compareTokens(landingMd, landingTable(rules)), landingBaseline), [
-    "rounded.sticker: source is gone (no --art-radius in `.token` in the page's stylesheets)",
+    "rounded.pill: source is gone (no --pill-radius in `.token` in the page's stylesheets)",
   ])
 })
 

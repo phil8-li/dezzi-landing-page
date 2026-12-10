@@ -40,7 +40,11 @@
 </div>
 <div class="wrap"><div class="host" id="host"></div></div>
 <script type="module">
+  import { loadKit } from "../avatar/index.js"
   import { forceReduced } from "./stagekit.js"
+  const kit = await loadKit()
+  kit.initAvatars()
+  kit.applyAccent("#4a5df9")
 
   const params = new URLSearchParams(location.search)
   const name = params.get("stage") || "demo-smoke"

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-08T16:39:18.621Z",
+  "generated": "2026-12-09T21:13:37.924Z",
   "shots": [
     {
       "name": "edit-base",
@@ -8,13 +8,13 @@
           "file": "edit-base-1280.webp",
           "width": 1280,
           "height": 800,
-          "bytes": 39918
+          "bytes": 42938
         },
         "2400": {
           "file": "edit-base-2400.webp",
           "width": 2400,
           "height": 1500,
-          "bytes": 87734
+          "bytes": 106770
         }
       },
       "capture": {
@@ -22,14 +22,14 @@
         "height": 1000,
         "deviceScale": 2
       },
-      "alt": "Dezzi's dark editor on a demo marketing site: the serif headline \"The workspace for vibe-coded apps\" is selected with an indigo frame and handles, Layers on the left, and the Design tab on the right with Position, Layout and its Spacing box (margin around padding around 768 x 120), Appearance, Typography and Fill.",
+      "alt": "Dezzi's dark editor on haoyangli.com: the headline \"BIG-PICTURE MIND,\" is selected with an indigo frame and handles, Layers on the left, and the Design tab on the right with Position, Layout and its Spacing box (margin around padding around 905 x 71), Appearance, Typography and Fill.",
       "geometry": {
         "units": "CSS px of the 1600x1000 capture (multiply by 0.8 for the 1280 file, 1.5 for the 2400 file)",
         "selection": {
-          "x": 406,
-          "y": 246,
-          "w": 768,
-          "h": 120
+          "x": 337,
+          "y": 202,
+          "w": 905,
+          "h": 71
         },
         "panelLeft": {
           "x": 0,
@@ -49,13 +49,31 @@
           "w": 364,
           "h": 40
         },
-        "pins": [],
+        "h1": {
+          "x": 337,
+          "y": 202,
+          "w": 905,
+          "h": 71
+        },
+        "h2": {
+          "x": 340,
+          "y": 313,
+          "w": 899,
+          "h": 71
+        },
+        "tagline": {
+          "x": 460,
+          "y": 424,
+          "w": 660,
+          "h": 24
+        },
         "spacingBox": {
           "x": 1353,
-          "y": 321,
+          "y": 269,
           "w": 235,
           "h": 122
-        }
+        },
+        "pins": []
       }
     },
     {
@@ -65,13 +83,13 @@
           "file": "spacing-1280.webp",
           "width": 1280,
           "height": 800,
-          "bytes": 43666
+          "bytes": 44590
         },
         "2400": {
           "file": "spacing-2400.webp",
           "width": 2400,
           "height": 1500,
-          "bytes": 94814
+          "bytes": 111072
         }
       },
       "capture": {
@@ -79,14 +97,14 @@
         "height": 1000,
         "deviceScale": 2
       },
-      "alt": "The headline's bottom padding set to 16 in the Spacing box: a hatched 16px band and a red 16 label show under the headline on the page, and the spacing token list opens under the cell with md (16px) highlighted among xs, sm, md, lg, xl and 2xl.",
+      "alt": "The headline's bottom padding set to 16 in the Spacing box: a hatched 16px band and a red 16 label show under the headline on the page, and the spacing token list opens under the cell with 16 (16px) highlighted.",
       "geometry": {
         "units": "CSS px of the 1600x1000 capture (multiply by 0.8 for the 1280 file, 1.5 for the 2400 file)",
         "selection": {
-          "x": 406,
-          "y": 246,
-          "w": 768,
-          "h": 136
+          "x": 337,
+          "y": 194,
+          "w": 905,
+          "h": 87
         },
         "panelLeft": {
           "x": 0,
@@ -106,10 +124,28 @@
           "w": 364,
           "h": 40
         },
+        "h1": {
+          "x": 337,
+          "y": 194,
+          "w": 905,
+          "h": 87
+        },
+        "h2": {
+          "x": 340,
+          "y": 321,
+          "w": 899,
+          "h": 71
+        },
+        "tagline": {
+          "x": 460,
+          "y": 432,
+          "w": 660,
+          "h": 24
+        },
         "pins": [
           {
-            "x": 382,
-            "y": 265,
+            "x": 313,
+            "y": 226,
             "w": 22,
             "h": 22,
             "label": "1"
@@ -117,21 +153,21 @@
         ],
         "spacingBox": {
           "x": 1353,
-          "y": 321,
+          "y": 269,
           "w": 235,
           "h": 122
         },
         "cell": {
           "x": 1455,
-          "y": 394,
+          "y": 342,
           "w": 32,
           "h": 24
         },
         "tokenList": {
           "x": 1223,
-          "y": 422,
+          "y": 370,
           "w": 264,
-          "h": 266
+          "h": 384
         }
       }
     },
@@ -142,13 +178,13 @@
           "file": "color-1280.webp",
           "width": 1280,
           "height": 800,
-          "bytes": 39624
+          "bytes": 43366
         },
         "2400": {
           "file": "color-2400.webp",
           "width": 2400,
           "height": 1500,
-          "bytes": 85050
+          "bytes": 105590
         }
       },
       "capture": {
@@ -156,14 +192,14 @@
         "height": 1000,
         "deviceScale": 2
       },
-      "alt": "The color popover open from the headline's Fill well (Text color): a saturation and brightness area, a hue slider, the value field 121212, a Search field, and the project's color tokens as a grid of swatches.",
+      "alt": "The color popover open from the headline's Fill well (Text color): a saturation and brightness area, a hue slider, the value field 000000, a Search field, and the project's color tokens as a grid of swatches.",
       "geometry": {
         "units": "CSS px of the 1600x1000 capture (multiply by 0.8 for the 1280 file, 1.5 for the 2400 file)",
         "selection": {
-          "x": 406,
-          "y": 246,
-          "w": 768,
-          "h": 120
+          "x": 337,
+          "y": 202,
+          "w": 905,
+          "h": 71
         },
         "panelLeft": {
           "x": 0,
@@ -183,13 +219,31 @@
           "w": 364,
           "h": 40
         },
-        "pins": [],
+        "h1": {
+          "x": 337,
+          "y": 202,
+          "w": 905,
+          "h": 71
+        },
+        "h2": {
+          "x": 340,
+          "y": 313,
+          "w": 899,
+          "h": 71
+        },
+        "tagline": {
+          "x": 460,
+          "y": 424,
+          "w": 660,
+          "h": 24
+        },
         "popover": {
           "x": 1324,
-          "y": 411,
+          "y": 276,
           "w": 264,
-          "h": 425
-        }
+          "h": 524
+        },
+        "pins": []
       }
     },
     {
@@ -199,13 +253,13 @@
           "file": "rulers-1280.webp",
           "width": 1280,
           "height": 800,
-          "bytes": 43558
+          "bytes": 46044
         },
         "2400": {
           "file": "rulers-2400.webp",
           "width": 2400,
           "height": 1500,
-          "bytes": 94742
+          "bytes": 114330
         }
       },
       "capture": {
@@ -213,14 +267,14 @@
         "height": 1000,
         "deviceScale": 2
       },
-      "alt": "Rulers along the canvas's top and left edges, the selected headline's extent marked on both (156 to 924 across, 246 to 366 down), and a horizontal guide being dragged out of the top ruler with the red badge \"Y 240\".",
+      "alt": "Rulers along the canvas's top and left edges, the selected headline's extent marked on both, and a horizontal guide pulled from the top ruler with the red badge \"Y 195\".",
       "geometry": {
         "units": "CSS px of the 1600x1000 capture (multiply by 0.8 for the 1280 file, 1.5 for the 2400 file)",
         "selection": {
-          "x": 416,
-          "y": 266,
-          "w": 768,
-          "h": 120
+          "x": 347,
+          "y": 215,
+          "w": 905,
+          "h": 71
         },
         "panelLeft": {
           "x": 0,
@@ -240,10 +294,27 @@
           "w": 364,
           "h": 40
         },
-        "pins": [],
+        "h1": {
+          "x": 347,
+          "y": 215,
+          "w": 905,
+          "h": 71
+        },
+        "h2": {
+          "x": 350,
+          "y": 326,
+          "w": 899,
+          "h": 71
+        },
+        "tagline": {
+          "x": 470,
+          "y": 438,
+          "w": 660,
+          "h": 24
+        },
         "badge": {
           "x": 1262,
-          "y": 232,
+          "y": 192,
           "w": 42,
           "h": 16
         },
@@ -253,12 +324,7 @@
           "w": 1080,
           "h": 20
         },
-        "guide": {
-          "x": 260,
-          "y": 256,
-          "w": 1080,
-          "h": 8
-        }
+        "pins": []
       }
     },
     {
@@ -268,13 +334,13 @@
           "file": "notes-pin-1280.webp",
           "width": 1280,
           "height": 800,
-          "bytes": 34970
+          "bytes": 38442
         },
         "2400": {
           "file": "notes-pin-2400.webp",
           "width": 2400,
           "height": 1500,
-          "bytes": 77842
+          "bytes": 96842
         }
       },
       "capture": {
@@ -304,24 +370,42 @@
           "w": 364,
           "h": 40
         },
+        "h1": {
+          "x": 337,
+          "y": 202,
+          "w": 905,
+          "h": 71
+        },
+        "h2": {
+          "x": 340,
+          "y": 313,
+          "w": 899,
+          "h": 71
+        },
+        "tagline": {
+          "x": 460,
+          "y": 424,
+          "w": 660,
+          "h": 24
+        },
         "pins": [
           {
-            "x": 382,
-            "y": 265,
+            "x": 313,
+            "y": 226,
             "w": 22,
             "h": 22,
             "label": "1"
           }
         ],
         "composer": {
-          "x": 406,
-          "y": 374,
+          "x": 337,
+          "y": 281,
           "w": 282,
           "h": 125
         },
         "composerAvatar": {
-          "x": 384,
-          "y": 485,
+          "x": 315,
+          "y": 392,
           "w": 36,
           "h": 36
         }
@@ -334,13 +418,13 @@
           "file": "actions-agent-1280.webp",
           "width": 1280,
           "height": 800,
-          "bytes": 40398
+          "bytes": 43330
         },
         "2400": {
           "file": "actions-agent-2400.webp",
           "width": 2400,
           "height": 1500,
-          "bytes": 88632
+          "bytes": 110254
         }
       },
       "capture": {
@@ -348,14 +432,14 @@
         "height": 1000,
         "deviceScale": 2
       },
-      "alt": "The Actions tab with three rows (1: change the bottom padding to md, 2: make the headline bigger, 3: a note on Get started that begins \"Point Get started at the inst…\"), pins 1 and 2 beside the headline and pin 3 on the button, Send to chat (3) and Copy, and the Agent section: Connect to Your agent with a green mark, Project, Model Large, Effort Default, Each send Same chat, Agent may Edit files.",
+      "alt": "The Actions tab with three rows (1: change the bottom padding, 2: make the headline bigger, 3: tighten the subtitle spacing), pins 1 and 2 beside the headline and pin 3 beside the subtitle, Send to chat (3) and Copy, and the Agent section connected to Your agent.",
       "geometry": {
         "units": "CSS px of the 1600x1000 capture (multiply by 0.8 for the 1280 file, 1.5 for the 2400 file)",
         "selection": {
-          "x": 406,
-          "y": 246,
-          "w": 768,
-          "h": 136
+          "x": 337,
+          "y": 194,
+          "w": 905,
+          "h": 87
         },
         "panelLeft": {
           "x": 0,
@@ -375,34 +459,53 @@
           "w": 364,
           "h": 40
         },
+        "h1": {
+          "x": 337,
+          "y": 194,
+          "w": 905,
+          "h": 87
+        },
+        "h2": {
+          "x": 340,
+          "y": 321,
+          "w": 899,
+          "h": 71
+        },
+        "tagline": {
+          "x": 460,
+          "y": 432,
+          "w": 660,
+          "h": 24
+        },
         "pins": [
           {
-            "x": 382,
-            "y": 265,
+            "x": 313,
+            "y": 226,
             "w": 22,
             "h": 22,
             "label": "1"
           },
           {
-            "x": 358,
-            "y": 265,
+            "x": 289,
+            "y": 226,
             "w": 22,
             "h": 22,
             "label": "2"
           },
           {
-            "x": 730,
-            "y": 513,
+            "x": 436,
+            "y": 433,
             "w": 22,
             "h": 22,
             "label": "3"
           }
         ],
-        "agentSection": {
+        "agentSection": null,
+        "notesSection": {
           "x": 1341,
-          "y": 312,
+          "y": 40,
           "w": 259,
-          "h": 244
+          "h": 232
         }
       }
     },
@@ -413,13 +516,13 @@
           "file": "run-working-1280.webp",
           "width": 1280,
           "height": 800,
-          "bytes": 42016
+          "bytes": 45202
         },
         "2400": {
           "file": "run-working-2400.webp",
           "width": 2400,
           "height": 1500,
-          "bytes": 92470
+          "bytes": 113244
         }
       },
       "capture": {
@@ -427,14 +530,14 @@
         "height": 1000,
         "deviceScale": 2
       },
-      "alt": "Mid-run: the run card reads \"Your agent · Working 0:14\" with Stop and \"Editing src/components/startpage.tsx\"; all three rows say Working and the pins on the headline and the button show turning arcs.",
+      "alt": "Mid-run: the run card reads \"Your agent · Working\" with Stop; all three rows say Working and the pins on the headline and subtitle show turning arcs.",
       "geometry": {
         "units": "CSS px of the 1600x1000 capture (multiply by 0.8 for the 1280 file, 1.5 for the 2400 file)",
         "selection": {
-          "x": 406,
-          "y": 246,
-          "w": 768,
-          "h": 136
+          "x": 337,
+          "y": 194,
+          "w": 905,
+          "h": 87
         },
         "panelLeft": {
           "x": 0,
@@ -454,24 +557,42 @@
           "w": 364,
           "h": 40
         },
+        "h1": {
+          "x": 337,
+          "y": 194,
+          "w": 905,
+          "h": 87
+        },
+        "h2": {
+          "x": 340,
+          "y": 321,
+          "w": 899,
+          "h": 71
+        },
+        "tagline": {
+          "x": 460,
+          "y": 432,
+          "w": 660,
+          "h": 24
+        },
         "pins": [
           {
-            "x": 382,
-            "y": 265,
+            "x": 313,
+            "y": 226,
             "w": 22,
             "h": 22,
             "label": "1"
           },
           {
-            "x": 358,
-            "y": 265,
+            "x": 289,
+            "y": 226,
             "w": 22,
             "h": 22,
             "label": "2"
           },
           {
-            "x": 730,
-            "y": 513,
+            "x": 436,
+            "y": 433,
             "w": 22,
             "h": 22,
             "label": "3"
@@ -492,13 +613,13 @@
           "file": "run-done-1280.webp",
           "width": 1280,
           "height": 800,
-          "bytes": 45660
+          "bytes": 46946
         },
         "2400": {
           "file": "run-done-2400.webp",
           "width": 2400,
           "height": 1500,
-          "bytes": 99382
+          "bytes": 119668
         }
       },
       "capture": {
@@ -506,14 +627,14 @@
         "height": 1000,
         "deviceScale": 2
       },
-      "alt": "The run finished: rows read \"Adapted: now 20px\", Done and Done; the run card \"Your agent · Done\" with Undo shows \"Changed startpage.tsx\" and its open log with \"acme-dashboard · main · +2 −2\", the two changed lines (text-6xl → text-7xl, text-sm → text-base), three Editing steps and the agent's summary; the pins show grey checks and the headline is bigger on the page.",
+      "alt": "The run finished: the run card \"Your agent · Done\" with Undo shows \"Changed ShopifyBoldHero.tsx\" and its open log; the pins show grey checks.",
       "geometry": {
         "units": "CSS px of the 1600x1000 capture (multiply by 0.8 for the 1280 file, 1.5 for the 2400 file)",
         "selection": {
-          "x": 406,
-          "y": 246,
-          "w": 768,
-          "h": 164
+          "x": 337,
+          "y": 202,
+          "w": 905,
+          "h": 71
         },
         "panelLeft": {
           "x": 0,
@@ -533,24 +654,42 @@
           "w": 364,
           "h": 40
         },
+        "h1": {
+          "x": 337,
+          "y": 202,
+          "w": 905,
+          "h": 71
+        },
+        "h2": {
+          "x": 340,
+          "y": 313,
+          "w": 899,
+          "h": 71
+        },
+        "tagline": {
+          "x": 460,
+          "y": 424,
+          "w": 660,
+          "h": 24
+        },
         "pins": [
           {
-            "x": 382,
-            "y": 271,
+            "x": 313,
+            "y": 226,
+            "w": 22,
+            "h": 22,
+            "label": "1"
+          },
+          {
+            "x": 289,
+            "y": 226,
             "w": 22,
             "h": 22,
             "label": ""
           },
           {
-            "x": 358,
-            "y": 271,
-            "w": 22,
-            "h": 22,
-            "label": ""
-          },
-          {
-            "x": 725,
-            "y": 541,
+            "x": 436,
+            "y": 425,
             "w": 22,
             "h": 22,
             "label": ""
@@ -560,7 +699,7 @@
           "x": 1353,
           "y": 272,
           "w": 235,
-          "h": 308
+          "h": 222
         }
       }
     },
@@ -571,13 +710,13 @@
           "file": "canvas-1280.webp",
           "width": 1280,
           "height": 800,
-          "bytes": 43296
+          "bytes": 50098
         },
         "2400": {
           "file": "canvas-2400.webp",
           "width": 2400,
           "height": 1500,
-          "bytes": 99094
+          "bytes": 115320
         }
       },
       "capture": {
@@ -585,10 +724,9 @@
         "height": 1000,
         "deviceScale": 2
       },
-      "alt": "Canvas view: eight pages of the demo site on one dark dotted board at 26%, three across, every frame rendered live: the home page \"/\" tagged Current, then about, agents, assistant, a shortcuts page, chat, docs and support.",
+      "alt": "Canvas view: eight live pages of haoyangli.com on one dark dotted board at 26%, three across: the home page \"/\" tagged Current, plus case studies and design guide routes.",
       "geometry": {
         "units": "CSS px of the 1600x1000 capture (multiply by 0.8 for the 1280 file, 1.5 for the 2400 file)",
-        "selection": null,
         "panelLeft": {
           "x": 0,
           "y": 0,
@@ -607,12 +745,11 @@
           "w": 364,
           "h": 40
         },
-        "pins": [],
         "current": {
-          "x": 334,
+          "x": 334.3,
           "y": 70,
-          "w": 288,
-          "h": 262
+          "w": 288.4,
+          "h": 262.2
         },
         "frames": [
           {
@@ -623,55 +760,115 @@
             "h": 262.2
           },
           {
-            "path": "/about",
+            "path": "/instagram",
             "x": 645.8,
             "y": 70,
             "w": 288.4,
             "h": 262.2
           },
           {
-            "path": "/agents",
+            "path": "/instagram-notifications-redesign",
             "x": 957.3,
             "y": 70,
             "w": 288.4,
             "h": 262.2
           },
           {
-            "path": "/assistant",
+            "path": "/linkedin",
             "x": 334.3,
             "y": 368.9,
             "w": 288.4,
             "h": 262.2
           },
           {
-            "path": "/bank-coverage",
+            "path": "/design-guide",
             "x": 645.8,
             "y": 368.9,
             "w": 288.4,
             "h": 262.2
           },
           {
-            "path": "/chat",
+            "path": "/design-guide/design-system",
             "x": 957.3,
             "y": 368.9,
             "w": 288.4,
             "h": 262.2
           },
           {
-            "path": "/docs",
+            "path": "/design-guide/motion",
             "x": 334.3,
             "y": 667.8,
             "w": 288.4,
             "h": 262.2
           },
           {
-            "path": "/support",
+            "path": "/styleguide",
             "x": 645.8,
             "y": 667.8,
             "w": 288.4,
             "h": 262.2
           }
-        ]
+        ],
+        "labels": [
+          {
+            "text": "/CurrentPhil Li — Product Designer",
+            "x": 334.3,
+            "y": 48,
+            "w": 288.4,
+            "h": 22
+          },
+          {
+            "text": "/instagramCurrentInstagram Work — Phil Li, Product Designer",
+            "x": 645.8,
+            "y": 48,
+            "w": 288.4,
+            "h": 22
+          },
+          {
+            "text": "/instagram-notifications-redesignCurrentInstagram Notifications Redesign — Phil Li, Product Designer",
+            "x": 957.3,
+            "y": 48,
+            "w": 288.4,
+            "h": 22
+          },
+          {
+            "text": "/linkedinCurrentLinkedIn Work — Phil Li, Product Designer",
+            "x": 334.3,
+            "y": 346.9,
+            "w": 288.4,
+            "h": 22
+          },
+          {
+            "text": "/design-guideCurrentDesign guide · Index · Haoyang Li — Phil Li, Product Designer",
+            "x": 645.8,
+            "y": 346.9,
+            "w": 288.4,
+            "h": 22
+          },
+          {
+            "text": "/design-guide/design-systemCurrentDesign system · Design guide · Haoyang Li",
+            "x": 957.3,
+            "y": 346.9,
+            "w": 288.4,
+            "h": 22
+          },
+          {
+            "text": "/design-guide/motionCurrentMotion · Design guide · Haoyang Li",
+            "x": 334.3,
+            "y": 645.8,
+            "w": 288.4,
+            "h": 22
+          },
+          {
+            "text": "/styleguideCurrentPhil Li — Product Designer",
+            "x": 645.8,
+            "y": 645.8,
+            "w": 288.4,
+            "h": 22
+          }
+        ],
+        "zoom": "26%",
+        "pins": []
       }
     },
     {
@@ -681,13 +878,13 @@
           "file": "notes-draw-1280.webp",
           "width": 1280,
           "height": 800,
-          "bytes": 18060
+          "bytes": 41348
         },
         "2400": {
           "file": "notes-draw-2400.webp",
           "width": 2400,
           "height": 1500,
-          "bytes": 41076
+          "bytes": 105266
         }
       },
       "capture": {
@@ -695,7 +892,7 @@
         "height": 1000,
         "deviceScale": 2
       },
-      "alt": "Notes mode over the demo's open menu (opened with Space held, which lends the pointer to the app): a pen circle drawn around the menu link \"Docs\", and the composer under it with the talk avatar on its corner and the note \"Put Docs first in the menu\".",
+      "alt": "Notes mode on the home page: a pen loop drawn around the subtitle \"I turn ambiguity into shipped products that solve real problems for billions.\", and the composer under it with the talk avatar and the note \"Tighten the subtitle spacing\".",
       "geometry": {
         "units": "CSS px of the 1600x1000 capture (multiply by 0.8 for the 1280 file, 1.5 for the 2400 file)",
         "selection": null,
@@ -717,25 +914,37 @@
           "w": 364,
           "h": 40
         },
-        "pins": [],
+        "h1": {
+          "x": 337,
+          "y": 202,
+          "w": 905,
+          "h": 71
+        },
+        "h2": {
+          "x": 340,
+          "y": 313,
+          "w": 899,
+          "h": 71
+        },
+        "tagline": {
+          "x": 460,
+          "y": 424,
+          "w": 660,
+          "h": 24
+        },
         "composer": {
-          "x": 254,
-          "y": 243,
+          "x": 442,
+          "y": 470,
           "w": 282,
           "h": 125
         },
         "composerAvatar": {
-          "x": 526,
-          "y": 358,
+          "x": 420,
+          "y": 581,
           "w": 36,
           "h": 36
         },
-        "menu": {
-          "x": 240,
-          "y": 0,
-          "w": 1100,
-          "h": 1000
-        }
+        "pins": []
       }
     },
     {
@@ -745,13 +954,13 @@
           "file": "options-1280.webp",
           "width": 1280,
           "height": 800,
-          "bytes": 40958
+          "bytes": 43688
         },
         "2400": {
           "file": "options-2400.webp",
           "width": 2400,
           "height": 1500,
-          "bytes": 89322
+          "bytes": 107552
         }
       },
       "capture": {
@@ -763,10 +972,10 @@
       "geometry": {
         "units": "CSS px of the 1600x1000 capture (multiply by 0.8 for the 1280 file, 1.5 for the 2400 file)",
         "selection": {
-          "x": 406,
-          "y": 246,
-          "w": 768,
-          "h": 120
+          "x": 337,
+          "y": 202,
+          "w": 905,
+          "h": 71
         },
         "panelLeft": {
           "x": 0,
@@ -786,13 +995,31 @@
           "w": 364,
           "h": 40
         },
-        "pins": [],
-        "bar": {
-          "x": 406,
+        "h1": {
+          "x": 337,
           "y": 202,
+          "w": 905,
+          "h": 71
+        },
+        "h2": {
+          "x": 340,
+          "y": 313,
+          "w": 899,
+          "h": 71
+        },
+        "tagline": {
+          "x": 460,
+          "y": 424,
+          "w": 660,
+          "h": 24
+        },
+        "bar": {
+          "x": 337,
+          "y": 158,
           "w": 408,
           "h": 36
-        }
+        },
+        "pins": []
       }
     },
     {
@@ -802,13 +1029,13 @@
           "file": "ask-agent-1280.webp",
           "width": 1280,
           "height": 800,
-          "bytes": 40204
+          "bytes": 46034
         },
         "2400": {
           "file": "ask-agent-2400.webp",
           "width": 2400,
           "height": 1500,
-          "bytes": 89204
+          "bytes": 112812
         }
       },
       "capture": {
@@ -820,10 +1047,10 @@
       "geometry": {
         "units": "CSS px of the 1600x1000 capture (multiply by 0.8 for the 1280 file, 1.5 for the 2400 file)",
         "selection": {
-          "x": 406,
-          "y": 246,
-          "w": 768,
-          "h": 120
+          "x": 337,
+          "y": 202,
+          "w": 905,
+          "h": 71
         },
         "panelLeft": {
           "x": 0,
@@ -843,19 +1070,37 @@
           "w": 364,
           "h": 40
         },
-        "pins": [],
+        "h1": {
+          "x": 337,
+          "y": 202,
+          "w": 905,
+          "h": 71
+        },
+        "h2": {
+          "x": 340,
+          "y": 313,
+          "w": 899,
+          "h": 71
+        },
+        "tagline": {
+          "x": 460,
+          "y": 424,
+          "w": 660,
+          "h": 24
+        },
         "menu": {
-          "x": 713,
-          "y": 286,
+          "x": 699,
+          "y": 237,
           "w": 200,
           "h": 378
         },
         "askCard": {
-          "x": 914,
-          "y": 320,
+          "x": 900,
+          "y": 271,
           "w": 176,
           "h": 165
-        }
+        },
+        "pins": []
       }
     },
     {
@@ -865,13 +1110,13 @@
           "file": "tokens-match-a-1280.webp",
           "width": 1280,
           "height": 800,
-          "bytes": 43444
+          "bytes": 44882
         },
         "2400": {
           "file": "tokens-match-a-2400.webp",
           "width": 2400,
           "height": 1500,
-          "bytes": 95440
+          "bytes": 113788
         }
       },
       "capture": {
@@ -883,10 +1128,10 @@
       "geometry": {
         "units": "CSS px of the 1600x1000 capture (multiply by 0.8 for the 1280 file, 1.5 for the 2400 file)",
         "selection": {
-          "x": 406,
-          "y": 246,
-          "w": 768,
-          "h": 136
+          "x": 337,
+          "y": 194,
+          "w": 905,
+          "h": 87
         },
         "panelLeft": {
           "x": 0,
@@ -906,10 +1151,28 @@
           "w": 364,
           "h": 40
         },
+        "h1": {
+          "x": 337,
+          "y": 194,
+          "w": 905,
+          "h": 87
+        },
+        "h2": {
+          "x": 340,
+          "y": 321,
+          "w": 899,
+          "h": 71
+        },
+        "tagline": {
+          "x": 460,
+          "y": 432,
+          "w": 660,
+          "h": 24
+        },
         "pins": [
           {
-            "x": 382,
-            "y": 265,
+            "x": 313,
+            "y": 226,
             "w": 22,
             "h": 22,
             "label": "1"
@@ -917,13 +1180,13 @@
         ],
         "spacingBox": {
           "x": 1353,
-          "y": 321,
+          "y": 269,
           "w": 235,
           "h": 122
         },
         "cell": {
           "x": 1455,
-          "y": 394,
+          "y": 342,
           "w": 32,
           "h": 24
         }
@@ -936,13 +1199,13 @@
           "file": "tokens-match-b-1280.webp",
           "width": 1280,
           "height": 800,
-          "bytes": 40818
+          "bytes": 42668
         },
         "2400": {
           "file": "tokens-match-b-2400.webp",
           "width": 2400,
           "height": 1500,
-          "bytes": 88208
+          "bytes": 106628
         }
       },
       "capture": {
@@ -950,14 +1213,14 @@
         "height": 1000,
         "deviceScale": 2
       },
-      "alt": "The same bottom padding cell after two presses of Enter: it is bound and shows the token's name md on a raised chip.",
+      "alt": "The same bottom padding cell after two presses of Enter: it is bound and shows the token's name 16 on a raised chip.",
       "geometry": {
         "units": "CSS px of the 1600x1000 capture (multiply by 0.8 for the 1280 file, 1.5 for the 2400 file)",
         "selection": {
-          "x": 406,
-          "y": 246,
-          "w": 768,
-          "h": 136
+          "x": 337,
+          "y": 194,
+          "w": 905,
+          "h": 87
         },
         "panelLeft": {
           "x": 0,
@@ -977,10 +1240,28 @@
           "w": 364,
           "h": 40
         },
+        "h1": {
+          "x": 337,
+          "y": 194,
+          "w": 905,
+          "h": 87
+        },
+        "h2": {
+          "x": 340,
+          "y": 321,
+          "w": 899,
+          "h": 71
+        },
+        "tagline": {
+          "x": 460,
+          "y": 432,
+          "w": 660,
+          "h": 24
+        },
         "pins": [
           {
-            "x": 382,
-            "y": 265,
+            "x": 313,
+            "y": 226,
             "w": 22,
             "h": 22,
             "label": "1"
@@ -988,95 +1269,15 @@
         ],
         "spacingBox": {
           "x": 1353,
-          "y": 321,
+          "y": 269,
           "w": 235,
           "h": 122
         },
         "cell": {
           "x": 1455,
-          "y": 398,
+          "y": 346,
           "w": 32,
           "h": 16
-        }
-      }
-    },
-    {
-      "name": "mac-start",
-      "files": {
-        "1280": {
-          "file": "mac-start-1280.webp",
-          "width": 1280,
-          "height": 800,
-          "bytes": 15378
-        },
-        "2400": {
-          "file": "mac-start-2400.webp",
-          "width": 2400,
-          "height": 1500,
-          "bytes": 35946
-        }
-      },
-      "capture": {
-        "width": 1440,
-        "height": 900,
-        "deviceScale": 2
-      },
-      "alt": "The Mac app's window on its New tab: a tab strip with New, acme-dashboard, checkout and marketing-site; the card \"Choose an app to edit\" with the harness status \"Your agent\" and its green dot, three running apps marked Editing, App address and Code folder, Start editing, and the open Agents section: Your agent Connected with Disconnect, Another agent Not connected with Connect.",
-      "geometry": {
-        "units": "CSS px of the 1440x900 window (multiply by 1280/1440 for the 1280 file, 2400/1440 for the 2400 file)",
-        "tabs": [
-          {
-            "label": "New",
-            "x": 2,
-            "y": 0,
-            "w": 85,
-            "h": 39
-          },
-          {
-            "label": "acme-dashboard",
-            "x": 77,
-            "y": 0,
-            "w": 173,
-            "h": 39
-          },
-          {
-            "label": "checkout",
-            "x": 240,
-            "y": 0,
-            "w": 129,
-            "h": 39
-          },
-          {
-            "label": "marketing-site",
-            "x": 359,
-            "y": 0,
-            "w": 159,
-            "h": 39
-          }
-        ],
-        "startScreenFrame": {
-          "x": 0,
-          "y": 39,
-          "w": 1440,
-          "h": 861
-        },
-        "card": {
-          "x": 480,
-          "y": 155,
-          "w": 480,
-          "h": 630
-        },
-        "agentsSection": {
-          "x": 505,
-          "y": 608,
-          "w": 430,
-          "h": 151
-        },
-        "harnessStatus": {
-          "x": 853,
-          "y": 180,
-          "w": 90,
-          "h": 26
         }
       }
     }
