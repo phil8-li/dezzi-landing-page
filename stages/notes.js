@@ -7,10 +7,9 @@
  *   Pin        C; a click on the headline lands pin 1; the composer opens,
  *              "Make the headline bigger" types, Save note: the composer
  *              folds into pin 1 and the note is listed.
- *   Draw       Space held, the app's menu button opens the menu; let go, a
- *              pen circle around "Docs", the composer, "Put Docs first in the
- *              menu", Save note: the composer folds into the circle and the
- *              note is listed as row 2.
+ *   Draw       a pen loop around the subtitle, the composer opens under it,
+ *              "Tighten the subtitle spacing" types, Save note: the composer
+ *              folds into the loop and the note is listed as row 2.
  *   Ask agent  V; a right-click on the headline, Ask agent's five requests,
  *              "Tidy spacing"; the Actions list gains row 3.
  * Each act saves by about 4.5s. Every rest is after its save.
@@ -45,42 +44,33 @@ const GROUND_OF = { [-1]: "pin", 0: "pin", 1: "draw", 2: "base" }
 
 // Capture CSS px (the 1600 × 1000 page the shots were taken from).
 const R = {
-  composer: { x: 406, y: 374, w: 282, h: 125 },     // notes-pin
-  pin1: { x: 382, y: 265, w: 22, h: 22 },
-  pin3: { x: 358, y: 265, w: 22, h: 22 },           // where actions-agent puts a second pin
-  head: { x: 406, y: 246, w: 768, h: 120 },         // the headline's selection
-  menuBtn: { x: 1296, y: 26, w: 22, h: 18 },        // the demo's menu button
-  menu: { x: 240, y: 104, w: 320, h: 372 },         // notes-draw: Features, Docs, the composer, the rule, Get started
-  askCard: { x: 914, y: 320, w: 176, h: 165 },      // ask-agent: the Ask agent submenu
-  ctxMenu: { x: 713, y: 286, w: 0, h: 0 },          // where the right-click menu opens
+  composer: { x: 337, y: 281, w: 282, h: 125 },     // notes-pin
+  pin1: { x: 313, y: 226, w: 22, h: 22 },
+  pin3: { x: 289, y: 226, w: 22, h: 22 },           // where actions-agent puts a second pin
+  head: { x: 337, y: 202, w: 905, h: 71 },          // the headline's selection
+  menu: { x: 432, y: 396, w: 720, h: 214 },         // notes-draw: the subtitle, pen loop, and composer under it
+  askCard: { x: 900, y: 271, w: 176, h: 165 },      // ask-agent: the Ask agent submenu
+  ctxMenu: { x: 699, y: 237, w: 0, h: 0 },          // where the right-click menu opens
   list: { x: 1340, y: 40, w: 260, h: 268 },         // the Actions tab's notes list
-  emptyRight: { x: 1250, y: 300, w: 0, h: 0 },      // empty page right of the headline
+  emptyRight: { x: 1270, y: 240, w: 0, h: 0 },      // empty page right of the headline
 }
 // Pieces of one capture laid over another, so each ground says only what is
 // true at that moment (no composer before it opens, no pin before the click).
-// The comp patch covers notes-pin's baked composer and all of its soft
-// shadow, which darkens the page from y 330 down to y 566 and from x 352 to
-// 744 (measured by a diff against edit-base), so no shadow rim is left to read
-// as an empty card. It takes edit-base's clean page; that capture's selection
-// frame (the left edge at x 406, the bottom at y 365, the corner handle) is
-// painted over with the page's own color, as there is no text under it.
-const PAGE = "#faf8f4"
+// The comp patch covers notes-pin's baked composer and its soft shadow
+// (below edit-base's h1 selection frame at y 273) using edit-base's clean page.
+const PAGE = "#fcfcfc"
 const DRESS = {
   pin: [
-    { id: "comp", from: "base", r: { x: 348, y: 322, w: 400, h: 248 }, on: true },
-    { id: "selV", fill: PAGE, r: { x: 402, y: 322, w: 9, h: 49 }, on: true },
-    { id: "selH", fill: PAGE, r: { x: 402, y: 362, w: 346, h: 9 }, on: true },
-    { id: "pin", from: "base", r: { x: 377, y: 260, w: 27, h: 32 }, on: true },
+    { id: "comp", from: "base", r: { x: 280, y: 275, w: 400, h: 245 }, on: true },
+    { id: "pin", from: "base", r: { x: 308, y: 221, w: 28, h: 32 }, on: true },
     { id: "panel", from: "draw", r: { x: 1340, y: 0, w: 260, h: 1000 } }, // the empty Actions tab
     { id: "tool", from: "base", r: { x: 618, y: 948, w: 364, h: 40 } },   // Inspect on
   ],
   draw: [
     { id: "panel", from: "pin", r: { x: 1340, y: 0, w: 260, h: 1000 }, on: true }, // note 1 listed
-    // The baked composer's shadow past the menu piece's right edge (x 560 to
-    // 590), shown beside the piece while it sits on its place; the menu's rule
-    // at y 400 stays.
-    { id: "shadeA", fill: PAGE, r: { x: 560, y: 226, w: 34, h: 174 }, on: true },
-    { id: "shadeB", fill: PAGE, r: { x: 560, y: 401, w: 34, h: 18 }, on: true },
+    // Covers notes-draw's baked pen loop, composer and shadow with edit-base's
+    // clean subtitle region while the lifted draw unit animates above it.
+    { id: "comp", from: "base", r: { x: 360, y: 390, w: 840, h: 290 }, on: true },
     // Once note 2 is saved: the panel below the one-row list (from its rule
     // at y 188 down), moved down by row 2's height (52 + 9), under the list
     // built with two rows (see drawList).
@@ -95,7 +85,7 @@ const DRAW_LIST = { x: 1341, y: 82, w: 259 }
 const DRAW_BADGE = { x: 1456, y: 12, w: 16, h: 16 }
 
 // Scene px per capture px for each lifted unit, at most.
-const MAX = { wide: { comp: 0.95, menu: 0.95, ask: 1.0, list: 0.95 }, compact: { comp: 0.8, menu: 0.6, ask: 0.8, list: 0.7 } }
+const MAX = { wide: { comp: 0.95, menu: 0.85, ask: 1.0, list: 0.95 }, compact: { comp: 0.8, menu: 0.45, ask: 0.8, list: 0.7 } }
 const GUTTER = { wide: 16, compact: 10 }
 // The avatar the page tags each unit with: its size in page px, how far its
 // body hangs past a top or bottom corner and past a side (its middle 0.3 of
@@ -129,7 +119,7 @@ const HOLD = 400
 const SAVE_AT = { x: 0.3, y: 0.86 }
 
 const NOTE_1 = "Make the headline bigger"
-const NOTE_2 = "Put Docs first in the menu"
+const NOTE_2 = "Tighten the subtitle spacing"
 // An Ask agent note is the request's prompt; the row shows its first line.
 const NOTE_3 = "Tidy the spacing in this element. Use one spacing scale from the project's tokens"
 
@@ -304,20 +294,15 @@ export function mount(root) {
     // Natural sizes inline: the first rest places units before the sheet loads.
     Object.assign(c0.box.style, { width: px(R.composer.w), height: px(R.composer.h) })
 
-    // 1 · a piece of the open menu: Features, Docs, the pen circle, the composer
+    // 1 · a piece of the home page around the subtitle, its pen loop and composer
     const menuU = h("div", "unit page")
-    Object.assign(menuU.style, { width: px(R.menu.w), height: px(R.menu.h) })
-    // The demo's open menu down to its last item, so the piece still reads as
-    // the app's menu once the composer has folded away. notes-draw shows
-    // Features, Docs, the rule and Get started; Download and Resources are
-    // under its composer, at the menu's 71.4px pitch (the demo's header.tsx).
-    const links = [["Features", 16.6], ["Docs", 88], ["Download", 159.4], ["Resources", 230.8], ["Get started", 329.6]].map(([t, top]) => {
-      const it = h("span", "mtext", t)
-      Object.assign(it.style, { left: "24.7px", top: px(top) })
-      return it
+    Object.assign(menuU.style, {
+      width: px(R.menu.w),
+      height: px(R.menu.h),
+      backgroundImage: `url("${SHOT(GROUNDS.base, size)}")`,
+      backgroundSize: `${CAP.w}px ${CAP.h}px`,
+      backgroundPosition: `${-R.menu.x}px ${-R.menu.y}px`,
     })
-    const rule = h("span", "mrule")
-    Object.assign(rule.style, { left: "24px", top: "296px" })
     const svgNS = "http://www.w3.org/2000/svg"
     const ink = document.createElementNS(svgNS, "svg")
     ink.setAttribute("class", "ink")
@@ -329,8 +314,8 @@ export function mount(root) {
     ink.append(pen)
     const c1 = composer()
     c1.box.classList.add("in-menu")
-    Object.assign(c1.box.style, { left: "14.7px", top: "138px" })
-    menuU.append(...links, rule, ink, c1.box)
+    Object.assign(c1.box.style, { left: "10px", top: "74px" })
+    menuU.append(ink, c1.box)
 
     // 2 · the Ask agent submenu
     const askU = h("div", "unit amenu")
@@ -372,14 +357,14 @@ export function mount(root) {
     for (const u of [c0.box, menuU, askU, listU]) u.style.opacity = "0"
   }
 
-  // One stroke from the top, clockwise around "Docs" and a little past its
-  // start, as a hand closes a loop (center and radii measured on notes-draw).
+  // One stroke from the top, clockwise around the subtitle and a little past
+  // its start, as a hand closes a loop (measured on notes-draw).
   function circlePath() {
-    const cx = 58, cy = 98.7, rx = 43.3, ry = 27.3
+    const cx = 365, cy = 38.5, rx = 338, ry = 24
     const pts = []
-    for (let i = 0; i <= 44; i++) {
-      const t = -Math.PI / 2 + (i / 44) * Math.PI * 2.16
-      const grow = 1 + 0.07 * (i / 44)
+    for (let i = 0; i <= 56; i++) {
+      const t = -Math.PI / 2 + (i / 56) * Math.PI * 2.14
+      const grow = 1 + 0.03 * (i / 56)
       pts.push(`${(cx + Math.cos(t) * rx * grow).toFixed(1)} ${(cy + Math.sin(t) * ry * grow).toFixed(1)}`)
     }
     return `M${pts.join(" L")}`
@@ -449,10 +434,10 @@ export function mount(root) {
     return coverRect({ w: R.list.w, h: R.list.h }, cap(R.list), { x: 0, y: top, w: W(), h: H() - top }, { gutter: gutter(), max: max("list") })
   }
 
-  // The drawing's composer inside the menu unit, at the unit's rect.
+  // The drawing's composer inside the lifted subtitle unit, at the unit's rect.
   const c1Rect = (to) => {
     const m = to.w / R.menu.w
-    return { x: to.x + 14.7 * m, y: to.y + 138 * m, w: R.composer.w * m, h: R.composer.h * m }
+    return { x: to.x + 10 * m, y: to.y + 74 * m, w: R.composer.w * m, h: R.composer.h * m }
   }
 
   // A point inside a unit, from its own px.
@@ -651,22 +636,11 @@ export function mount(root) {
     }
 
     if (k0 === 1) {
-      // Space lends the pointer to the app: its own menu button opens its menu.
-      a.step(() => showKeys(["Space"]))
+      // Notes mode is active: lift the subtitle region, loop around it with
+      // the pen, open the composer underneath, type and save note 2.
       c.kind("talk").show()
-      const btn = cap(R.menuBtn)
-      const go = c.moveTo({ x: btn.x + btn.w * 0.55, y: btn.y + btn.h * 0.6 }, { dur: 460, ...sig })
-      await a.wait(180)
-      a.step(() => c.kind("hand"))
-      await go
-      await c.press(null, sig)
       const to = menuTo()
       a.step(() => {
-        // The menu opens over the page: its piece covers what the capture
-        // drew there (the circle, the composer) until the lift. Pin's
-        // composer folded on its save, so no composer is open under Space.
-        // The app's menu opens at once: no fade, or the ground's baked
-        // composer shows through the piece while it comes in.
         place(ui.menuU, cap(R.menu))
         ui.menuU.style.boxShadow = ""
         ui.menuU.style.transition = "none"
@@ -681,22 +655,17 @@ export function mount(root) {
         ui.pen.style.strokeDashoffset = "1"
         for (const id of ["list", "badge", "low"]) dress("draw", id, false)
         ui.pin1.removeAttribute("data-on")
-        wash(ui.screen, 0)
-        // The app's menu covers its page at once, so the ground cuts too.
         showGround("draw", { instant: true })
+        wash(ui.screen, 0.3)
       })
-      await a.wait(280)
-      a.step(() => { showKeys(null); c.kind("talk"); wash(ui.screen, 0.3) })
       const up = lift(ui.menuU, { from: cap(R.menu), to, fade: false, ms: 600, ...sig })
-      // The pen: one loop around "Docs", the bubble's tail on the line. The
-      // cursor heads for where the loop starts while the piece lands.
       const len = ui.pen.getTotalLength()
       const s = to.w / ui.menuU.offsetWidth
       const at = i => { const p = ui.pen.getPointAtLength(len * i); return { x: to.x + p.x * s, y: to.y + p.y * s } }
-      await a.wait(200)
-      await c.moveTo(at(0), { dur: 360, ...sig })
+      await a.wait(180)
+      await c.moveTo(at(0), { dur: 380, ...sig })
       await up
-      await over(a, 440, p => { ui.pen.style.strokeDashoffset = String(1 - p); c.at(at(p)) })
+      await over(a, 520, p => { ui.pen.style.strokeDashoffset = String(1 - p); c.at(at(p)) })
       await a.wait(60)
       a.step(() => { unfold(ui.c1.box); ui.c1.box.setAttribute("data-open", ""); tag("c1", c1Rect(to)) })
       // The cursor clears the field while the note types.
@@ -707,14 +676,12 @@ export function mount(root) {
       await a.wait(HOLD)
       await c.moveTo(ui.c1.save, { at: SAVE_AT, dur: 380, ...sig })
       await c.press(ui.c1.save, sig)
-      // Saved: the smile, the composer folds into the drawing, the note is
+      // Saved: the smile, the composer folds into the loop, the note is
       // listed as row 2 (the count and Send to chat read 2), and the avatar
-      // goes back up to the menu piece's corner.
-      // The circle's middle (58, 98.7 in the menu piece's px) in the
-      // composer's own px: it sits at 14.7, 138 in the piece.
+      // goes back up to the unit's top-right corner.
       a.step(() => {
         emit("notes:saved")
-        fold(ui.c1.box, { x: 58 - 14.7, y: 98.7 - 138 })
+        fold(ui.c1.box, { x: 365 - 10, y: 38.5 - 74 })
         for (const id of ["list", "badge", "low"]) dress("draw", id, true)
       })
       a.step(() => c.hide())

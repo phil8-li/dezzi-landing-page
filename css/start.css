@@ -251,14 +251,6 @@
 @media (max-width: 860px) {
   .paths {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: 100px;
-  }
-}
-
-/* Stacked, the Mac card's percher needs its height above the card, clear of the first. */
-@media (max-width: 699.98px) {
-  .paths {
-    row-gap: 76px;
   }
 }
 

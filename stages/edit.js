@@ -1,23 +1,25 @@
 /**
  * edit: "Design like Figma. On the real thing."
  *
- * Today's editor (assets/shots/dezzi, app commit c44f91a) bare: the capture
- * is the stage. Each beat lifts the one unit it is about, rebuilt in DOM at the
- * product's size from the capture's own strings and geometry, in place over a
- * 0.3 wash. What the page itself shows (a band, a moved paragraph, a new
- * color, a guide) is drawn in capture px over the capture, so it lines up.
+ * Today's editor (assets/shots/dezzi) bare: the capture is the stage. Each
+ * beat lifts the one unit it is about, rebuilt in DOM at the product's size
+ * from the capture's own strings and geometry, in place over a 0.3 wash. What
+ * the page itself shows (a band, a moved paragraph, a new color, a guide) is
+ * drawn in capture px over the capture, so it lines up.
  *
- *   0 Direct edit  double-click "vibe-coded", type "real"; the line rewraps
+ *   0 Direct edit  select the entire headline ("BIG-PICTURE MIND,"), press ⌘A,
+ *                  and retype "STRATEGIC VISION," in place
  *   1 Spacing      the Spacing box; point at the bottom padding side and its
  *                  band shows on the page; the spacing tokens open under it;
- *                  pick md: the band and the page grow 16px. Then the side is
+ *                  pick 16: the band and the page grow 16px. Then the side is
  *                  the visitor's: a slider over the cell (makeControl)
- *   2 Color        press the Fill well; the color popover; drag in the area,
- *                  pick the destructive token; the card closes, the headline
- *                  takes the color and the Fill row names the token
+ *   2 Color        select the black subtext, press the Fill well; drag up the
+ *                  neutral gray edge of the color area, pick muted-foreground
+ *                  (#737373); the card closes, the subtext softens to gray and
+ *                  the Fill row names the token
  *   3 Rulers       ⇧R; the rulers capture (the page moves in by 20px); a guide
- *                  dragged out of the top ruler to Y 240; then ⌥ held over the
- *                  subtitle measures the gap under the selected headline: 24
+ *                  dragged out of the top ruler to Y 195; then ⌥ held over the
+ *                  second headline measures the gap under the selection: 40
  *
  * Every number below is a CSS px of the 1600 × 1000 capture (manifest.json
  * geometry, then pixel scans of the 2400 files). Open: preview.html?stage=edit
@@ -45,55 +47,66 @@ const W = 1600, H = 1000
 const SHOT = name => new URL(`../assets/shots/dezzi/${name}-2400.webp`, import.meta.url).href
 const LIST = { base: SHOT("edit-base"), rulers: SHOT("rulers") }
 const SPACING = SHOT("spacing") // crops only: pin 1 and the Actions tab's count, the note every edit becomes
+const UNSEL = SHOT("notes-draw") // crop only: the unselected h1 for beat 2 when selection moves to the subtext
 const SPRITE = new URL("../assets/icons.svg", import.meta.url).href
 
 // ---- geometry, capture px
-const SEL = { x: 406, y: 246, w: 768, h: 120 }        // the h1's selection (edit-base)
+const SEL = { x: 337, y: 202, w: 905, h: 71 }          // the h1's selection (edit-base)
+const UNSEL_CROP = { x: 326, y: 192, w: 928, h: 98 }   // clean h1 crop (no selection box or handles)
+const TAGLINE = { x: 460, y: 424, w: 660, h: 24 }      // the subtext (edit-base)
+const TAG_SEL = { x: 450, y: 420, w: 680, h: 32 }      // selection box around the subtext
+const TAG_PATCH = { x: 446, y: 416, w: 688, h: 40 }    // opaque paper ground behind the DOM subtext
+const TAG_PIN = { x: 416, y: 421, w: 30, h: 30 }       // pin 1 beside the subtext in beat 2
 const CANVAS = { x: 240, w: 1100 }                     // between the panels
 const TOOLBAR = { x: 618, y: 948, w: 364, h: 40 }
 const PAD = 16                                          // the headline unit's own page around SEL
 const P = 10                                            // a panel unit's own panel around its part
-const BOX = { x: 1353, y: 321, w: 235, h: 122 }        // the Spacing box
-const CELL = { x: 1454, y: 394, w: 32, h: 24 }         // its bottom padding side
-const TOKENS = { x: 1223, y: 422, w: 264, h: 266 }     // the spacing token list under the cell
-const POP = { x: 1324, y: 411, w: 264, h: 425 }        // the color popover
-const WELL = { x: 1355, y: 843, w: 20, h: 18 }         // the Fill well
-const FILL = { x: 1353, y: 840, w: 235, h: 24 }        // the Fill row
-const PIN = { x: 378, y: 261, w: 30, h: 30 }           // pin 1 (spacing capture)
+const BOX = { x: 1353, y: 269, w: 235, h: 122 }        // the Spacing box
+const CELL = { x: 1455, y: 342, w: 32, h: 24 }         // its bottom padding side
+const TOKENS = { x: 1223, y: 370, w: 264, h: 322 }     // the spacing token list under the cell
+const POP = { x: 1324, y: 276, w: 264, h: 524 }        // the color popover
+const WELL = { x: 1358, y: 809, w: 14, h: 14 }         // the Fill well
+const FILL = { x: 1353, y: 804, w: 235, h: 24 }        // the Fill row
+const PIN = { x: 309, y: 222, w: 30, h: 30 }           // pin 1 (spacing capture)
 const TABS = { x: 1341, y: 8, w: 259, h: 34 }          // the inspector's tabs (spacing capture)
 const RULER = 20                                        // the rulers' thickness; the page moves in by it
-const GUIDE = { x: 260, w: 1080, to: 260 }             // the guide, at page y 240
-const BADGE = { x: 1261, y: 231, w: 43, h: 17 }        // "Y 240"
-// ⌥ over the subtitle (rulers capture): the h1 is the selection (416..1184,
-// 266..386); the subtitle's box is the demo's max-w-xl p, 24px under it (the
-// flex gap-6), two 28px lines. The product draws one line across the gap at
-// the middle of the boxes' shared columns, its badge 14px right of it
-// (canvas/measure.ts, selection.ts), and outlines the hovered target.
-const SUB = { x: 512, y: 410, w: 576, h: 56 }
-const GAP = { x: 800, y: 386, h: 24 }
-const ALT_AT = { x: 1046, y: 452 }                     // the cursor: in the p's box, past line 2's ink
+const GUIDE = { x: 260, w: 1080, to: 215 }             // the guide, at page y 195
+const BADGE = { x: 1261, y: 191, w: 44, h: 18 }        // "Y 195"
+// ⌥ over the second headline (rulers capture): the h1 is selected (347..1252,
+// 215..286); the second headline sits 40px under it (350..1249, 326..397).
+// The product draws one line across the gap at the middle of the boxes' shared
+// columns, its badge 14px right of it, and outlines the hovered target.
+const SUB = { x: 350, y: 326, w: 899, h: 71 }
+const GAP = { x: 800, y: 286, h: 40 }
+const ALT_AT = { x: 1120, y: 360 }                     // cursor over the second headline
 
-// The demo's spacing scale (manifest: one CSS source added for the capture).
+// Direct edit: full headline block rewrite with the same meaning.
+const HEAD_FROM = "BIG-PICTURE MIND,"
+const HEAD_TO = "STRATEGIC VISION,"
+const TAGLINE_TEXT = "I turn ambiguity into shipped products that solve real problems for billions."
+
+// The site's spacing scale (spacing-2400.webp).
 const STEPS = [
-  { name: "xs", px: 4 }, { name: "sm", px: 8 }, { name: "md", px: 16 },
-  { name: "lg", px: 24 }, { name: "xl", px: 32 }, { name: "2xl", px: 48 },
+  { name: "2", px: 2 }, { name: "4", px: 4 }, { name: "8", px: 8 }, { name: "12", px: 12 },
+  { name: "16", px: 16 }, { name: "20", px: 20 }, { name: "24", px: 24 }, { name: "32", px: 32 },
 ]
 const SCRUB = STEPS.filter(s => s.px >= 8 && s.px <= 32) // the visitor's side snaps to these
 const PICKED = 16
+const PICK_INDEX = 4
 
-// The color grid as color-2400.webp draws it, row by row (the demo's tokens).
-const SWATCHES = "ffffff 111111 f6f6f2 0a0a0c f7f5f4 090909 1a191c f9f9f9 e7e5e1 18181a e6e4e0 f3efee 18181a ef4444 fafafa 616161 dcdad9 e4e3e8 18181a e7e7e7 717171 e7e7e7 717171 000000 666666 666666 ffffff 707070 000000 424242 707070 000000 666666 181818 171717 707070 4c4c4c 4b4b4b 666666 171717 4b4b4b 4b4b4b".split(" ")
-const TOKEN_I = 13 // --destructive, hsl(0 84.2% 60.2%): the grid's one hue
-const TOKEN = { name: "destructive", hex: "#ef4444" }
-const HEAD_INK = "#121212"
-const DRAG_TO = { s: 0.78, v: 0.66 } // where the area drag lets go: a deep red on the popover's hue
+// The color grid as color-2400.webp draws it, row by row (the site's tokens).
+const SWATCHES = "050505 fafafa 0a0a0a fafafa 0a0a0a fafafa e0e0e0 050505 111111 fafafa 111111 adadad 111111 fafafa ff6467 434343 515151 848484 8ec5ff 2b7fff 155dfc 1447e6 193cb8 0a0a0a fafafa e0e0e0 050505 111111 fafafa 434343 848484 050505 0a0a0a 111111 fafafa adadad 848484 515151 e0e0e0 434343 a3a3a3 212121 f5f3ef ede8dd 050505 fafafa f5f5f5 0e1a20 1c2427 24282b 2e2f30 f2ede3 a1a1a1 e5e5e5 171717 f5f5f5 fafafa 171717 0a0a0a fafafa 193cb8 1447e6 155dfc 2b7fff 8ec5ff a1a1a1 e5e5e5 434343 df2225 171717 737373 f5f5f5 171717 f5f5f5 fafafa 171717 0a0a0a ffffff 0a0a0a ffffff 0a0a0a ffffff ffffff f3f5f7".split(" ")
+const TOKEN_I = 70 // --muted-foreground, oklch(0.556 0 0) = #737373
+const TOKEN = { name: "muted-foreground", hex: "#737373" }
+const INK_DEFAULT = "#000000"
+const DRAG_TO = { s: 0, v: 0.52 } // drag up the neutral gray edge (#000000 -> #858585) before snapping to muted-foreground
 
 // Each unit's largest lift (scene px per capture px; the capture is drawn at
 // 0.625 wide and 0.224 compact): the headline 1.2 times the capture, a panel
 // part 1.44 times, so its 12px text reads at about 9 to 11px on the page.
 const MAX = {
-  wide: { head: 0.75, box: 0.9, pop: 0.9, fill: 0.9 },
-  compact: { head: 0.42, box: 0.64, pop: 0.47, fill: 0.64 },
+  wide: { head: 0.75, box: 0.9, pop: 0.85, fill: 0.9 },
+  compact: { head: 0.36, box: 0.64, pop: 0.38, fill: 0.64 },
 }
 const GUTTER = { wide: 16, compact: 12 }
 const WASH = 0.3
@@ -163,16 +176,21 @@ function loadCss() {
     ? Promise.resolve()
     : new Promise(r => link.addEventListener("load", r, { once: true }))
   return sheet
-    .then(() => Promise.all([document.fonts.load("60px 'Hedvig Letters Serif'"), document.fonts.load("12px 'Inter Stage'")]))
+    .then(() => Promise.all([
+      document.fonts.load("600 92px 'Instrument Sans'"),
+      document.fonts.load("400 20px 'Instrument Sans'"),
+      document.fonts.load("12px 'Inter Stage'"),
+    ]))
     .catch(() => {})
 }
 
-// The h1 as the capture draws it: 60/60 serif, -1.5 tracking, centered in its
-// 768px box, wrapping where the app wraps it.
+// The h1 as the lifted Direct edit unit draws it: bold uppercase sans in its
+// 905px box. `word` holds the entire headline block so Direct edit rewrites the
+// whole line in place.
 function headline(word) {
   const head = h("div", "head")
   const text = h("span", "ht")
-  text.append("The workspace for ", word, " apps")
+  text.append(word)
   head.append(text)
   return head
 }
@@ -182,9 +200,9 @@ function headline(word) {
 function buildHeadUnit(word) {
   const unit = h("div", "unit page")
   Object.assign(unit.style, { width: px(SEL.w + 2 * PAD), height: px(SEL.h + 2 * PAD) })
-  const head = at(headline(word), PAD, PAD, SEL.w)
+  const head = at(headline(word), PAD, PAD, SEL.w, SEL.h)
   head.append(selBox())
-  // Pin 1 where the canvas draws it, at the selection's top-left: lifted, the
+  // Pin 1 where the canvas draws it, at the selection's left: lifted, the
   // headline carries its own note, the pin's round part only.
   const pin = crop(SPACING, PIN, "g-noted pin")
   Object.assign(pin.style, { left: px(PIN.x - SEL.x + PAD), top: px(PIN.y - SEL.y + PAD) })
@@ -199,11 +217,11 @@ function buildBoxUnit() {
   Object.assign(unit.style, { width: px(BOX.w + 2 * P), height: px(BOX.h + 2 * P) })
   const box = at(h("div", "bx"), P, P, BOX.w, BOX.h)
   box.append(at(h("span", "bx-label", "Margin"), 8, 4))
-  const pad = at(h("div", "bx-pad"), 1385 - BOX.x, 345 - BOX.y, 171, 74)
+  const pad = at(h("div", "bx-pad"), 32, 24, 171, 74)
   pad.append(at(h("span", "bx-label", "Padding"), 7, 3))
-  box.append(pad, at(h("div", "bx-content", "768 × 120"), 1422 - BOX.x, 373 - BOX.y, 96, 18))
+  box.append(pad, at(h("div", "bx-content", "905 × 71"), 69, 52, 96, 18))
   const cellAt = (cx, cy) => at(h("span", "bx-cell", "0"), cx - BOX.x - 16, cy - BOX.y - 12, 32, 24)
-  for (const [cx, cy] of [[1470, 333], [1369, 382], [1572, 382], [1470, 431], [1470, 357], [1401, 382], [1539, 382]]) box.append(cellAt(cx, cy))
+  for (const [cx, cy] of [[1470, 281], [1369, 330], [1572, 330], [1470, 379], [1470, 305], [1401, 330], [1539, 330]]) box.append(cellAt(cx, cy))
   const cell = cellAt(CELL.x + 16, CELL.y + 12)
   cell.classList.add("bx-b")
   box.append(cell)
@@ -244,7 +262,7 @@ function buildPopover() {
   const hue = at(h("div", "pop-hue"), 12, 176, 240, 8)
   hue.append(h("i", "pop-hue-knob"))
   const value = at(h("div", "pop-value"), 12, 194, 240, 28)
-  const hex = h("span", "", HEAD_INK.slice(1).toUpperCase())
+  const hex = h("span", "", INK_DEFAULT.slice(1).toUpperCase())
   value.append(hex)
   const search = at(h("div", "pop-search"), 0, 233, POP.w, 32)
   const grid = h("span", "pop-grid")
@@ -252,14 +270,15 @@ function buildPopover() {
   search.append(icon("i-Search"), h("span", "tl-ph", "Search"), grid)
   const group = at(h("div", "tl-group", "Color"), 0, 273)
   const swatches = SWATCHES.map((c, i) => {
-    const sw = at(h("i", "pop-sw"), 12 + (i % 10) * 24.89, 297 + Math.floor(i / 10) * 24.67, 16, 16)
+    const sw = at(h("i", "pop-sw"), 12 + (i % 10) * 24.78, 297 + Math.floor(i / 10) * 24.75, 16, 16)
     sw.style.background = `#${c}`
     return sw
   })
-  // The editor's tooltip names a swatch: above it, centered.
+  // The editor's tooltip names a swatch: above it, clamped inside the popover.
   const tip = h("div", "pop-tip", TOKEN.name)
   const t = swatches[TOKEN_I]
-  at(tip, parseFloat(t.style.left) + 8, parseFloat(t.style.top) - 6)
+  const tipX = Math.max(66, Math.min(POP.w - 66, parseFloat(t.style.left) + 8))
+  at(tip, tipX, parseFloat(t.style.top) - 6)
   unit.append(head, area, hue, value, search, group, ...swatches, tip)
   return { unit, area, knob, hex, token: t, tip }
 }
@@ -268,9 +287,11 @@ function buildPopover() {
 function buildFillUnit() {
   const unit = h("div", "unit panel")
   Object.assign(unit.style, { width: px(FILL.w + 2 * P), height: px(FILL.h + 2 * P) })
-  const field = at(h("div", "fill-f"), P, P, 111, 24)
-  field.append(h("i", "fill-well"), h("span", "fill-chip", TOKEN.name))
-  const opacity = at(h("div", "fill-f fill-o"), P + 114, P, 72, 24)
+  const field = at(h("div", "fill-f"), P, P, 158, 24)
+  const well = h("i", "fill-well")
+  well.style.background = TOKEN.hex
+  field.append(well, h("span", "fill-chip", TOKEN.name))
+  const opacity = at(h("div", "fill-f fill-o"), P + 163, P, 72, 24)
   opacity.append(h("span", "", "100"), h("span", "fill-pct", "%"))
   unit.append(field, opacity)
   return unit
@@ -297,8 +318,8 @@ export function mount(root) {
     // Spacing: the page under the h1 moves down by the padding, the h1's own
     // box grows (its selection is drawn over the wash), and the ground's old
     // handles are covered where they no longer belong.
-    // The h1's descenders reach y 373, so the move starts under them.
-    const top = SEL.y + SEL.h + 10
+    // The h1's comma reaches y 285, so the move starts under it.
+    const top = SEL.y + SEL.h + 14
     const shift = at(h("div", "pshift"), CANVAS.x, top, CANVAS.w, H - top)
     const moved = crop(LIST.base, { x: CANVAS.x, y: top, w: CANVAS.w, h: H - top }, "moved")
     Object.assign(moved.style, { left: "0", top: "0" })
@@ -311,22 +332,31 @@ export function mount(root) {
     const ty = `calc(${t.y}px - var(--p, 0px))`
     moved.style.clipPath = `polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, ${t.x}px ${ty}, ${t.r}px ${ty}, ${t.r}px ${t.b}px, ${t.x}px ${t.b}px, ${t.x}px ${ty})`
     shift.append(still, moved)
-    const covers = [[SEL.x, 306], [SEL.x + SEL.w, 306], [SEL.x, 366], [SEL.x + SEL.w / 2, 366], [SEL.x + SEL.w, 366]]
+    const midY = SEL.y + SEL.h / 2
+    const botY = SEL.y + SEL.h
+    const covers = [[SEL.x, midY], [SEL.x + SEL.w, midY], [SEL.x, botY], [SEL.x + SEL.w / 2, botY]]
       .map(([x, y]) => at(h("i", "pcover"), x - 4.5, y - 4.5, 9, 9))
+    covers.push(at(h("i", "pcover"), SEL.x + SEL.w - 1, botY - 3, 6, 6))
     const spacing = h("div", "group g-spacing")
     spacing.append(shift, ...covers)
-    // Color: the h1's words in DOM, so they can take a color.
-    // It runs 9px under the box to cover the capture's descenders.
-    const headP = at(h("div", "group headp"), SEL.x, SEL.y, SEL.w, SEL.h + 9)
-    headP.append(headline("vibe-coded"))
+    // Color: once the designer clicks the subtext, the unselected h1 crop clears
+    // the headline's baked selection box and the subtext renders as real DOM text
+    // on the page's #fcfcfc ground so only text color changes — never a fill box.
+    const colorG = h("div", "group g-color")
+    const unselH1 = crop(UNSEL, UNSEL_CROP)
+    const subP = at(h("div", "subp"), TAG_PATCH.x, TAG_PATCH.y, TAG_PATCH.w, TAG_PATCH.h)
+    subP.append(h("span", "subt", TAGLINE_TEXT))
+    colorG.append(unselH1, subP)
     // Rulers: the capture's own guide and badge, covered, so the drag draws them.
     const rulers = h("div", "group g-rulers")
     rulers.append(at(h("i", "pcover"), GUIDE.x, GUIDE.to - 2, GUIDE.w, 4), at(h("i", "pcover"), BADGE.x - 1, BADGE.y - 1, BADGE.w + 2, BADGE.h + 2))
-    // Every edit becomes a note: pin 1 beside the h1 and the Actions tab's
-    // count, as the spacing capture draws them, at the end of each edit beat.
+    // Every edit becomes a note: pin 1 beside the edited element and the Actions
+    // tab's count, as the spacing capture draws them, at the end of each edit beat.
     const notes = h("div", "group g-notes")
-    notes.append(crop(SPACING, PIN, "g-noted"), crop(SPACING, TABS, "g-noted"))
-    under.append(spacing, headP, rulers, notes)
+    const subPin = crop(SPACING, PIN, "g-noted pin-sub")
+    Object.assign(subPin.style, { left: px(TAG_PIN.x), top: px(TAG_PIN.y) })
+    notes.append(crop(SPACING, PIN, "g-noted pin-head"), subPin, crop(SPACING, TABS, "g-noted"))
+    under.append(spacing, colorG, rulers, notes)
     screen.append(under)
     wash(screen, 0, { instant: true })
 
@@ -334,11 +364,13 @@ export function mount(root) {
     const over = at(h("div", "cap cap-over"), 0, 0, W, H)
     const sel = at(selBox(), SEL.x, SEL.y, SEL.w, SEL.h)
     sel.classList.add("osel")
+    const subSel = at(selBox(), TAG_SEL.x, TAG_SEL.y, TAG_SEL.w, TAG_SEL.h)
+    subSel.classList.add("osel-sub")
     const band = at(h("div", "band"), SEL.x, SEL.y + SEL.h, SEL.w, 0)
     const bandTag = h("span", "band-tag", "0")
     band.append(bandTag)
     const guide = at(h("div", "guide"), GUIDE.x, 0, GUIDE.w, 1)
-    const badge = at(h("div", "gbadge", "Y 240"), BADGE.x, BADGE.y, BADGE.w, BADGE.h)
+    const badge = at(h("div", "gbadge", "Y 195"), BADGE.x, BADGE.y, BADGE.w, BADGE.h)
     // ⌥'s readout: the target's outline, the line across the gap, its badge.
     const measure = h("div", "meas")
     measure.append(
@@ -346,10 +378,10 @@ export function mount(root) {
       at(h("i", "meas-line"), GAP.x, GAP.y, 1, GAP.h),
       at(h("span", "meas-badge", String(GAP.h)), GAP.x + 14, GAP.y + GAP.h / 2),
     )
-    over.append(sel, band, guide, badge, measure)
+    over.append(sel, subSel, band, guide, badge, measure)
     screen.append(over)
 
-    const word = h("span", "word", "vibe-coded")
+    const word = h("span", "word", HEAD_FROM)
     const headU = buildHeadUnit(word)
     const box = buildBoxUnit()
     const list = buildTokenList()
@@ -357,7 +389,7 @@ export function mount(root) {
     const fillU = buildFillUnit()
     const keys = h("div", "sk-keys")
     stage.scene.append(screen, headU, box.unit, list.unit, pop.unit, fillU, keys)
-    ui = { screen, layers, under, over, spacing, notes, shift, headP, sel, band, bandTag, guide, badge, word, headU, box, list, pop, fillU, keys }
+    ui = { screen, layers, under, over, spacing, notes, shift, subP, sel, subSel, band, bandTag, guide, badge, word, headU, box, list, pop, fillU, keys }
     fitCap()
   }
 
@@ -402,7 +434,7 @@ export function mount(root) {
 
   // Where the cursor rests after each beat: on empty surface near what it did.
   function spot(k) {
-    if (k <= 0) { const r = headTo(); return { x: r.x + r.w * 0.86, y: Math.min(r.y + r.h + 36, bounds().h - 30) } }
+    if (k <= 0) { const r = headTo(); return { x: r.x + r.w * 0.84, y: Math.max(24, r.y - 26) } }
     if (k === 1) { const c = cellRect(); return { x: boxTo().x - 30, y: c.y + c.h + 34 } }
     if (k === 2) { const r = fillTo(); return { x: r.x - 34, y: r.y + r.h * 0.4 } }
     return from({ ...ALT_AT, w: 0, h: 0 })
@@ -428,7 +460,7 @@ export function mount(root) {
     }
   }
 
-  const setHeadColor = hex => ui.headP.style.setProperty("--ink", hex)
+  const setSubColor = hex => ui.subP.style.setProperty("--ink", hex)
 
   // The note an edit became: pin 1 and "Actions 1", on the page and on the
   // lifted headline.
@@ -475,11 +507,12 @@ export function mount(root) {
     const snap = instant || via === "mount" || via === "layout" || reduced.matches
     // An unfinished act may have left a caret or a selection behind.
     ui.word.querySelector(".sk-caret")?.remove()
-    ui.word.textContent = k === 0 ? "real" : "vibe-coded"
+    ui.word.textContent = k === 0 ? HEAD_TO : HEAD_FROM
     ui.word.removeAttribute("data-sel")
     showKeys(k === 3 ? ["⌥"] : null, { held: true })
     ui.layers.show(k === 3 ? "rulers" : "base", { instant: snap })
     ui.screen.dataset.beat = String(k)
+    ui.screen.toggleAttribute("data-sub-sel", k === 2)
 
     // Spacing: the picked side, its band and the page moved by it.
     if (k === 1) setPad(pad)
@@ -491,9 +524,9 @@ export function mount(root) {
     for (const row of ui.list.rows) row.removeAttribute("data-hover")
     place(ui.list.unit, listTo())
 
-    // Color: the headline in the token's color; the card closed.
-    setHeadColor(k === 2 ? TOKEN.hex : HEAD_INK)
-    setKnob(0, 0.07)
+    // Color: the subtext in the muted gray token; the card closed.
+    setSubColor(k === 2 ? TOKEN.hex : INK_DEFAULT)
+    setKnob(0, 0)
     ui.pop.tip.removeAttribute("data-show")
     ui.pop.unit.removeAttribute("data-lifted")
     ui.pop.unit.style.opacity = "0"
@@ -543,26 +576,29 @@ export function mount(root) {
       c.kind("point").show()
       wash(screen, WASH)
       await rise(ui.headU, { from: from(HEAD_R), to: headTo(), ...sig })
-      // The pointer turns into an I-beam as it crosses onto the letters.
-      const go = c.moveTo(ui.word, { at: { x: 0.4, y: 0.55 }, dur: 800, ...sig })
-      await a.wait(560)
-      a.step(() => c.kind("ibeam"))
-      await go
-      await a.wait(160)
+      // Double-click into the headline, then ⌘A selects the entire block.
+      await c.moveTo(ui.word, { at: { x: 0.45, y: 0.56 }, dur: 700, ...sig })
+      await a.wait(120)
       await c.press(null, sig)
       await c.press(null, sig)
-      a.step(() => ui.word.setAttribute("data-sel", ""))
-      await a.wait(420)
-      // The first letter replaces the selection.
+      a.step(() => showKeys(["⌘", "A"]))
+      await a.wait(220)
+      a.step(() => {
+        ui.keys.querySelectorAll(".sk-keycap").forEach(cap => cap.setAttribute("data-press", ""))
+        ui.word.setAttribute("data-sel", "")
+      })
+      await a.wait(140)
+      a.step(() => ui.keys.querySelectorAll(".sk-keycap").forEach(cap => cap.removeAttribute("data-press")))
+      await a.wait(280)
+      a.step(() => showKeys(null))
+      // Move the cursor clear of the text line as the whole block retypes.
       a.step(() => { ui.word.removeAttribute("data-sel"); ui.word.textContent = "" })
-      await typeInto(ui.word, "real", { cps: 18, ...sig })
-      await a.wait(260)
+      const away = c.moveTo(spot(0), { dur: 520, ...sig })
+      const typing = typeInto(ui.word, HEAD_TO, { cps: 22, ...sig })
+      await Promise.all([typing, away])
+      await a.wait(220)
       // The edit lands: it is a note now, for your agent.
       a.step(() => setNoted(true))
-      const away = c.moveTo(spot(0), { dur: 700, ...sig })
-      await a.wait(120)
-      a.step(() => c.kind("point"))
-      await away
     }
 
     if (k === 1) {
@@ -585,11 +621,11 @@ export function mount(root) {
         ui.list.unit.setAttribute("data-open", "")
       })
       await a.wait(450)
-      const md = ui.list.rows[2]
-      await c.moveTo(md, { at: { x: 0.28, y: 0.62 }, dur: 600, ...sig })
-      a.step(() => md.setAttribute("data-hover", ""))
+      const picked = ui.list.rows[PICK_INDEX]
+      await c.moveTo(picked, { at: { x: 0.28, y: 0.62 }, dur: 600, ...sig })
+      a.step(() => picked.setAttribute("data-hover", ""))
       await a.wait(280)
-      await c.press(md, sig)
+      await c.press(picked, sig)
       // The pick closes the list and binds the side; the page answers.
       a.step(() => {
         ui.list.unit.removeAttribute("data-open")
@@ -608,37 +644,46 @@ export function mount(root) {
       const down = sink(ui.box.unit, { to: from(BOX_R), ...sig })
       a.step(() => { wash(screen, 0); setPad(0, { tag: false }) })
       await down
-      a.step(() => { screen.dataset.beat = "2" })
+      a.step(() => {
+        screen.dataset.beat = "2"
+        screen.removeAttribute("data-sub-sel")
+        setSubColor(INK_DEFAULT)
+      })
       a.step(() => c.show())
+      // Select the black subtext first, so the edit targets secondary copy.
+      await c.moveTo(from(TAGLINE), { at: { x: 0.56, y: 0.52 }, dur: 620, ...sig })
+      await c.press(null, sig)
+      a.step(() => screen.setAttribute("data-sub-sel", ""))
+      await a.wait(220)
       // The Fill well, on the capture's own inspector.
-      await c.moveTo(from(WELL), { at: { x: 0.6, y: 0.6 }, dur: 700, ...sig })
+      await c.moveTo(from(WELL), { at: { x: 0.6, y: 0.6 }, dur: 680, ...sig })
       await c.press(null, sig)
       a.step(() => wash(screen, WASH))
       await rise(ui.pop.unit, { from: from(POP), to: popTo(), ...sig })
-      // A drag in the area previews on the headline.
-      await c.moveTo(ui.pop.area, { at: { x: 0.01, y: 0.93 }, dur: 500, ...sig })
+      // Drag straight up the neutral gray left edge to soften the subtext live.
+      await c.moveTo(ui.pop.area, { at: { x: 0.01, y: 0.99 }, dur: 460, ...sig })
       await c.press(null, sig)
       const pr = popTo()
       const s = pr.w / POP.w
-      const n = reduced.matches ? 1 : 24
+      const n = reduced.matches ? 1 : 22
       for (let i = 1; i <= n; i++) {
         const e = 1 - Math.pow(1 - i / n, 3)
-        const sv = { s: e * DRAG_TO.s, v: 0.07 + e * (DRAG_TO.v - 0.07) }
+        const sv = { s: e * DRAG_TO.s, v: e * DRAG_TO.v }
         a.step(() => {
           setKnob(sv.s, sv.v)
-          setHeadColor(`#${hsvHex(0, sv.s, sv.v)}`)
+          setSubColor(`#${hsvHex(0, sv.s, sv.v)}`)
           c.at({ x: pr.x + (12 + sv.s * 240) * s, y: pr.y + (44 + (1 - sv.v) * 120) * s })
         })
         await a.wait(28)
       }
-      await a.wait(360)
-      // The token, named by the editor's tooltip, then picked: the card closes.
-      await c.moveTo(ui.pop.token, { at: { x: 0.62, y: 0.66 }, dur: 650, ...sig })
+      await a.wait(320)
+      // Pick the muted-foreground gray token from the app's own swatches.
+      await c.moveTo(ui.pop.token, { at: { x: 0.62, y: 0.66 }, dur: 620, ...sig })
       a.step(() => ui.pop.tip.setAttribute("data-show", ""))
-      await a.wait(560)
+      await a.wait(520)
       await c.press(ui.pop.token, sig)
       a.step(() => {
-        setHeadColor(TOKEN.hex)
+        setSubColor(TOKEN.hex)
         setNoted(true)
         ui.pop.tip.removeAttribute("data-show")
         ui.pop.unit.setAttribute("data-closing", "")
@@ -646,16 +691,16 @@ export function mount(root) {
       })
       await a.wait(180)
       a.step(() => ui.pop.unit.removeAttribute("data-closing"))
-      // The Fill row now names the token.
+      // The Fill row now names the muted-foreground token.
       const row = rise(ui.fillU, { from: from(FILL_R), to: fillTo(), ...sig })
-      await c.moveTo(spot(2), { dur: 700, ...sig })
+      await c.moveTo(spot(2), { dur: 680, ...sig })
       await row
     }
 
     if (k === 3) {
       c.kind("point")
       const down = sink(ui.fillU, { to: from(FILL_R), ...sig })
-      a.step(() => { wash(screen, 0); setHeadColor(HEAD_INK); ui.over.removeAttribute("data-measure") })
+      a.step(() => { wash(screen, 0); screen.removeAttribute("data-sub-sel"); setSubColor(INK_DEFAULT); ui.over.removeAttribute("data-measure") })
       await down
       a.step(() => showKeys(["⇧", "R"]))
       await a.wait(420)

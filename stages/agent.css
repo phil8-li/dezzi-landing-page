@@ -376,7 +376,7 @@
   inset: 0;
   overflow: hidden;
   border-radius: inherit;
-  background: #faf8f4;
+  background: #fcfcfc;
 }
 
 .ag .ag-pick-page { transition: transform 260ms cubic-bezier(0.23, 1, 0.32, 1); }
