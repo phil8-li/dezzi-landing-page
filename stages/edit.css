@@ -9,12 +9,6 @@
  */
 
 @font-face {
-  font-family: "Hedvig Letters Serif";
-  src: url("../assets/fonts/HedvigLettersSerif-latin.woff2") format("woff2");
-  font-display: block;
-}
-
-@font-face {
   font-family: "Inter Stage";
   src: url("../assets/fonts/InterVariable-latin.woff2") format("woff2");
   font-weight: 100 900;
@@ -31,19 +25,25 @@
 .st-edit .cap-under { z-index: 1; }
 .st-edit .cap-over { z-index: 3; }
 .st-edit .crop { background-size: 1600px 1000px; background-repeat: no-repeat; }
-.st-edit .pcover { background: #faf8f4; }
+.st-edit .pcover { background: #fcfcfc; }
 .st-edit .group { position: absolute; inset: 0; }
 
 /* Each beat's page layer shows only in its beat. */
 .st-edit .sk-screen:not([data-beat="1"]) .g-spacing,
-.st-edit .sk-screen:not([data-beat="2"]) .headp { visibility: hidden; }
+.st-edit .sk-screen:not([data-beat="2"]) .g-color,
+.st-edit .sk-screen:not([data-sub-sel]) .g-color { visibility: hidden; }
+
+/* Pin 1 sits beside the headline in beats 0–1 and beside the subtext in beat 2. */
+.st-edit .sk-screen[data-beat="2"] .pin-head,
+.st-edit .sk-screen:not([data-beat="2"]) .pin-sub { visibility: hidden; }
+.st-edit .pin-sub { clip-path: circle(11.75px at 14.5px 15px); }
 
 /* The rulers' cover fades with the capture's own crossfade (240ms). */
 .st-edit .g-rulers { opacity: 0; transition: opacity 240ms cubic-bezier(0.4, 0, 0.2, 1); }
 .st-edit .sk-screen[data-beat="3"] .g-rulers { opacity: 1; }
 
 /* Spacing: everything under the h1 moves down by the padding. */
-.st-edit .pshift { overflow: hidden; background: #faf8f4; }
+.st-edit .pshift { overflow: hidden; background: #fcfcfc; }
 .st-edit .pshift > .moved { transform: translateY(var(--p, 0px)); transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1); }
 /* The note each edit becomes (pin 1, "Actions 1"): it fades in as the edit lands. */
 .st-edit .g-noted { opacity: 0; transition: opacity 200ms cubic-bezier(0.4, 0, 0.2, 1); }
@@ -68,8 +68,11 @@
   box-shadow: inset 0 0 0 1px var(--sk-accent);
 }
 
-.st-edit .osel { inset: auto; outline-offset: -1px; transition: height 160ms cubic-bezier(0.23, 1, 0.32, 1); }
-.st-edit .sk-screen:not([data-beat="1"]):not([data-beat="2"]) .osel { visibility: hidden; }
+.st-edit .osel,
+.st-edit .osel-sub { inset: auto; outline-offset: -1px; transition: height 160ms cubic-bezier(0.23, 1, 0.32, 1); }
+.st-edit .sk-screen:not([data-beat="1"]) .osel,
+.st-edit .sk-screen:not([data-beat="2"]) .osel-sub,
+.st-edit .sk-screen:not([data-sub-sel]) .osel-sub { visibility: hidden; }
 
 /* The side's band on the page, as the canvas draws padding: red hatching and
    the red tag under it. */
@@ -132,23 +135,39 @@
 
 .st-edit .head {
   position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   box-sizing: border-box;
-  width: 768px;
-  color: #121212;
-  font: 400 60px / 60px "Hedvig Letters Serif", Georgia, serif;
-  letter-spacing: -1.5px;
+  width: 905px;
+  height: 71px;
+  color: #000;
+  font: 600 92px / 71px "Instrument Sans", "Inter Stage", sans-serif;
+  letter-spacing: -0.04em;
   text-align: center;
-  text-wrap: balance;
+  white-space: nowrap;
 }
 
-/* Hedvig sits 5px higher in the capture's 60px line than in this one
-   (measured against edit-base, 2x). */
-.st-edit .head .ht { position: relative; top: -5px; left: 0.5px; display: block; }
-.st-edit .headp { background: #faf8f4; }
-.st-edit .headp .head { color: var(--ink, #121212); transition: color 120ms linear; }
+.st-edit .head .ht { position: relative; top: 1px; display: block; }
+/* Color: the subtext rendered in DOM on the page's #fcfcfc paper ground so
+   dragging the picker and choosing a gray token changes only the text ink. */
+.st-edit .subp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fcfcfc;
+}
+.st-edit .subt {
+  color: var(--ink, #000);
+  font: 400 20.4px / 24px "Instrument Sans", "Inter Stage", sans-serif;
+  letter-spacing: -0.018em;
+  text-align: center;
+  white-space: nowrap;
+  transition: color 120ms linear;
+}
 .st-edit .word { border-radius: 2px; transition: background-color 120ms cubic-bezier(0.4, 0, 0.2, 1); }
 .st-edit .word[data-sel] { background: color-mix(in srgb, var(--sk-accent) 34%, transparent); }
-.st-edit .head .sk-caret { --sk-caret: #121212; width: 2px; height: 0.9em; vertical-align: -0.08em; }
+.st-edit .head .sk-caret { --sk-caret: #000; width: 3px; height: 0.86em; vertical-align: -0.06em; }
 
 /* ---------- Lifted units ---------- */
 
@@ -163,7 +182,7 @@
   transition: opacity 300ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.st-edit .unit.page { background: #faf8f4; }
+.st-edit .unit.page { background: #fcfcfc; }
 
 .st-edit .unit.panel,
 .st-edit .tl,
@@ -235,7 +254,7 @@
 
 .st-edit .tl {
   width: 264px;
-  height: 266px;
+  height: 322px;
   opacity: 0;
   scale: 0.97;
   transform-origin: 100% 0;
@@ -305,7 +324,7 @@
   box-shadow: 0 0 0 1px rgb(0 0 0 / 0.35);
 }
 
-.st-edit .pop-knob { width: 13px; height: 13px; border-radius: 50%; background: var(--c, #121212); }
+.st-edit .pop-knob { width: 13px; height: 13px; border-radius: 50%; background: var(--c, #000); }
 
 .st-edit .pop-hue {
   border-radius: 4px;
@@ -365,13 +384,14 @@
   background: #252525;
 }
 
-.st-edit .fill-well { width: 14px; height: 14px; border-radius: 3px; background: #ef4444; }
+.st-edit .fill-well { flex: none; width: 14px; height: 14px; border-radius: 3px; background: #737373; }
 
 .st-edit .fill-chip {
   padding: 0 6px;
   border: 1px solid rgb(255 255 255 / 0.1);
   border-radius: 4px;
   background: #333;
+  white-space: nowrap;
 }
 
 .st-edit .fill-o { justify-content: space-between; padding: 0 10px; font-variant-numeric: tabular-nums; }

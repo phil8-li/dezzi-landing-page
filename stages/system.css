@@ -274,10 +274,10 @@
   flex: 1;
   align-items: center;
   min-width: 0;
-  height: 23px;
+  height: 24px;
   padding: 0 6px;
   overflow: hidden;
-  border-radius: 4px;
+  border-radius: 6px;
   box-shadow: inset 0 0 0 1px #555;
   color: #fafafa;
   font: 12px / 16px var(--sk-mono);
@@ -289,12 +289,12 @@
 .st-sys .url[data-filled] .ph { display: none; }
 .st-sys .url .sk-caret { height: 13px; }
 
-.st-sys .btn {
+.st-sys .sys-btn {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 4px;
   height: 24px;
   padding: 0 10px;
   overflow: hidden;
@@ -302,16 +302,19 @@
   background: #292929;
   color: #fafafa;
   font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
   white-space: nowrap;
   transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), color 150ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.st-sys .btn[data-press] { background: #363636; }
-.st-sys .btn.primary,
-.st-sys .btn.run[data-primary] { background: var(--sk-accent-fill); color: var(--sk-on-accent); }
-.st-sys .btn.primary[data-press],
-.st-sys .btn.run[data-primary][data-press] { background: color-mix(in srgb, var(--sk-accent-fill) 86%, #000); }
-.st-sys .btn[data-disabled] { opacity: 0.45; }
+.st-sys .sys-btn svg.gl { width: 14px; height: 14px; }
+.st-sys .sys-btn[data-press] { background: #363636; }
+.st-sys .sys-btn.primary,
+.st-sys .sys-btn.run[data-primary] { background: var(--sk-accent-fill); color: var(--sk-on-accent); }
+.st-sys .sys-btn.primary[data-press],
+.st-sys .sys-btn.run[data-primary][data-press] { background: color-mix(in srgb, var(--sk-accent-fill) 86%, #000); }
+.st-sys .sys-btn[data-disabled] { opacity: 0.45; }
 
 .st-sys .disc { display: flex; align-items: center; gap: 5px; height: 20px; margin-top: 10px; color: rgb(255 255 255 / 0.75); }
 
@@ -325,7 +328,7 @@
 .st-sys .controls [data-shown] { display: inline-flex; }
 
 /* Auditing: the product's sweep, a band of the button's own ink. */
-.st-sys .btn.run[data-busy]::after {
+.st-sys .sys-btn.run[data-busy]::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -410,5 +413,5 @@
 .st-sys[data-layout="compact"] .sys-keys { bottom: 30px; left: calc(50% - 60px); }
 
 @media (prefers-reduced-motion: reduce) {
-  .st-sys .btn.run[data-busy]::after { animation: none; }
+  .st-sys .sys-btn.run[data-busy]::after { animation: none; }
 }

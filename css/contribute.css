@@ -96,14 +96,3 @@
     padding: 20px;
   }
 }
-
-/* Room over the bug card for the peeking avatar and its shock lines. */
-#contribute .ways {
-  margin-top: 112px;
-}
-
-@media (max-width: 699.98px) {
-  #contribute .ways {
-    margin-top: 84px;
-  }
-}

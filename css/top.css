@@ -83,14 +83,18 @@ h1 {
   font-family: var(--display);
   font-size: clamp(34px, 5.4vw, 68px);
   font-weight: 500;
-  line-height: 1.36;
+  line-height: 1.24;
   letter-spacing: -0.035em;
   text-wrap: balance;
 }
 
+.hero-brand {
+  color: var(--accent-text);
+}
+
 /* Hard breaks keep the cycling word from rewrapping the lines above it: the
    first line ends at "to", so only the second line moves. A phone breaks
-   after "the" and "your" instead, so only the last line moves. */
+   after "your" instead, so only the last line moves. */
 .br-sm {
   display: none;
 }
@@ -108,36 +112,28 @@ h1 {
     top: max(56px, 17vh);
   }
 
-  /* Its widest line, "Bring Dezzi to your" with the pill, is about 10em:
-     the size that keeps it on one line between the gutters. */
+  /* Its widest line, "Bring Dezzi to your", is about 9em: the size that keeps
+     it on one line between the gutters. */
   h1 {
-    font-size: min(34px, (100vw - 2 * var(--gutter)) / 10.2);
+    font-size: min(36px, (100vw - 2 * var(--gutter)) / 9.4);
   }
 }
 
-/* Words as objects: a solid pill behind a word, and a sticker, die-cut in
-   white, at the pill's start. The pill is opaque so it reads as one object,
-   not a tint over the page. It is a ::before, so the word keeps the heading's
-   own line box; the button one cycles the kind of app (js/top.js), its old and
-   new words stacked in one clipped cell.
-   The sticker is 0.8em with the brand mark's corners (7 of its 32), ringed in
-   white. The pill clears the ring by the same gap above, below and before
-   it, and its corners are the ring's plus that gap, so the two are
-   concentric. */
+/* The cycling app kind: one clean opaque accent-tinted pill with a subtle
+   accent hairline ring. ::before carries the plate so the word keeps the
+   heading's own line box; old and new words stack in one clipped cell. */
 .token {
-  --pill: color-mix(in oklab, var(--accent-fill) 36%, #050505);
-  --art: 0.8em;
-  --art-radius: 0.175em;
-  --ring: 0.05em;
-  --gap: 0.17em;
+  --pill: color-mix(in oklab, var(--accent-fill) 28%, #050505);
+  --pill-ring: color-mix(in srgb, var(--accent) 34%, transparent);
+  --pill-radius: 0.22em;
   position: relative;
   isolation: isolate;
   display: inline-flex;
   align-items: baseline;
-  margin-inline: 0.02em;
-  padding: 0 0.42em 0 calc(var(--ring) + var(--gap));
+  margin-inline: 0.04em;
+  padding: 0 0.34em;
   border: 0;
-  border-radius: calc(var(--art-radius) + var(--ring) + var(--gap));
+  border-radius: var(--pill-radius);
   background: none;
   color: inherit;
   font: inherit;
@@ -152,48 +148,12 @@ h1 {
   inset-inline: 0;
   top: 50%;
   z-index: -1;
-  height: calc(var(--art) + 2 * (var(--ring) + var(--gap)));
+  height: 1.16em;
+  border: 1px solid var(--pill-ring);
   border-radius: inherit;
   background: var(--pill);
   transform: translateY(-50%);
-  transition: background-color 180ms var(--ease-hover);
-}
-
-.token-art {
-  display: inline-grid;
-  place-items: center;
-  flex: none;
-  align-self: center;
-  width: var(--art);
-  height: var(--art);
-  margin-right: 0.24em;
-  border-radius: var(--art-radius);
-  box-shadow: 0 0 0 var(--ring) #fff, 0 0.1em 0.22em rgb(0 0 0 / 0.55);
-}
-
-/* Both hero stickers sit on the dark icon ground and follow the active accent. */
-span.token-art {
-  background: linear-gradient(#1e222d, #0c1014);
-  color: var(--accent);
-}
-
-.token-art-brand .avatar {
-  display: block;
-  width: 0.64em !important;
-  height: 0.64em !important;
-}
-
-.token-art-brand .avatar svg,
-.token-art-brand .avatar img {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.token-art .icon {
-  width: 0.58em;
-  height: 0.58em;
-  stroke-width: 2.4;
+  transition: background-color 180ms var(--ease-hover), border-color 180ms var(--ease-hover);
 }
 
 .token-words {
@@ -217,12 +177,14 @@ button.token:focus-visible {
 
 @media (hover: hover) and (pointer: fine) {
   button.token:hover {
-    --pill: color-mix(in oklab, var(--accent-fill) 46%, #050505);
+    --pill: color-mix(in oklab, var(--accent-fill) 38%, #050505);
+    --pill-ring: color-mix(in srgb, var(--accent) 56%, transparent);
   }
 }
 
 button.token:active {
-  --pill: color-mix(in oklab, var(--accent-fill) 54%, #050505);
+  --pill: color-mix(in oklab, var(--accent-fill) 48%, #050505);
+  --pill-ring: color-mix(in srgb, var(--accent) 68%, transparent);
 }
 
 /* The staged entrance: the copy arrives in reading order, 100ms apart, once. */
@@ -336,18 +298,18 @@ button.token:active {
 }
 
 /* edit-base has the toolbar in it. While the drawn one floats, this hides
-   it: the page's canvas color over the toolbar and its shadow, stopping
-   under the selection line above (capture px 556-1044, 939-1000). */
+   it using the matching crop captured without the toolbar (capture px
+   556-1044, 938-1000), keeping the card behind it seamless. */
 .tb-patch {
   position: absolute;
   left: 34.75%;
-  top: 93.9%;
+  top: 93.8%;
   width: 30.5%;
-  height: 6.1%;
-  background: #faf8f4;
+  height: 6.2%;
+  background: url("../assets/shots/dezzi/tb-patch.webp") 0 0 / 100% 100% no-repeat;
   opacity: var(--patch, 0);
-  -webkit-mask: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
-  mask: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+  -webkit-mask: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  mask: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
 }
 
 /* Where the app plane's top edge is on screen (js/top.js reads them). */

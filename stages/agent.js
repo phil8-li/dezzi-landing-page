@@ -65,19 +65,18 @@ const UNIT = { 0: "agent", 1: "list", 2: "list", 3: "pick" }
 // Unit regions in capture px (measured in the -2400 files at 1.5x).
 // agent: the Agent section, header to its last row (manifest agentSection).
 // list: "Notes and edits" to the action row under the rows.
-// pick: the agent's options bar and the selected headline with the flat page
-// around them: the bar sits at (406, 202), the selection at 406–1174 ×
-// 246–366, the subtitle starts below 390.
+// pick: the agent's options bar and the selected headline with the page
+// around them: the bar sits at (337, 158), the selection at 337–1242 ×
+// 202–273 (comma descender to 285), the second headline starts at 313.
 const R = {
   agent: { x: 1340, y: 312, w: 260, h: 244 },
   list: { x: 1340, y: 41, w: 260, h: 268 },
-  pick: { x: 370, y: 196, w: 840, h: 194 },
+  pick: { x: 300, y: 150, w: 980, h: 146 },
 }
 // The capture's place in the scene. Wide: it fills the scene. Compact: scaled
 // to the scene's height, its left edge on the canvas's own left edge (capture
-// x 240, where the Layers panel ends), so the demo app's logo, headline and
-// subtitle stay whole and the canvas runs off the right edge with the
-// inspector. The units lift in from that side, where the inspector is.
+// x 240, where the Layers panel ends), so the page's headline and subtitle
+// stay whole and the canvas runs off the right edge with the inspector.
 const CANVAS_X = 240
 function capture(layout, d) {
   const k = layout === "compact" ? d.height / CAP.h : d.width / CAP.w
@@ -89,24 +88,18 @@ function capture(layout, d) {
 // rows do: these regions of actions-agent (the same pins before the send,
 // pixel for pixel around them) cover run-working's arcs.
 const PINS_OPEN = [
-  { x: 350, y: 258, w: 64, h: 38 },
-  { x: 724, y: 507, w: 36, h: 34 },
+  { x: 282, y: 218, w: 58, h: 38 },
+  { x: 429, y: 425, w: 36, h: 36 },
 ]
 
-// What the agent gets for row 1, quoted line for line from the brief: the
-// item's heading, a dim "…" where the brief's Location line is left out, its
-// source (the h1 is written at startpage.tsx:254:17 in the demo app; the run
-// card and its log name the same file), the row's sentence and the first
-// instruction for a token edit under its own label (src/annotations/output.ts
-// item order; sentences from src/annotations/edit-words.ts). Phones keep the
-// Source and Change lines, whole.
+// What the agent gets for row 1, quoted line for line from the brief.
 const BRIEF = [
-  { cls: "ag-sat-head", parts: ["### ", "1. h1 \"The workspace for vibe-coded apps\""] },
+  { cls: "ag-sat-head", parts: ["### ", '1. h1 "BIG-PICTURE MIND,"'] },
   { cls: "ag-sat-gap", parts: ["…"] },
-  { cls: "ag-sat-key", parts: ["**", "Source:", "**", " src/components/startpage.tsx:254:17"] },
-  { cls: "ag-sat-change", parts: ["**", "Change:", "**", " Change the bottom padding to md (was\u00a00px)"] },
+  { cls: "ag-sat-key", parts: ["**", "Source:", "**", " src/components/ShopifyBoldHero.tsx:42:10"] },
+  { cls: "ag-sat-change", parts: ["**", "Change:", "**", " Change the bottom padding to 16 (was\u00a00px)"] },
   { cls: "ag-sat-label", parts: ["**", "Instructions:", "**"] },
-  { cls: "ag-sat-more", parts: ["- ", "Set ", "`", "padding-bottom", "`", " on this element to the design token md. It is ", "`", "0px", "`", " now."] },
+  { cls: "ag-sat-more", parts: ["- ", "Set ", "`", "padding-bottom", "`", " on this element to the design token 16. It is ", "`", "0px", "`", " now."] },
 ]
 
 // The avatar holds the frame's top edge at 74% (60% on phones), its paws over
@@ -117,13 +110,11 @@ const GUTTER = { wide: 16, compact: 10 }
 // Rest spots for the cursor (scene px): empty washed page near the next move.
 const REST = {
   wide: { "-1": { x: 640, y: 330 }, 0: { x: 640, y: 330 }, 1: { x: 640, y: 330 }, 2: { x: 430, y: 80 }, 3: { x: 560, y: 380 } },
-  // Phones: the cream page left of the subtitle, clear of the pins, the
-  // lifted units and the satellite under the list.
   compact: { "-1": { x: 70, y: 330 }, 0: { x: 40, y: 214 }, 1: { x: 40, y: 214 }, 2: { x: 40, y: 214 }, 3: { x: 200, y: 330 } },
 }
 
-// Row 1 as the editor cuts it (the captures show "Change the bottom padding to …").
-const NOTES = ["Change the bottom padding to …", "Make the headline bigger", "Make the button label bigger"]
+// Row 1 as the editor cuts it (the captures show "Change the bottom padding to s…").
+const NOTES = ["Change the bottom padding to s…", "Make the headline bigger", "Tighten the subtitle spacing"]
 
 function ensureCss() {
   const had = document.getElementById(CSS_ID)
@@ -216,7 +207,7 @@ export function mount(root) {
     const copy = ui.list.cloneNode(true)
     copy.querySelector(".ag-run-wrap").setAttribute("data-open", "")
     copy.querySelector(".ag-run-log").setAttribute("data-open", "")
-    copy.querySelector(".ag-run-line").textContent = "Changed startpage.tsx"
+    copy.querySelector(".ag-run-line").textContent = "Changed ShopifyBoldHero.tsx"
     copy.style.cssText += "; transform: none; visibility: hidden; transition: none;"
     copy.querySelectorAll("*").forEach(n => { n.style.transition = "none" })
     stage.scene.append(copy)
@@ -278,7 +269,7 @@ export function mount(root) {
     const body = h("div", "ag-sets",
       row("to", "Connect to", connectTo),
       h("div", "ag-set ag-set-link", status, connect),
-      row("project", "Project", select("website")),
+      row("project", "Project", select("haoyangli-site")),
       row("model", "Model", select("Large")),
       row("effort", "Effort", select("Default")),
       row("each", "Each send", select("Same chat")),
@@ -323,15 +314,15 @@ export function mount(root) {
     const allow = h("span", "ag-btn ag-run-btn", "Allow")
     const foot = h("div", "ag-fold ag-run-foot", h("div", "ag-fold-in", h("div", "ag-run-foot-row", allow, h("span", "ag-btn ag-run-btn", "Deny"))))
     const proof = (path, ...lines) => h("div", "ag-proof", h("div", null, path), ...lines.map(t => h("div", "ag-proof-change", t)))
-    const lastProof = proof("src/compon…startpage.tsx:286", "text-sm → text-base")
+    const lastProof = proof("src/…/ShopifyBoldHero.tsx:58", "mt-10 → mt-6")
+    // All three tool calls of the run, in the order they ran: the two edits
+    // and the lint check the visitor allowed on the Send beat.
     const steps = h("div", "ag-steps")
-    // The log lists every tool call of the run: the two edits, then the
-    // command the visitor allowed, in the product's step form ("Run …").
-    for (let i = 0; i < 2; i++) steps.append(h("div", "ag-step", h("span", "ag-step-text", "Editing src/compo…startpage.tsx"), check()))
+    for (let i = 0; i < 2; i++) steps.append(h("div", "ag-step", h("span", "ag-step-text", "Editing src/…/ShopifyBoldHero.tsx"), check()))
     steps.append(h("div", "ag-step", h("span", "ag-step-text", "Run npm run lint"), check()))
     const log = h("div", "ag-fold ag-run-log", h("div", "ag-fold-in", h("div", "ag-log",
-      h("div", "ag-where", "acme-dashboard · main · +2 −2"),
-      proof("src/compon…startpage.tsx:254", "text-6xl xl:t…eading-[1.1…", "→ text-7xl xl…eading-[1.1…"),
+      h("div", "ag-where", "haoyangli-site · main · +2 −2"),
+      proof("src/…/ShopifyBoldHero.tsx:42", "pb-0 → pb-4"),
       lastProof,
       steps)))
     const card = h("div", "ag-run", head, line, foot, log)
@@ -355,9 +346,9 @@ export function mount(root) {
     ui.runCard.dataset.state = state || "none"
     ui.runWord.textContent = { starting: "Starting", working: "Working", asking: "Asking", done: "Done" }[state] ?? ""
     ui.runTime.textContent = state === "done" ? "" : time
-    ui.runLine.textContent = state === "working" ? line || "Editing src/components/startpage.tsx"
+    ui.runLine.textContent = state === "working" ? line || "Editing src/components/ShopifyBoldHero.tsx"
       : state === "asking" ? `Run ${LINT}`
-      : state === "done" ? "Changed startpage.tsx" : ""
+      : state === "done" ? "Changed ShopifyBoldHero.tsx" : ""
     ui.runFoot.toggleAttribute("data-open", state === "asking")
     ui.runLog.toggleAttribute("data-open", state === "done" && open)
     ui.runCard.toggleAttribute("data-log", state === "done" && open)
@@ -390,25 +381,18 @@ export function mount(root) {
     u.style.width = `${R.pick.w}px`
     u.style.height = `${R.pick.h}px`
     const page = slice(BASE, R.pick, "ag-pick-page")
-    // Indigo paints the text inside the selection box, descenders included.
+    // Indigo paints the text inside the selection box, comma descender included.
     const tint = h("div", "ag-tint")
-    tint.style.cssText = `left: ${406 - R.pick.x}px; top: ${246 - R.pick.y}px; width: 768px; height: 138px;`
+    tint.style.cssText = `left: ${337 - R.pick.x}px; top: ${202 - R.pick.y}px; width: 905px; height: 86px;`
     page.append(tint)
-    // While the bar is up it would cover the page's "Open source · MIT" chip
-    // all but "MIT →", a stray label at the bar's end: a patch of the same
-    // page's empty cream (right of the chip, same rows) hides the chip until
-    // the bar closes (agent.css).
-    const patch = slice(BASE, { x: 1004, y: 196, w: 172, h: 28 }, "ag-chip-patch")
-    patch.style.cssText += `; position: absolute; left: ${704 - R.pick.x}px; top: 0;`
-    page.append(patch)
     // Larger grows the headline about its selection's middle.
-    page.style.transformOrigin = `${406 - R.pick.x + 384}px ${246 - R.pick.y + 60}px`
+    page.style.transformOrigin = `${337 - R.pick.x + 452.5}px ${202 - R.pick.y + 35.5}px`
     const clip = h("div", "ag-pick-clip", page)
     const item = t => h("span", "ag-opt", t)
     const opts = [item("Tighter"), item("Larger"), item("Indigo")]
     const bar = h("div", "ag-bar", h("span", "ag-bar-label", "Your agent’s options"), ...opts, h("span", "ag-bar-rule"), h("span", "ag-opt ag-none", "None"))
-    bar.style.left = `${406 - R.pick.x}px`
-    bar.style.top = `${202 - R.pick.y}px`
+    bar.style.left = `${337 - R.pick.x}px`
+    bar.style.top = `${158 - R.pick.y}px`
     u.append(clip, bar)
     return { pick: u, pickPage: page, bar, optLarger: opts[1], optIndigo: opts[2] }
   }

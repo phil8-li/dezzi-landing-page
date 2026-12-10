@@ -13,7 +13,7 @@ const EDGE = 16 // the frame stops this far inside the screen's sides
 const TAG = 9 + 22 // the tag's gap above the frame, and its height
 const GAP = 24 // between the inspector and the tag, when it sits above
 const phone = matchMedia("(max-width: 699.98px)")
-const stacked = matchMedia("(max-width: 1000px)") // the band stacked, the inspector above the giant
+const stacked = matchMedia("(max-width: 1120px)") // the band stacked, the inspector above the giant
 const RANGE = { phone: [240, 480, 440], wide: [480, 960, 880] }
 
 // A drawn slider over a native range input. A press sets the value whose thumb
@@ -163,9 +163,10 @@ export function setup(root, runtime) {
   form.addEventListener("submit", (event) => event.preventDefault())
   wheel(form)
 
-  const final = () => (phone.matches ? 0.7 : 0.63)
+  const final = () => (phone.matches ? 0.7 : 0.69)
   let geo = null // the coat at `final`, in px of .footer-stage, and the px it moves per unit of show
   let ceiling = 0 // the highest the frame's top may go at rest (keeps room for the tag + parallax)
+  let driftX = 0 // horizontal scroll offset on wide screens so the giant slides diagonally over .footer-band
 
   // The coat's drawn bounds: the strands' own paths, not the eyes' clipped lids.
   function coat() {
@@ -178,24 +179,27 @@ export function setup(root, runtime) {
     return { l, t, r, b }
   }
   function capture() {
+    const saved = host.style.translate
+    host.style.translate = ""
     giant.show(final())
     const a = coat()
     giant.show(final() - 0.1)
     const b = coat()
     giant.show(Math.max(0, shown))
+    host.style.translate = saved
     const box = stage.getBoundingClientRect()
     geo = { left: a.l - box.left, right: a.r - box.left, top: a.t - box.top, unit: (b.t - a.t) / 0.1 }
   }
 
-  // At rest it shows 63% (70% on phones); a giant grown past the room sinks
+  // At rest it shows 66% (70% on phones); a giant grown past the room sinks
   // instead, so its tag never clips the top edge or meets the inspector.
   const rest = () => final() - Math.max(0, ceiling - (geo.top - PAD)) / geo.unit
 
   // Linear three-layer scroll parallax as #footer enters the viewport (p: 0 -> 1,
-  // settling at 0px at the bottom of the page). Staying linear keeps the depth
-  // separation vivid the whole time .footer-band and the giant are on screen
-  // together: the giant drifts slower in back, the inspector floats mid-depth,
-  // and the bottom menu glides faster in front across the giant's lower fur.
+  // settling at 0px at the bottom of the page). On wide screens the giant avatar
+  // sits in front of .footer-band and glides diagonally into its offset channel
+  // between the lead copy and the link columns, while the inspector counter-floats
+  // and .footer-band settles gently behind.
   function parallaxLag(top = root.getBoundingClientRect().top, vh = innerHeight) {
     if (ctx.reduced.matches) return 0
     const p = ctx.clamp((vh - top) / Math.max(1, root.offsetHeight))
@@ -204,7 +208,7 @@ export function setup(root, runtime) {
   function target(lag = parallaxLag()) {
     const r = rest()
     if (!lag) return r
-    const maxShift = stacked.matches ? 36 : 64
+    const maxShift = stacked.matches ? 36 : 56
     const floorTop = stacked.matches ? form.offsetTop + form.offsetHeight + GAP : 4
     const roomAbove = Math.max(0, geo.top + (final() - r) * geo.unit - PAD - TAG - floorTop)
     const shift = Math.min(maxShift, roomAbove)
@@ -213,10 +217,13 @@ export function setup(root, runtime) {
   function paintParallax(lag) {
     if (Math.abs(lag - lastLag) < 0.0005) return
     lastLag = lag
-    const menuShift = stacked.matches ? 64 : 110
-    const tweakShift = stacked.matches ? 18 : 28
+    const menuShift = stacked.matches ? 40 : 48
+    const tweakShift = stacked.matches ? 16 : 26
+    driftX = !stacked.matches && lag > 0.004 ? -34 * lag : 0
+    host.style.translate = Math.abs(driftX) > 0.2 ? `${driftX.toFixed(1)}px 0` : ""
     if (band) band.style.transform = lag > 0.004 ? `translate3d(0, ${(menuShift * lag).toFixed(1)}px, 0)` : ""
     form.style.transform = lag > 0.004 ? `translate3d(0, ${(-tweakShift * lag).toFixed(1)}px, 0)` : ""
+    if (geo) frame()
   }
   function show(f = target()) {
     shown = f
@@ -224,16 +231,16 @@ export function setup(root, runtime) {
     frame()
   }
 
-  // The selection: the coat's drawn bounds plus 8px, extending down behind the
-  // bottom menu so the menu occludes it cleanly as parallax moves.
+  // The selection: the coat's drawn bounds plus 8px, following the giant's
+  // horizontal offset and fading smoothly toward the bottom of the footer.
   function frame() {
-    const h = stage.offsetHeight
-    const left = Math.max(EDGE, geo.left - PAD)
-    const right = Math.min(stage.clientWidth - EDGE, geo.right + PAD)
+    const h = stacked.matches ? stage.offsetHeight : root.offsetHeight
+    const left = Math.max(EDGE, geo.left - PAD) + driftX
+    const right = Math.min(stage.clientWidth - EDGE, geo.right + PAD) + driftX
     const top = geo.top + (final() - shown) * geo.unit - PAD
     sel.style.width = `${right - left}px`
-    sel.style.height = `${h - top + 160}px`
-    sel.style.transform = `translate(${left}px, ${top}px)`
+    sel.style.height = `${h - top + 24}px`
+    sel.style.transform = `translate(${left.toFixed(1)}px, ${top.toFixed(1)}px)`
   }
 
   // After a regrow or a mood's pose (250ms), the frame eases to the new bounds.
@@ -329,31 +336,6 @@ export function setup(root, runtime) {
     giant.set(input.value)
     giant.show(shown) // a mood with a mark grows the coat again, at data-show
     settle()
-  })
-
-  // The brand's avatar blinks once when its link is pointed at. The kit plays its
-  // own move 50ms after the pointer reaches the body, which cut the link's blink
-  // with a second one. So the link is the one pointing: it disarms the kit's hover
-  // move until the pointer leaves the link, also when the pointer goes from the
-  // body to the word and back (the kit re-arms on the body's leave, and
-  // pointerover reaches the host before the body's pointerenter).
-  const brand = $(".footer-brand", root)
-  let pointing = false
-  brand.addEventListener("pointerenter", (event) => {
-    const a = ctx.avatar("footer-brand")
-    if (!a || event.pointerType === "touch") return
-    pointing = true
-    a.move()
-    a.armed = false
-  })
-  brand.addEventListener("pointerleave", () => {
-    pointing = false
-    const a = ctx.avatar("footer-brand")
-    if (a) a.armed = true
-  })
-  $('[data-avatar="footer-brand"]', root).addEventListener("pointerover", () => {
-    const a = ctx.avatar("footer-brand")
-    if (a && pointing) a.armed = false
   })
 
   // What the visitor set before the giant was grown comes first.

@@ -1,6 +1,9 @@
 # Screenshots from the browser pass of `node check.mjs`. Regenerate, never commit.
 .check/
 
+# Local Dezzi editor runtime state.
+.local/
+
 # Python bytecode from the film sound tools.
 __pycache__/
 

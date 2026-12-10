@@ -137,10 +137,11 @@
 }
 .st-notes .cmp-save[data-press] { background: color-mix(in srgb, var(--sk-accent-fill) 82%, #000); }
 
-/* A piece of the demo's open menu (notes-draw): the page's own ground. */
+/* A piece of the home page around the subtitle (notes-draw): the page's ground. */
 .st-notes .unit.page {
   border-radius: 12px;
-  background: #faf8f4;
+  background-color: #fcfcfc;
+  background-repeat: no-repeat;
   color: #141414;
   font-family: "Inter Stage", var(--sk-font);
 }

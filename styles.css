@@ -182,10 +182,6 @@ kbd {
   white-space: nowrap;
 }
 
-.dim {
-  color: var(--text-3);
-}
-
 .skip {
   position: absolute;
   top: 12px;
@@ -445,11 +441,13 @@ body > footer[data-hug-target][data-hug-target] {
   overflow: clip;
 }
 
-.hero-blinds.is-on {
+.hero-blinds.is-on,
+.footer-blinds.is-on {
   opacity: 1;
 }
 
-.hero-blinds canvas {
+.hero-blinds canvas,
+.footer-blinds canvas {
   display: block;
   width: 100%;
   height: 100%;
@@ -573,7 +571,7 @@ h2 {
   text-wrap: pretty;
 }
 
-.section-head h2 .dim {
+.section-head h2 .head-sub {
   display: inline-block;
   text-wrap: balance;
 }
@@ -762,8 +760,9 @@ h2 {
   filter: blur(0);
 }
 
-/* The blinds fade in over --rise on a smoothstep curve, so no edge shows. */
-.hero-blinds {
+/* Both blinds fade in over --rise toward --fade-to on a smoothstep curve, so no edge shows. */
+.hero-blinds,
+.footer-blinds {
   --fade: var(--fade-to, 180deg), transparent, rgb(0 0 0 / 0.04) calc(var(--rise) * 0.125), rgb(0 0 0 / 0.16) calc(var(--rise) * 0.25), rgb(0 0 0 / 0.32) calc(var(--rise) * 0.375), rgb(0 0 0 / 0.5) calc(var(--rise) * 0.5), rgb(0 0 0 / 0.68) calc(var(--rise) * 0.625), rgb(0 0 0 / 0.84) calc(var(--rise) * 0.75), rgb(0 0 0 / 0.96) calc(var(--rise) * 0.875), #000 var(--rise);
   -webkit-mask-image: linear-gradient(var(--fade));
   mask-image: linear-gradient(var(--fade));
