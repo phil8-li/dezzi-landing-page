@@ -58,11 +58,10 @@ const VIEWPORTS = [[375, 812], [768, 1024], [1440, 900], [1920, 1080]]
 const KB = 1024
 // core was 150 KB until the WebGL backgrounds (backgrounds.js, 11 KB) joined the first view,
 // then 165 KB until the hero's app token and the footer's inspector (about 12 KB) joined it,
-// then 180 KB until the avatar joined it (Dec 8 2026): the hero's avatar needs the kit at load,
-// so index.html modulepreloads it and it counts here (avatar/runtime.js 47 KB, draw.js 23 KB,
-// generator.js 20 KB, the app's own generator; 90 KB in all, about 32 KB gzipped). The first
-// view was 238.7 KB then; the owner may lower this again with a smaller or split kit.
-const BUDGET = { core: 240 * KB, image: 700 * KB, video: 4 * KB * KB, firstView: 2.5 * KB * KB }
+// then 180 KB until the avatar joined it (Dec 8 2026), then 240 KB until the v3 ultra-fine
+// fur + Pixar eye generator replaced v1 (Dec 12 2026: avatar/generator.js grew 20 KB -> 57 KB
+// while draw.js shrank 23 KB -> 19 KB; full avatar kit is ~123 KB raw, ~43 KB gzipped).
+const BUDGET = { core: 270 * KB, image: 700 * KB, video: 4 * KB * KB, firstView: 2.5 * KB * KB }
 const IMAGE_EXT = new Set([".png", ".jpg", ".jpeg", ".webp", ".avif", ".gif", ".svg", ".ico"])
 const VIDEO_EXT = new Set([".webm", ".mp4", ".mov", ".ogv"])
 const FONT_EXT = new Set([".woff2", ".woff", ".ttf", ".otf"])

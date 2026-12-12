@@ -42,19 +42,22 @@ const COLORS = path.join(repo, "src", "core", "accent-colors.ts")
 // Internals the kit builds on. Each must exist in avatar.ts: a renamed one
 // fails the bundle here, not on the page.
 const INTERNALS = [
-  "POSES", "FORMS", "OPEN", "HERO", "placed", "draw", "coat", "detail", "eyeCenters",
-  "contourLoops", "smoothPath", "strandPath", "mulberry32", "sdCircle", "sdEllipse", "smin",
-  "V", "cursorView", "EYE_RX", "EYE_RY", "LOOK_X", "LOOK_Y", "LID_TRAVEL", "THINK_TURN", "n1",
+  "POSES", "FORMS", "H1", "tier", "tierCache", "placed", "eyeCenters",
+  "contourLoops", "smoothPath", "simplifyLoop", "Hair", "needle", "hairline",
+  "mulberry32", "sdEllipse", "smin", "V", "cursorView", "EYE_RX", "EYE_RY",
+  "LOOK_X", "LOOK_Y", "LID_TRAVEL", "BLINK", "BLINK_B", "n1", "LADDER",
+  "clamp", "lerp", "norm", "add", "sub", "mul", "perp", "rot", "smoothstep",
+  "hairLight", "layerMarkup",
 ]
 const tail = `\nexport { ${INTERNALS.join(", ")} }\nexport { accentRamp, ACCENT_COLORS, AVATAR_TONES } from "./accent-colors"\n`
 // What the page imports. The app's other exports (the glyph, the client script
 // for Node pages, mountAvatar) are left out, so the bundle carries only what runs.
-const PUBLIC = ["avatarSvg", "avatarCss", "avatarView", "avatarCursor", "avatarHotSpot", "AVATAR_EMOTIONS", "AVATAR_FORMS", "accentRamp", "ACCENT_COLORS", "AVATAR_TONES"]
+const PUBLIC = ["avatarSvg", "avatarCss", "avatarView", "avatarHotSpot", "AVATAR_EMOTIONS", "AVATAR_FORMS", "accentRamp", "ACCENT_COLORS", "AVATAR_TONES"]
 
 const avatarSource = fs.readFileSync(AVATAR, "utf8")
 const colorSource = fs.readFileSync(COLORS, "utf8")
 for (const name of INTERNALS)
-  if (!new RegExp(`(const|function) ${name}\\b`).test(avatarSource)) {
+  if (!new RegExp(`(const|function|class) ${name}\\b`).test(avatarSource)) {
     console.error(`✗ src/core/avatar.ts no longer has ${name}: update INTERNALS and avatar/`)
     process.exit(1)
   }

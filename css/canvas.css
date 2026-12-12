@@ -1,5 +1,5 @@
 /* #canvas: room over the frame for the perched avatar (styles.css, pinned
-   sections, --av-room); no tablist under the frame. */
+   sections, --av-room); no tablist. */
 #canvas {
   --av-room: calc(var(--tabs-gap) + 94px);
   --tabs-h: 0px;
