@@ -7,7 +7,7 @@
  * Off screen it does no work: no timers, no frames, and the kit's one pointer
  * listener is attached only while an avatar is on screen.
  */
-import { MOODS, formOf, geometry, drawing, paws, mark, cursor, tones, css, eyeLow } from "./draw.js"
+import { MOODS, formOf, geometry, drawing, paws, mark, cursor, tones, css, eyeLow, BLINK_TOP, BLINK_BOT, poseOf } from "./draw.js"
 
 // Where the target's top edge crosses the avatar's box (from its top, in its
 // size) for the hugs that put the body behind the target. The body is cut at
@@ -16,18 +16,10 @@ import { MOODS, formOf, geometry, drawing, paws, mark, cursor, tones, css, eyeLo
 const LEDGE = { hold: 0.76, peek: 0.66, behind: 0.82 }
 // How far (in the avatar's size) the lowest eye stays above an edge that cuts the body.
 const CLEAR = 0.03
-// A blink closes the top lid onto a bottom lid raised at least this far (README, What the pointer does: Blinks).
-const BLINK_LB = 0.35
 // calm's slow blink eases in and out over each 250ms half, so it reads as slow (the app's lid curve is front-loaded).
 const SLOW_LID = "cubic-bezier(.45,0,.55,1)"
-// Where in a close the lids are nine tenths shut: 0.37 of the time on the app's curve
-// (.32,.72,0,1), 0.78 on SLOW_LID. A blink's shut frame starts there (blink(), winkShut()).
+// Where in a close the lids are nine tenths shut on the app's curve (winkShut()).
 const LAND_APP = 0.4
-const LAND_EVEN = 0.8
-// The mirror on SLOW_LID: the lids are still less than a tenth open at 0.2 of an even open, so
-// the shut frame stays until then. The app's curve is past that within a frame; there the
-// stroke holds for the open's first frame in CSS (draw.js, av-blink).
-const LIFT_EVEN = 0.2
 // The rise's floor is the highest any mood needs, so a mood change never moves the body.
 const riseFloors = new Map()
 function riseFloor(form, size, g) {
@@ -342,7 +334,7 @@ function createHandle(el) {
     const q = (sel) => el.querySelector(sel)
     parts = {
       svg: q(".av-svg"), body: q(".av-body"), lean: q(".av-lean"), pose: q(".av-pose"), move: q(".av-move"), win: q(".av-win"), cnt: q(".av-cnt"),
-      paws: q(".av-paws"), back: q(".av-back"), front: q(".av-front"), hit: q(".av-svg .de-av-body>path"), pupils: [...el.querySelectorAll(".de-av-pupil")],
+      paws: q(".av-paws"), back: q(".av-back"), front: q(".av-front"), coat: q(".av-svg .av-coat"), hit: q(".av-svg .av-coat>path"), pupils: [...el.querySelectorAll(".de-av-pupil")],
     }
     // A squash pivots on the paws in a hold and on the feet elsewhere: in the drawing's own units.
     if (ledge != null) {
@@ -362,19 +354,15 @@ function createHandle(el) {
     if (pre) hide()
   }
 
-  // The coat's drawn box in fractions of the drawing: the strands only (the body's direct
-  // paths), never the eyes' lid rects, which reach far past the fur. One per form and size.
+  // The coat's drawn box in fractions of the drawing: the coat group only,
+  // never the eyes' lid paths, which reach past the fur. One per form and size.
   function coatBox() {
     const key = h.form + ":" + s
     if (coatBoxes.has(key)) return coatBoxes.get(key)
-    let [x0, y0, x1, y1] = [Infinity, Infinity, -Infinity, -Infinity]
-    for (const path of parts.svg.querySelectorAll(".de-av-body>path")) {
-      const b = path.getBBox()
-      if (!b.width && !b.height) continue
-      ;[x0, y0, x1, y1] = [Math.min(x0, b.x), Math.min(y0, b.y), Math.max(x1, b.x + b.width), Math.max(y1, b.y + b.height)]
-    }
+    const b = parts.coat?.getBBox()
+    if (!b || (!b.width && !b.height)) return { x: NaN, y: NaN, w: NaN, h: NaN }
     const vb = parts.svg.viewBox.baseVal
-    const box = { x: (x0 - vb.x) / vb.width, y: (y0 - vb.y) / vb.height, w: (x1 - x0) / vb.width, h: (y1 - y0) / vb.height }
+    const box = { x: (b.x - vb.x) / vb.width, y: (b.y - vb.y) / vb.height, w: b.width / vb.width, h: b.height / vb.height }
     if (Number.isFinite(box.w)) coatBoxes.set(key, box)
     return box
   }
@@ -417,24 +405,23 @@ function createHandle(el) {
   function rig(props) {
     const st = parts.svg?.style
     if (!st) return
-    for (const k of ["--av-lt", "--av-lb", "--av-sb", "--av-es", "--av-es-ms", "--av-lid-ms", "--av-lid-ease", "--av-eye-ms", "--av-eye-ease"]) if (!props || !(k in props)) st.removeProperty(k)
+    for (const k of ["--av-lt", "--av-lt-x", "--av-lb", "--av-lb-x", "--av-lk", "--av-lkb", "--av-gf", "--av-es", "--av-es-x", "--av-es-ms", "--av-lid-ms", "--av-lid-ease", "--av-eye-ms", "--av-eye-ease"]) if (!props || !(k in props)) st.removeProperty(k)
     if (props) for (const [k, v] of Object.entries(props)) st.setProperty(k, v)
   }
-  // The pupils: a move's look, else the pointer's (when following), else the rest gaze, else the mood's own.
+  // The gaze: set on the svg so pupils, corneal glints, lids, brows and tip fur follow together.
   function applyLook(ms, ease) {
     const look = h.moveLook ?? (h.ptrLook && !NO_FOLLOW.has(h.mood) ? h.ptrLook : null) ?? restGaze()
     applyPose(posed ?? h.mood)
-    for (const p of parts.pupils ?? []) {
-      const st = p.style
-      ms ? st.setProperty("--av-eye-ms", ms + "ms") : st.removeProperty("--av-eye-ms")
-      ease ? st.setProperty("--av-eye-ease", ease) : st.removeProperty("--av-eye-ease")
-      if (look) {
-        st.setProperty("--av-lx", look.x.toFixed(2))
-        st.setProperty("--av-ly", look.y.toFixed(2))
-      } else {
-        st.removeProperty("--av-lx")
-        st.removeProperty("--av-ly")
-      }
+    const st = parts.svg?.style
+    if (!st) return
+    ms ? st.setProperty("--av-eye-ms", ms + "ms") : st.removeProperty("--av-eye-ms")
+    ease ? st.setProperty("--av-eye-ease", ease) : st.removeProperty("--av-eye-ease")
+    if (look) {
+      st.setProperty("--av-lx", look.x.toFixed(2))
+      st.setProperty("--av-ly", look.y.toFixed(2))
+    } else {
+      st.removeProperty("--av-lx")
+      st.removeProperty("--av-ly")
     }
   }
   function applyShow() {
@@ -474,6 +461,11 @@ function createHandle(el) {
   }
   function loops(arrived = false) {
     const live = visible.has(h) && !reduced() && !el.hasAttribute("data-still")
+    if (parts.svg) {
+      parts.svg.toggleAttribute("data-av-live", live)
+      parts.svg.toggleAttribute("data-av-float", live && (!hug || hug === "perch" || hug === "tag"))
+      parts.svg.toggleAttribute("data-av-paused", !live)
+    }
     if (h.mood === "think" && h.working) {
       if (!h.loops.length && live) {
         const turn = Array.from({ length: 9 }, (_, i) => ({ translate: `${(Math.sin((i * Math.PI) / 4) * 6).toFixed(1)}px ${(-Math.cos((i * Math.PI) / 4) * 9).toFixed(1)}px` }))
@@ -541,30 +533,19 @@ function createHandle(el) {
   // left of the gap; waiting for the end of the close showed a thin line, then a sliver, then the
   // stroke. `lift` is the same on the way out (LIFT_EVEN): calm's even open otherwise shows the
   // bare seam for three frames before the white.
-  function blink(run, at, { close = 70, shut = 30, open = 80, ease, land = LAND_APP, lift = 0 } = {}) {
-    const lb = Math.max(MOODS[h.mood]?.pose.lidBottom ?? 0, BLINK_LB)
+  function blink(run, at, { close = 70, shut = 30, open = 80, ease } = {}) {
+    const lb = Math.max(Math.max(...(poseOf(h.mood).lidBottom ?? [0, 0])), BLINK_BOT)
     const curve = ease ? { "--av-lid-ease": ease } : {}
-    // --av-sb holds the meeting line for the stroke while the lids already head back to the mood's.
-    const sb = { "--av-sb": String(lb) }
-    run.at(at, () => (rig({ "--av-lt": String(1 - lb), "--av-lb": String(lb), "--av-lid-ms": close + "ms", ...curve, ...sb }), parts.svg?.classList.add("av-blink")))
-    run.at(at + Math.round(close * land), () => parts.svg?.classList.add("av-shut"))
-    const unshut = () => (parts.svg?.classList.remove("av-shut"), parts.svg?.style.removeProperty("--av-sb"))
-    // With no lift the shut frame ends in the same step the lids start back, so the stroke's CSS hold
-    // and the lids' move begin on one frame.
-    run.at(at + close + shut, () => (rig({ "--av-lid-ms": open + "ms", ...curve, ...sb }), lift ? 0 : unshut()))
-    if (lift) run.at(at + close + shut + Math.round(open * lift), unshut)
-    run.at(at + close + shut + open, () => parts.svg?.classList.remove("av-blink"))
-    run.onEnd(() => parts.svg?.classList.remove("av-blink", "av-shut"))
+    run.at(at, () => rig({ "--av-lt": String(BLINK_TOP), "--av-lt-x": "0", "--av-lb": String(lb), "--av-lb-x": "0", "--av-lk": "1", "--av-lkb": "1", "--av-gf": "0", "--av-lid-ms": close + "ms", ...curve }))
+    run.at(at + close + shut, () => rig({ "--av-lid-ms": open + "ms", ...curve }))
+    run.at(at + close + shut + open, () => rig(null))
   }
-  // The wink's right eye, shut by the blink's rule: its lid closes onto a raised bottom lid
-  // (70ms), and when they meet the wink face swaps in whole (av-wink: the arc appears and the
-  // white, the pupil and the band leave at once, with no lid travel left to show).
-  const winkEye = () => parts.svg?.querySelector(".de-av-e--r")
+  const winkEye = () => parts.svg?.querySelector(".de-av-side-r")
   function winkLids(on) {
     const st = winkEye()?.style
     if (!st) return
-    if (on) st.setProperty("--av-lt", String(1 - BLINK_LB)), st.setProperty("--av-lb", String(BLINK_LB))
-    else st.removeProperty("--av-lt"), st.removeProperty("--av-lb")
+    if (on) st.setProperty("--av-lt-r", String(BLINK_TOP)), st.setProperty("--av-lb-r", String(BLINK_BOT))
+    else st.removeProperty("--av-lt-r"), st.removeProperty("--av-lb-r")
   }
   // A transition starts from the last style computed: read it, so a snap and the move after it are two steps.
   const flushLids = () => winkEye() && getComputedStyle(winkEye().querySelector(".de-av-lid")).transform
@@ -603,21 +584,19 @@ function createHandle(el) {
     idle: (r) => (blink(r, 0), finish(r, 280)),
     greet: (r) => (blink(r, 0), blink(r, 300), finish(r, 560)),
     aim: (r) => {
-      rig({ "--av-lt": ".45", "--av-lb": ".32", "--av-lid-ms": "150ms" })
+      rig({ "--av-lt": ".42", "--av-lt-x": "0", "--av-lb": ".3", "--av-lb-x": "0", "--av-lid-ms": "150ms" })
       eyesTo(towardPointer(), 150)
       r.at(550, () => (rig({ "--av-lid-ms": "250ms" }), eyesTo(null, 250, EASE_OUT)))
       finish(r, 820)
     },
     // One slow blink: closes over 250ms, a shut frame, opens over 250ms, on an even curve.
-    calm: (r) => (blink(r, 0, { close: 250, shut: 40, open: 250, ease: SLOW_LID, land: LAND_EVEN, lift: LIFT_EVEN }), finish(r, 580)),
+    calm: (r) => (blink(r, 0, { close: 250, shut: 40, open: 250, ease: SLOW_LID }), finish(r, 580)),
     // It notices you: the eyes swing to the pointer and open wide (the lower lids drop, the eyes
     // grow to 1.12) in 150ms, hold 200ms, and settle back in 250ms. Its top lid is already open.
     glance: (r) => {
-      parts.svg?.setAttribute("data-wide", "")
-      rig({ "--av-lb": "0", "--av-es": "1.12", "--av-lid-ms": "150ms", "--av-es-ms": "150ms" })
+      rig({ "--av-lb": "0", "--av-lb-x": "0", "--av-es": "1.12", "--av-es-x": "0", "--av-lid-ms": "150ms", "--av-es-ms": "150ms" })
       eyesTo(towardPointer(), 150)
-      r.at(350, () => (rig({ "--av-lid-ms": "250ms", "--av-es-ms": "250ms" }), eyesTo(null, 250, EASE_OUT), parts.svg?.removeAttribute("data-wide")))
-      r.onEnd(() => parts.svg?.removeAttribute("data-wide"))
+      r.at(350, () => (rig({ "--av-lid-ms": "250ms", "--av-es-ms": "250ms" }), eyesTo(null, 250, EASE_OUT)))
       finish(r, 620)
     },
     note: (r) => {

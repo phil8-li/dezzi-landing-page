@@ -642,7 +642,7 @@ h2 {
   margin-inline: auto;
 }
 
-/* Pinned sections: head, frame, then tablist (js/README.md, shared rules 1). */
+/* Pinned sections: head, tablist, then frame (js/README.md, shared rules 1). */
 .section-pinned {
   --tabs-h: calc(var(--tabs-gap) + 44px);
   --lockup-room: 104px;
@@ -652,19 +652,24 @@ h2 {
 .section-pinned .switcher {
   display: flex;
   flex-direction: column;
-  margin-top: var(--head-gap);
-}
-
-.js .section-pinned .switcher {
-  margin-top: var(--av-room, var(--lockup-room));
-}
-
-.section-pinned .switcher-frame {
-  order: -1;
+  margin-top: 0;
 }
 
 .section-pinned .switcher-tabs {
+  z-index: 2;
   margin: var(--tabs-gap) auto 0;
+}
+
+.section-pinned .switcher-frame {
+  margin-top: var(--head-gap);
+}
+
+.section-pinned .switcher-tabs + .switcher-frame {
+  margin-top: var(--tabs-gap);
+}
+
+.js .section-pinned .switcher > .switcher-frame {
+  margin-top: var(--av-room, var(--lockup-room));
 }
 
 /* A hug target never clips its hug (js/README.md, shared rules). */
@@ -904,11 +909,6 @@ html:not(.js) .switcher-pill {
   width: var(--film-w);
 }
 
-/* No tablist: the slot stays, so the frame sits where the others' do. */
-.js .tabs-stage .switcher {
-  padding-bottom: max(0px, var(--lockup-tabs, 0px) - var(--tabs-h, 0px));
-}
-
 .js .section-pinned {
   padding-top: calc(var(--section) - 15vh);
 }
@@ -968,10 +968,6 @@ html:not(.js) .switcher-pill {
 
   .js .tabs-stage .switcher-frame {
     width: var(--visual);
-  }
-
-  .js .tabs-stage .switcher {
-    padding-bottom: 0;
   }
 
   .js [data-rise],
