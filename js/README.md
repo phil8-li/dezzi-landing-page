@@ -139,22 +139,23 @@ selectors that start with `#<id>`.
 
 ### Shared rules a section relies on
 
-1. **One lockup for pinned sections: head, frame, tablist.** At every width
+1. **One lockup for pinned sections: head, tablist, frame.** At every width
    a pinned feature section (`.section-pinned .switcher`) puts its tablist
-   under the frame, `--tabs-gap` below it. Only CSS `order` changes; in the
-   DOM the tablist stays before its panel. Every pinned section shares one
-   room over the frame, `--lockup-room` (104px), and one tablist slot under
-   it, `--lockup-tabs` (`--tabs-gap` + 44px), so every frame takes the same
-   width and place at a given screen size (930 by 581 at 1440 by 900) and its
-   edges do not jump between sections. The avatar on the frame's top edge
-   fits in that room (its painted height over the edge plus room to the
-   heading). A section may set its own `--av-room` on its root only to make
-   the room smaller, or as a phone value; a larger one shrinks that section's
-   frame (`--chrome` takes the larger of the lockup and the section's room
-   plus its tablist). A section with no tablist (`--tabs-h: 0px`) keeps the
-   slot empty. With no script the gap is `--head-gap`. The frame's width
-   (`--film-w`) is what the column leaves in one screen after the nav, the
-   heading (`--head-h`) and `--chrome`.
+   under the section title (`--tabs-gap` below it, in DOM order), then the
+   frame below the avatar room (`--av-room`, defaulting to `--lockup-room`,
+   104px). Every pinned section shares `--lockup-room` and `--lockup-tabs`
+   (`--tabs-gap` + 44px) in `--chrome`, so every frame takes the same width at
+   a given screen size (930 by 581 at 1440 by 900) and tabbed sections share
+   one vertical lockup without jumping between sections. The avatar on the
+   frame's top edge fits in `--av-room` (its painted height over the edge plus
+   room to the tablist, or to the heading in a section with no tablist). A
+   section may set its own `--av-room` on its root only to make the room
+   smaller, or as a phone value; a larger one shrinks that section's frame
+   (`--chrome` takes the larger of the lockup and the section's room plus its
+   tablist). With no script the gap over the frame is `--tabs-gap` under a
+   tablist and `--head-gap` without one. The frame's width (`--film-w`) is what
+   the column leaves in one screen after the nav, the heading (`--head-h`) and
+   `--chrome`.
    A `.section-head h2` wraps with `text-wrap: pretty` and its `.dim` phrase
    balances inside itself (balance on the whole h2 under 371px).
 2. **Hug targets.** `[data-hug-target]` is `position: relative` and

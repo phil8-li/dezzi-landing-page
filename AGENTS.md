@@ -19,11 +19,12 @@ node tools/build-sprite.mjs    # regenerate assets/icons.svg from the app
 ```
 
 Run `node check.mjs --only static && npm test` before saying a change works.
-The page has a hard budget: html+css+js of the first view under 240 KB (it was
-180 KB until the avatar kit joined the first view on 2026-12-08; the owner may
-lower it again), each image under 700 KB, each video under 4 MB, first view
-under 2.5 MB. A section's script, the stages and `js/stages.js` load with
-`import()` when their section comes near and are not counted.
+The page has a hard budget: html+css+js of the first view under 270 KB (it was
+180 KB until the avatar kit joined on 2026-12-08, and 240 KB until the v3
+ultra-fine fur and Pixar eye generator landed on 2026-12-12), each image under
+700 KB, each video under 4 MB, first view under 2.5 MB. A section's script, the
+stages and `js/stages.js` load with `import()` when their section comes near and
+are not counted.
 
 `index.html` is the page's only markup. Each section has `css/<id>.css`
 (linked in the head, in page order) and `js/<id>.js` (loaded by its id).

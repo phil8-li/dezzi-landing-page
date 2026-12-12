@@ -1,42 +1,67 @@
-// The avatar's drawing for the landing page: the app's own generator
-// (generator.js, built from src/core/avatar.ts) plus what the page adds to
-// the character: five moods on the same eye rig, lid fur, a bolder shut-eye
-// stroke, two paws grown by the same coat routine, three marks, and a finer
-// coat for the footer's giant. Strings only, no DOM: index.js mounts them.
+// The avatar's drawing for the landing page: the app's own v3 ultra-fine
+// generator (generator.js, built from src/core/avatar.ts) plus what the page
+// adds: five extra moods on the same Pixar eye rig, silky paws grown with the
+// same needle/hairline engine, three marks, and a finer giant coat for the
+// footer. Strings only, no DOM: runtime.js mounts them.
 import * as G from "./generator.js"
 
-const { V, POSES, OPEN, HERO, placed, detail, coat, eyeCenters, contourLoops, smoothPath, strandPath, mulberry32, sdEllipse, smin, n1, avatarSvg, avatarView, avatarCss, accentRamp, AVATAR_EMOTIONS, AVATAR_TONES, ACCENT_COLORS, EYE_RX, EYE_RY, LID_TRAVEL } = G
-const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x))
+const {
+  V, POSES, H1, tier, tierCache, placed, eyeCenters, contourLoops, smoothPath, simplifyLoop,
+  Hair, needle, hairline, mulberry32, sdEllipse, smin, n1, LADDER, clamp, lerp, norm, add, sub,
+  mul, perp, rot, smoothstep, hairLight, layerMarkup, avatarSvg, avatarView, avatarCss, accentRamp,
+  AVATAR_EMOTIONS, AVATAR_TONES, ACCENT_COLORS, EYE_RX, EYE_RY, BLINK, BLINK_B,
+} = G
 
 // ─── moods: the direction's table (## Avatar, Moods) ───
-// A mood is rig values, one still body pose and at most one mark.
+// Uses v3's asymmetric Pixar eye rig; app moods keep their native rig values.
+const BASE = POSES.idle
 export const MOODS = {
-  idle: { pose: {}, body: "" },
-  greet: { pose: { look: V(0, 0.05), eyeScale: 1.2, pupilScale: 1.2 }, body: "translateY(-4%) scale(.98,1.03)" },
-  aim: { pose: { look: V(-0.55, -0.9), lidTop: 0.3, lidBottom: 0.24, tilt: 6, pupilScale: 0.84 }, body: "rotate(-7deg)" },
-  // calm, glance and note are the direction's rows as written. The lids follow
-  // the look: calm's lower lids push up (content), glance has no top lid on its
-  // sideways look (interested, not side-eye), note's top lid follows its eyes
-  // down to the words.
-  calm: { pose: { look: V(0, 0.12), lidTop: 0.24, lidBottom: 0.3, tilt: -4, eyeScale: 1.02, pupilScale: 1.1 }, body: "rotate(4deg)" },
-  glance: { pose: { look: V(0.98, 0.42), lidBottom: 0.22, eyeScale: 1.06 }, body: "rotate(5deg)" },
-  note: { form: "talk", pose: { look: V(0.8, 0.55), lidTop: 0.16, eyeScale: 1.04, pupilScale: 1.06 }, body: "rotate(4deg)" },
-  think: { pose: { look: V(0.9, -0.8), pupilScale: 0.85 }, body: "rotate(7deg)" },
-  happy: { pose: { lidTop: 1, arc: -1 }, body: "translateY(-8%) scale(.96,1.06)", mark: "sparks" },
-  wink: { pose: { look: V(0, 0.05), eyeScale: 1.04 }, body: "rotate(-6deg)" },
-  sleep: { pose: { lidTop: 1, arc: 1 }, body: "rotate(6deg) scale(1.05,.93)", mark: "zz" },
-  oops: { pose: { look: V(0, 0), lidTop: 0.16, tilt: -11, eyeScale: 1.13, pupilScale: 0.6 }, body: "translateX(-2%) scale(1.08)", mark: "shock" },
+  idle: { pose: POSES.idle, body: "" },
+  greet: { pose: POSES.greet, body: "translateY(-4%) scale(.98,1.03)" },
+  aim: {
+    pose: { ...BASE, look: V(-0.55, -0.9), lidTop: [0.28, 0.22], lidBottom: [0.24, 0.2], tilt: [7, 5], eyeScale: [1.02, 0.99], irisScale: 0.92, pupilDilate: 0.84, converge: 2, glint: 0.72, glintScale: 1.04 },
+    body: "rotate(-7deg)",
+  },
+  // calm, glance and note keep the lids following the gaze: calm's lower lids
+  // lift softly (content), glance stays open on its sideways look (interested),
+  // note looks down toward the words.
+  calm: {
+    pose: { ...BASE, look: V(0, 0.12), lidTop: [0.18, 0.16], lidBottom: [0.25, 0.23], tilt: [-4, -3], eyeScale: [1.02, 1.03], irisScale: 1.02, pupilDilate: 1.1, converge: 0.5, glint: 0.68, glintScale: 1.03 },
+    body: "rotate(4deg)",
+  },
+  glance: {
+    pose: { ...BASE, look: V(0.98, 0.42), lidTop: [-0.02, -0.01], lidBottom: [0.16, 0.14], tilt: [-1, 1], eyeScale: [1.07, 1.05], irisScale: 1.02, pupilDilate: 1.12, converge: 1, glint: 0.85, glintScale: 1.06 },
+    body: "rotate(5deg)",
+  },
+  note: {
+    form: "talk",
+    pose: { ...BASE, look: V(0.8, 0.55), lidTop: [0.12, 0.1], lidBottom: [0.06, 0.05], tilt: [1, -1], eyeScale: [1.05, 1.03], irisScale: 1.02, pupilDilate: 1.08, converge: 1.5, glint: 0.78, glintScale: 1.04 },
+    body: "rotate(4deg)",
+  },
+  think: { pose: POSES.think, body: "rotate(7deg)" },
+  happy: { pose: POSES.happy, body: "translateY(-8%) scale(.96,1.06)", mark: "sparks" },
+  wink: {
+    pose: { ...BASE, look: V(0, 0.05), lidTop: [0.01, 1], lidBottom: [0.08, 0.36], tilt: [-2, -2], eyeScale: [1.06, 1.04], irisScale: 1.04, pupilDilate: 1.16, converge: 1, glint: 0.95, glintScale: 1.1 },
+    body: "rotate(-6deg)",
+  },
+  sleep: { pose: POSES.sleep, body: "rotate(6deg) scale(1.05,.93)", mark: "zz" },
+  oops: { pose: POSES.oops, body: "translateX(-2%) scale(1.08)", mark: "shock" },
 }
-// Faces a move passes through, never a host's mood: the wink with both eyes
-// open (its move re-winks) and a sleeper half awake (its move wakes it).
-const PASSING = { wink0: { look: V(0, 0.05), eyeScale: 1.04 }, drowsy: { look: V(-0.1, 0.25), lidTop: 0.5, lidBottom: 0.12, tilt: -4 } }
+// Passing faces used mid-move: wink with both eyes open, and sleeper half awake.
+const PASSING = {
+  wink0: { ...MOODS.wink.pose, lidTop: [0.01, 0.01], lidBottom: [0.12, 0.12] },
+  drowsy: { ...BASE, look: V(-0.1, 0.25), lidTop: [0.46, 0.42], lidBottom: [0.12, 0.1], tilt: [-4, -3], pupilDilate: 0.95, glint: 0.35 },
+}
 for (const [name, pose] of Object.entries({ ...Object.fromEntries(Object.entries(MOODS).map(([k, m]) => [k, m.pose])), ...PASSING })) {
-  POSES[name] = { ...OPEN, ...pose }
+  POSES[name] = pose
   if (!AVATAR_EMOTIONS.includes(name)) AVATAR_EMOTIONS.push(name)
 }
 export const formOf = (mood, form) => form || MOODS[mood]?.form || "point"
+export const BLINK_TOP = BLINK
+export const BLINK_BOT = BLINK_B
+export const poseOf = (mood) => POSES[mood] ?? BASE
 
-// ─── geometry: fractions of the avatar's box (avatarView, centered on the optical middle) ───
+// ─── geometry: fractions of the avatar's box (avatarView, centered on optical middle) ───
 const geoCache = new Map()
 export function geometry(form) {
   if (geoCache.has(form)) return geoCache.get(form)
@@ -60,11 +85,6 @@ export function geometry(form) {
   return g
 }
 
-/**
- * A still body pose as a function of a point, both in fractions of the box,
- * about `pivot`: the CSS transform list, applied right to left. Percentages
- * are of the box (the pose wrapper is the host's square).
- */
 export function poseMap(body, pivot) {
   const ops = [...String(body).matchAll(/(translate[XY]|scale|rotate)\(([^)]*)\)/g)].map(([, f, a]) => [f, a.split(",").map((v) => parseFloat(v))])
   return (x, y) => {
@@ -84,165 +104,86 @@ export function poseMap(body, pivot) {
   }
 }
 
-/**
- * The lowest point of either eye (its ring included) in a mood, as a fraction
- * of the box from its top: the mood's eye scale and its still body pose about
- * `pivot` (fractions) are counted. A back hug's ledge and a rise's floor keep
- * the eyes above their edge with it.
- */
 export function eyeLow(form, size, mood, pivot) {
   const dt = coatFor(form, size)
   const at = placed(form)
   const view = avatarView(form)
   const e = eyeCenters(form, dt.eyeScale)
-  const k = e.scale * (POSES[mood]?.eyeScale ?? 1)
-  const R = pad(dt)
+  const k = e.scale * Math.max(...(POSES[mood]?.eyeScale ?? [1, 1]))
   const map = poseMap(MOODS[mood]?.body ?? "", pivot)
   let low = -Infinity
   for (const c of [e.l, e.r])
     for (let i = 0; i < 64; i++) {
       const a = (i / 64) * 2 * Math.PI
-      const p = at.toCanvas(V(c.x + Math.cos(a) * (EYE_RX + R) * k, c.y + Math.sin(a) * (EYE_RY + R) * k))
+      const p = at.toCanvas(V(c.x + Math.cos(a) * EYE_RX * k, c.y + Math.sin(a) * EYE_RY * k))
       low = Math.max(low, map((p.x - view.x) / view.size, (p.y - view.y) / view.size).y)
     }
   return low
 }
 
 // ─── coats ───
-/**
- * The coat for a size: the generator's own level, or past 400px the giant's,
- * whose strands stay near 5px wide on screen instead of growing to 12px:
- * smaller, thinner and four times as many at 880px.
- */
+// v3's H1 already grows 13,500+ ultra-fine hairs; past 400px the giant refines
+// spacing and stroke width slightly further so strands stay ~1px on screen at 880px.
 export function coatFor(form, size) {
   const view = avatarView(form)
   const upp = view.size / size
-  if (size <= 400) return detail(upp)
-  const k = clamp(upp * 0.6, 0.5, 1)
-  // The tufts over each eye's rim shrink with the strands, and there are more of them, or they read as bites out of the eye.
-  return { ...HERO, key: "giant" + Math.round(k * 100), spacing: HERO.spacing * k, width: HERO.width * k * 0.92, len: HERO.len * (0.9 + 0.1 * k), lashes: Math.round(120 / k), lashScale: 0.35 + 0.65 * k, tips: 0.55, fly: 0.34 }
+  if (size <= 400) return tier(upp)
+  const k = clamp(upp * 1.15, 0.86, 1)
+  const w = k * 0.9
+  return {
+    ...H1,
+    key: "giant" + Math.round(k * 100),
+    u: 2.1,
+    eyeScale: 1,
+    fuzz: [H1.fuzz[0] * k, H1.fuzz[1], H1.fuzz[2] * w, H1.fuzz[3]],
+    prim: [H1.prim[0] * k, H1.prim[1], H1.prim[2] * w, H1.prim[3]],
+    rim: [H1.rim[0], H1.rim[1] * w],
+    guard: [H1.guard[0] * k, H1.guard[1], H1.guard[2] * w, H1.guard[3], H1.guard[4]],
+    needle: H1.needle * w,
+    sheen: [H1.sheen[0], H1.sheen[1] * w],
+    wisp: [H1.wisp[0], H1.wisp[1] * w, H1.wisp[2] * w, H1.wisp[3]],
+    clump: [H1.clump[0] * k, H1.clump[1]],
+  }
 }
-// The generator picks HERO for every size over about 210px, and has no option
-// for another coat. A giant borrows HERO's slot for one synchronous call; its
-// own key keeps the generator's coat cache apart.
+
 function withCoat(dt, fn) {
   if (!dt.key.startsWith("giant")) return fn()
-  const saved = { ...HERO }
-  Object.assign(HERO, dt)
+  const had = tierCache.has(2.1)
+  const prev = tierCache.get(2.1)
+  tierCache.set(2.1, dt)
   try {
     return fn()
   } finally {
-    for (const k of Object.keys(HERO)) if (!(k in saved)) delete HERO[k]
-    Object.assign(HERO, saved)
+    if (had) tierCache.set(2.1, prev)
+    else tierCache.delete(2.1)
   }
 }
 
-// A drawing with a socket ring (the generator's levels under about 210px) draws
-// the ring under the lids, inside the eye's clip, so it outlines only the white
-// that shows. The clip, the lids and their travel grow by the ring's width.
-const RING = 4
-const pad = (dt) => (dt.socket ? RING : 0)
-
-const furCache = new Map()
-/**
- * Fur on a lid, in the eye's own frame, so a closing lid reads as fur, not a
- * flat shape (80px and up). The top lid's strands hang down to its edge; the
- * bottom lid's grow up to its edge. In the coat's tones, darker and shorter
- * near the edge, and every tip stops a unit short of it (under the top lid's
- * band): tips that crossed it read as a stepped, blocky edge, so a closing lid
- * shows a clean line and an open eye no stray hair.
- */
-function lidFur(form, dt, side = "top") {
-  const key = [form, dt.key, side].join(":")
-  if (furCache.has(key)) return furCache.get(key)
-  const unit = 1 / (placed(form).spec.scale * dt.eyeScale)
-  const edge = EYE_RY + pad(dt)
-  const rnd = mulberry32(side === "top" ? 77 : 91)
-  const sp = dt.spacing * unit * 0.9
-  const L0 = dt.len * unit * 0.5
-  const W0 = dt.width * unit * 0.85
-  const tones = ["k300", "k400", "k400", "k500", "k500", "k600"]
-  const by = new Map()
-  const up = side === "bottom"
-  // The bottom lid shows at most a third of the eye: fur on its upper band only.
-  const depth = up ? 64 : 128
-  for (let r = depth; r >= 4; r -= sp * 0.866)
-    for (let x = -EYE_RX - 18; x <= EYE_RX + 18; x += sp) {
-      // r: how far the root sits from the lid's edge, into the lid.
-      const p = V(x + (rnd() - 0.5) * sp, (up ? 1 : -1) * (edge + r + (rnd() - 0.5) * sp))
-      const t = (rnd() - 0.5) * 0.7 + (p.x / EYE_RX) * 0.28
-      const room = Math.abs(p.y) - edge
-      // Shorter near the lid's edge, so no tip passes it.
-      const L = Math.min(L0 * (0.7 + 0.6 * rnd()), room - 1)
-      if (L < 4) continue
-      const W = W0 * (0.75 + 0.5 * rnd())
-      const tone = tones[clamp(Math.round((1 - room / depth) * 3 + rnd() * 2.6), 0, 5)]
-      by.set(tone, (by.get(tone) ?? "") + strandPath({ p, dir: V(Math.sin(t), up ? -Math.cos(t) : Math.cos(t)), L, W, curl: (rnd() - 0.5) * 0.5 }))
-    }
-  const out = [...by].map(([tone, d]) => `<path class="de-av-${tone}" d="${d}"/>`).join("")
-  furCache.set(key, out)
-  return out
-}
-
-/** The shut-eye stroke: 3% of the drawing, never under 2.4px, in the eye's own units. */
-const strokeUnits = (form, size, dt) => Math.max(2.4, size * 0.03) / (dt.eyeScale * placed(form).spec.scale * (size / avatarView(form).size))
-
-/**
- * One live avatar as SVG markup: the app's drawing, its eye groups named
- * (de-av-e--l, de-av-e--r: the wink poses one eye), fur on the lids from 80px,
- * and the page's wider shut-eye strokes. It paints with the tone classes and
- * poses by data-emotion, as the app's does.
- */
+// One live avatar as SVG markup: v3's full ultra-fine coat, Pixar 3D eyes,
+// feathered lid fur and 4-zone hair rig, with the coat wrapped in `.av-coat`
+// so bounds and pointer hit-testing measure fur only, never clipped lid paths.
 export function drawing(form, size, mood = "idle") {
   const dt = coatFor(form, size)
   let svg = withCoat(dt, () => avatarSvg({ form, size, emotion: mood, className: "av-svg" }))
-  let side = 0
-  svg = svg.replace(/<g class="de-av-eye">/g, () => `<g class="de-av-eye de-av-e--${side++ ? "r" : "l"}">`)
-  const R = pad(dt)
-  if (R) {
-    // The socket ring moves under the lids, inside a clip grown to hold it (av-sk:
-    // the lids' travel grows with it in css()), so a lid covers the ring too.
-    svg = svg.replace(
-      /<g class="de-av-eye (de-av-e--[lr])">(<ellipse rx="(\d+)" ry="(\d+)" class="de-av-k600"\/>)<clipPath id="([^"]+)"><ellipse rx="\d+" ry="\d+"\/><\/clipPath><g clip-path="url\(#\5\)">/g,
-      `<g class="de-av-eye $1 av-sk"><clipPath id="$5"><ellipse rx="$3" ry="$4"/></clipPath><g clip-path="url(#$5)">$2`,
-    )
-    svg = svg
-      .split(`y="${-EYE_RY - 300}" width`).join(`y="${-EYE_RY - R - 300}" width`)
-      .split(`y="${-EYE_RY - 11}" width`).join(`y="${-EYE_RY - R - 11}" width`)
-      .split(`y="${EYE_RY}" width`).join(`y="${EYE_RY + R}" width`)
-  }
-  if (!R) {
-    // With no socket ring the white fills the eye's clip, which the lids share: where two shapes
-    // meet one anti-aliased edge, the white leaked around a closed lid as a grey ring. It sits
-    // one device pixel (at 2x) inside the clip, so a lid covers its edge.
-    const inset = clamp(0.5 / (dt.eyeScale * placed(form).spec.scale * (size / avatarView(form).size)), 0.8, 3)
-    svg = svg.split(`<ellipse rx="${EYE_RX}" ry="${EYE_RY}" fill=`).join(`<ellipse rx="${n1(EYE_RX - inset)}" ry="${n1(EYE_RY - inset)}" fill=`)
-  }
-  if (size >= 80) {
-    // Both lids in the coat's tone around the eye, each with fur: the socket ring's k600 where
-    // the coat has one; in the hero's and the giant's finer coat the app's own lid tone (k500),
-    // since k600 read there as a darker plate set into the fur.
-    const LIDTONE = dt.socket ? "k600" : dt.lid
-    const top = lidFur(form, dt, "top")
-    const bottom = lidFur(form, dt, "bottom")
-    svg = svg
-      .replace(/(<g class="de-av-lid de-av-lid--[lr]"><rect [^>]*?)class="de-av-k\d+"\/>/g, `$1class="de-av-${LIDTONE}"/>${top}`)
-      .replace(/(<g class="de-av-lid de-av-lid--b"><rect [^>]*?)class="de-av-k\d+"\/>/g, `$1class="de-av-${LIDTONE}"/>${bottom}`)
-  }
-  svg = svg.replace("<svg ", `<svg style="--av-stroke:${n1(strokeUnits(form, size, dt))}" `)
-  // The page's wider, deeper shut-eye strokes, from 64px. Smaller, the eyes sit
-  // so close that wide arcs join into one line: the app's narrower ones stay.
-  if (size < 64) return svg
-  return svg.split('d="M-30 4Q0 30 30 4"').join('d="M-40 2Q0 42 40 2"').split('d="M-30 0H30"').join('d="M-38 0H38"')
+  svg = svg
+    .replace(/(<g class="de-av-hover"[^>]*>)/, '$1<g class="av-coat">')
+    .replace(/(<g transform="translate\([^)]+\) rotate\([^)]+\) scale\([^)]+\)">)/, "</g>$1")
+  return svg
 }
 
+// ─── paws: grown with v3's silky needle + hairline engine ───
 const pawCache = new Map()
-/**
- * Two paws: coat tufts on a ledge `ledge` (a fraction of the box from its
- * top), centered 0.03 under it, 0.25 left and right of the eyes' midpoint,
- * each 0.29 wide and 0.19 tall. Grown by the app's coat routine with the
- * avatar's own density, so they share its strands, light and tones.
- */
+const into = (b, k, p) => {
+  let h = b.get(k)
+  if (!h) b.set(k, (h = new Hair()))
+  h.push(p)
+}
+const bucketSorted = (b) =>
+  [...b.entries()]
+    .filter(([, h]) => h.d)
+    .sort((x, y) => x[0] - y[0])
+    .map(([k, h]) => ({ tone: LADDER[k % 16], d: h.d }))
+
 export function paws(form, size, ledge) {
   const dt = coatFor(form, size)
   const key = [form, dt.key, ledge].join(":")
@@ -252,30 +193,104 @@ export function paws(form, size, ledge) {
     const g = geometry(form)
     const u = view.size
     const mx = view.x + g.eyes.x * u
-    const y = view.y + (ledge + 0.03) * u
+    const y0 = view.y + (ledge + 0.03) * u
     const rx = 0.145 * u
     const ry = 0.095 * u
-    const pl = V(mx - 0.25 * u, y)
-    const pr = V(mx + 0.25 * u, y)
+    const pl = V(mx - 0.25 * u, y0)
+    const pr = V(mx + 0.25 * u, y0)
     const sdf = (p) => smin(sdEllipse(p, pl, rx, ry), sdEllipse(p, pr, rx, ry), 8)
-    const box = { x0: pl.x - rx - 40, y0: y - ry - 60, x1: pr.x + rx + 40, y1: y + ry + 40 }
-    // Strands flow up and out from under the edge, lit from above: fingers of fur over the card.
-    const fur = coat({
-      sdf, box, seed: 31, spacing: dt.spacing * 0.9, len: dt.len * 0.62, width: dt.width * 0.9, reach: 60, origin: V(mx, y + 140),
-      bands: Math.min(dt.bands, 10), tips: dt.tips, fly: dt.fly * 0.5, inner: 1, tones: dt.tones,
-      lenScale: () => 1, skip: () => false, shade: (p) => 1 - 0.18 * clamp((p.y - (y - 10)) / 60),
-    })
-    inner = `<path class="de-av-${dt.under}" d="${smoothPath(contourLoops(sdf, box, dt.cell, dt.inset))}"/>` + fur.map((s) => `<path class="de-av-${s.tone}" d="${s.d}"/>`).join("")
+    const box = { x0: pl.x - rx - 40, y0: y0 - ry - 52, x1: pr.x + rx + 40, y1: y0 + ry + 40 }
+    const zero = V(0, 0)
+    const normal = (p) => norm(V(sdf(V(p.x + 2, p.y)) - sdf(V(p.x - 2, p.y)), sdf(V(p.x, p.y + 2)) - sdf(V(p.x, p.y - 2))))
+    const flow = (p) => norm(add(mul(norm(sub(p, V(p.x < mx ? pl.x : pr.x, y0 + 88))), 0.72), mul(normal(p), 0.28)))
+    const lightAt = (p, dir, e, jit) => {
+      const N = normal(p)
+      const L = hairLight(dir.x, dir.y, N.x, N.y, e)
+      const away = Math.max(0, N.x * 0.58 + N.y * 0.81)
+      const topBias = 1 - 0.18 * clamp((p.y - (y0 - 14)) / 72, 0, 1)
+      const v = (0.18 + 0.54 * L.diff + 0.26 * L.s1 + 0.12 * L.s2) * topBias * (0.86 + 0.14 * e) * (1 - 0.3 * smoothstep(0.5, 0.96, e) * away)
+      return { v: clamp(lerp(0.5, v + jit, dt.range), 0, 1), away }
+    }
+    const growPaw = (p, d, L, curl) => {
+      const tip = add(p, mul(d, L))
+      const c = add(add(p, mul(d, L * 0.5)), mul(perp(d), curl * L * 0.32))
+      return { c, t: tip }
+    }
+    const under = smoothPath(
+      contourLoops(sdf, box, dt.cell, Math.max(dt.inset * 0.55, -10)).map((lp) => simplifyLoop(lp, dt.rdp, 3)),
+      (v) => Math.round(v).toString(),
+    )
+    const back = new Map()
+    const prim = new Map()
+    const guards = new Map()
+    const wisps = new Map()
+    const rnd = mulberry32(31)
+    if (dt.fuzz.length) {
+      const [sp, fl] = dt.fuzz
+      for (let y = box.y0; y <= box.y1; y += sp * 0.866)
+        for (let x = box.x0; x <= box.x1; x += sp) {
+          const p = V(x + (rnd() - 0.5) * sp * 0.9, y + (rnd() - 0.5) * sp * 0.9)
+          const d0 = sdf(p)
+          if (d0 > -3) continue
+          const e = smoothstep(-58, -2, d0)
+          const d = rot(flow(p), (rnd() - 0.5) * 0.38)
+          const sh = lightAt(p, d, e, (rnd() - 0.5) * 0.1)
+          const st = growPaw(p, d, fl * 0.64 * (0.65 + 0.35 * e) * (0.75 + 0.5 * rnd()), (rnd() - 0.5) * 0.24)
+          into(back, clamp(Math.round((sh.v - 0.1) * 8), Math.max(dt.lo, 1), 3), hairline(p, st.c, st.t, zero))
+        }
+    }
+    const [sp, pln, pw, bands] = dt.prim
+    const pSp = sp * 0.88
+    const pLen = pln * 0.66
+    const pW = pw * 0.86
+    for (let y = box.y0, row = 0; y <= box.y1; y += pSp * 0.866, row++)
+      for (let x = box.x0 + (row & 1) * pSp * 0.5; x <= box.x1; x += pSp) {
+        const p = V(x + (rnd() - 0.5) * pSp * 0.9, y + (rnd() - 0.5) * pSp * 0.9)
+        const d0 = sdf(p)
+        if (d0 > -2) continue
+        const e = smoothstep(-58, -2, d0)
+        const d = rot(flow(p), (rnd() - 0.5) * 0.34)
+        const L = pLen * (0.56 + 0.44 * e) * (0.74 + 0.52 * rnd())
+        const W = pW * (0.76 + 0.48 * rnd())
+        const curl = (rnd() - 0.5) * 0.24
+        const sh = lightAt(p, d, e, (rnd() - 0.5) * dt.noise * 2)
+        const st = growPaw(p, d, L, curl)
+        const band = Math.min(bands - 1, Math.floor(clamp((p.y - box.y0) / (box.y1 - box.y0), 0, 0.999) * bands))
+        const ti = clamp(Math.round(sh.v * 8), dt.lo, Math.min(dt.hi, sh.away > 0.34 && e > 0.8 ? 3 : 6))
+        into(prim, band * 16 + ti, needle(p, st.c, st.t, W, zero))
+      }
+    const [gsp, gln, gw, gop] = dt.guard
+    const gSp = gsp * 0.9
+    for (let y = box.y0; y <= box.y1; y += gSp * 0.866)
+      for (let x = box.x0; x <= box.x1; x += gSp) {
+        const p = V(x + (rnd() - 0.5) * gSp * 0.92, y + (rnd() - 0.5) * gSp * 0.92)
+        const d0 = sdf(p)
+        if (d0 > -2) continue
+        const e = smoothstep(-58, -2, d0)
+        const d = rot(flow(p), (rnd() - 0.5) * 0.32)
+        const L = gln * 0.64 * (0.56 + 0.44 * e) * (0.76 + 0.48 * rnd())
+        const sh = lightAt(p, d, e, (rnd() - 0.5) * dt.noise * 2)
+        const r0 = add(p, mul(d, L * 0.16))
+        const st = growPaw(r0, d, L * 0.84, (rnd() - 0.5) * 0.26)
+        const gi = clamp(Math.round((sh.v + 0.06) * 8), Math.max(dt.lo, 2), Math.min(6, dt.hi))
+        into(guards, gi, hairline(r0, st.c, st.t, zero))
+        if (dt.wisp.length && e > 0.66 && sh.away < 0.35 && rnd() < dt.wisp[0] * 0.55) {
+          const st2 = growPaw(add(p, mul(d, L * 0.2)), rot(d, (rnd() - 0.5) * 0.24), L * 0.92, (rnd() - 0.5) * 0.32)
+          into(wisps, Math.min(6, gi + 1), hairline(r0, st2.c, st2.t, zero))
+        }
+      }
+    const layers = [
+      ...(dt.fuzz.length ? [{ width: dt.fuzz[2], opacity: dt.fuzz[3], paths: bucketSorted(back) }] : []),
+      ...bucketSorted(prim),
+      ...(guards.size ? [{ width: gw, opacity: gop, paths: bucketSorted(guards) }] : []),
+      ...(dt.wisp.length && wisps.size ? [{ width: dt.wisp[1], opacity: dt.wisp[3], paths: bucketSorted(wisps) }] : []),
+    ]
+    inner = `<path class="de-av-k600" d="${under}"/>` + layerMarkup(layers, (tone) => `class="de-av-${tone}"`, (tone) => `class="de-av-t-${tone}"`)
     pawCache.set(key, inner)
   }
   return `<svg class="av-paws-svg" viewBox="${n1(view.x)} ${n1(view.y)} ${n1(view.size)} ${n1(view.size)}" width="${size}" height="${size}" aria-hidden="true">${inner}</svg>`
 }
 
-/**
- * A mark beside the head, on the side away from the tip, in the coat's light
- * tones: sparks (happy), shock lines (oops), two drawn z's (sleep). In px of
- * the avatar's box; it keeps its place and size with motion off.
- */
 export function mark(kind, form, size) {
   const g = geometry(form)
   const s = size
@@ -302,12 +317,6 @@ export function mark(kind, form, size) {
   return `<svg class="av-mark av-mark--${kind}" width="${s}" height="${s}" viewBox="0 0 ${s} ${s}" fill="none" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`
 }
 
-/**
- * The product's avatar cursor for a built demo, 32px, live: it paints with the
- * tone properties (it follows the accent) and can take data-emotion="press".
- * `translate` puts its hot spot (the tip, or the tail's end) on the point the
- * element's top-left corner is placed at.
- */
 export function cursor(form = "point") {
   const view = G.cursorView(form)
   const hot = G.avatarHotSpot(form, 32, view)
@@ -316,8 +325,6 @@ export function cursor(form = "point") {
 }
 
 // ─── color ───
-// The product's accents and the page roles each sets (ring, fill, text in dark),
-// so a page role's hex finds the accent whose ramp the coat is painted in.
 const ROLES = { "#4a5df9": "#798cff #90a3ff", "#ff4d3d": "#fd6251 #e12b20 #ff8271", "#ff8a1f": "#fe8c2a", "#f5b700": "", "#1fb86a": "#2abe6f", "#12a5b8": "#32b6c9", "#8b5cf6": "#a081fd #8656f0 #ae98fd", "#f0489b": "#fe55a7 #d72d86 #fd7bb4" }
 export function accentBase(hex) {
   const h = String(hex).trim().toLowerCase()
@@ -326,64 +333,33 @@ export function accentBase(hex) {
   for (const [base, roles] of Object.entries(ROLES)) if (h === base || roles.split(" ").includes(h)) return base
   return /^#[0-9a-f]{6}$/.test(h) ? h : "#4a5df9"
 }
-/** The eleven tone properties for an accent, as [name, value] pairs. */
 export const tones = (hex) => {
   const ramp = accentRamp(accentBase(hex))
   return AVATAR_TONES.map((t) => [`--de-av-${t}`, ramp[t]])
 }
 export { ACCENT_COLORS }
 
-// ─── the stylesheet ───
-/** The app's rig and moves, plus what the page adds. Injected once by index.js. */
+// ─── stylesheet ───
 export function css() {
-  const ramp = accentRamp("#4a5df9")
-  const shut = ["press", "happy", "sleep"].map((e) => `.de-avatar[data-emotion="${e}"]`).join(",")
-  const wink = `.de-avatar[data-emotion="wink"] .de-av-e--r`
-  const hide = "visibility:hidden;transition:visibility 0s 110ms"
-  const travel = 2 * (EYE_RY + RING)
+  const wink = `.de-avatar[data-emotion="wink"] .de-av-side-r`
   return (
     avatarCss() +
-    ["k50", "k200", "k300"].map((t) => `.de-av-${t}{fill:var(--de-av-${t},${ramp[t]})}.de-av-t-${t}{stroke:var(--de-av-${t},${ramp[t]})}`).join("") +
-    // An eye whose ring sits under its lids (av-sk): the lids travel the ring's height too.
-    `.av-sk .de-av-lid--l{transform:rotate(var(--av-tilt)) translateY(calc(var(--av-lt)*${travel}px))}` +
-    `.av-sk .de-av-lid--r{transform:rotate(calc(var(--av-tilt)*-1)) translateY(calc(var(--av-lt)*${travel}px))}` +
-    `.av-sk .de-av-lid--b{transform:translateY(calc(var(--av-lb)*-${travel}px))}` +
-    // Lid fur sits between the lid's two rects: the edge band hides by ~.
-    `:is(${shut}) .de-av-lid>rect~rect{${hide}}` +
-    // The wink's shut eye is happy's: the lid's fur and the arc; the white, the pupil, the ring and the band leave.
-    `${wink} .de-av-lid--r{transform:translateY(${LID_TRAVEL}px)}${wink}.av-sk .de-av-lid--r{transform:translateY(${travel}px)}${wink} .de-av-arc{opacity:.85;transform:scaleY(-1)}` +
-    `${wink} :is([clip-path]>ellipse,.de-av-pupil,.de-av-lid>rect~rect){${hide}}${wink}>ellipse{opacity:0}` +
-    `.av-svg :is(.de-av-arc,.de-av-flat){stroke-width:var(--av-stroke)}` +
-    // Eyes the rig grows past 1.1 would sit under the rim tufts drawn for their rest size: the tufts step aside.
-    `.av-svg .de-av-body>g~path{transition:opacity 150ms linear}.av-svg:is([data-emotion="greet"],[data-emotion="oops"],[data-wide]) .de-av-body>g~path{opacity:0}` +
+    // Wink closes the right eye into happy's tapered crease with full lid fur; left eye stays open.
+    `${wink} .de-av-arc-happy{opacity:1;transition:opacity 70ms 8ms ease-out}` +
+    `${wink} :is(.de-av-lid--r,.de-av-lid--b,.de-av-smile)>path:not([class]){opacity:0;transition:opacity 90ms 110ms}` +
+    `${wink} :is(.de-av-sclera,.de-av-lid-edge){visibility:hidden;transition:visibility 0s 110ms}` +
+    `${wink} .de-av-pupil{visibility:hidden;transition:transform 140ms cubic-bezier(.22,1,.36,1),visibility 0s 110ms}` +
+    `${wink} .de-av-eye>ellipse{opacity:0;transition:opacity 110ms linear}` +
+    `${wink} .de-av-cheek{transform:translateY(calc(var(--av-lb-e)*var(--av-lkb,1)*-42px)) scale(calc(1 + var(--av-lb-e)*var(--av-lkb,1)*.18))}` +
+    `.av-svg.av-wink .de-av-side-r :is(.de-av-arc-happy,.de-av-sclera,.de-av-pupil,.de-av-lid-edge,.de-av-eye>ellipse){transition:none}` +
+    // runtime.js plays body moves, blinks and working loops; v3's silky 4-zone hair sway,
+    // gentle float (on floating hugs) and reactive .de-av-fx follow-through stay alive while on screen.
+    `.av-svg :is(.de-av-body,.de-av-pupil,.de-av-blink,.de-av-blink-b,.de-av-glint,.de-av-cheek){animation:none!important}` +
+    `.av-svg[data-av-live] .de-av-fur{animation:de-av-hair 4.8s cubic-bezier(.37,0,.63,1) calc(var(--av-lag) - 4.8s) infinite}` +
+    `.av-svg[data-av-float] .de-av-hover{animation:de-av-float 9.6s cubic-bezier(.37,0,.63,1) infinite}` +
     `.av-svg .de-av-eye{transition-duration:var(--av-es-ms,150ms)}` +
-    // Moves are played by index.js, once each: the app's own loops and keyframes stay off.
-    `.av-svg :is(.de-av-body,.de-av-pupil,.de-av-blink){animation:none!important}` +
     `.av-svg .de-av-lid{transition-duration:var(--av-lid-ms,110ms);transition-timing-function:var(--av-lid-ease,cubic-bezier(.32,.72,0,1))}` +
-    // A shut stroke leaves the moment its eye opens (the white is back at once, so a fading stroke
-    // would cross it); it fades in only as a lid lands on a shut face.
-    `.av-svg :is(.de-av-arc,.de-av-flat){transition:none}` +
-    `.av-svg:is(${["press", "happy", "sleep"].map((e) => `[data-emotion="${e}"]`).join(",")}) :is(.de-av-arc,.de-av-flat),.av-svg[data-emotion="wink"] .de-av-e--r .de-av-arc{transition:opacity 110ms linear}` +
-    // A blink (runtime.js, blink()): the ring leaves at once; when the lids meet (av-shut) the eye
-    // is the press's shut frame: the white, the pupil and the band leave at once, and the flat
-    // stroke shows on the line where the top lid's band landed (it follows the top lid's tilt).
-    // --av-sb is that line, held while the lids start back to the mood's own.
-    `.av-svg .de-av-eye{--av-h:${EYE_RY}px}.av-svg .av-sk{--av-h:${EYE_RY + RING}px}` +
-    `.av-svg.av-blink .de-av-eye>ellipse{opacity:0;transition:none}` +
-    `.av-svg.av-shut :is([clip-path]>ellipse,.de-av-pupil,.de-av-lid>rect~rect){visibility:hidden}` +
-    `.av-svg.av-shut .de-av-flat{opacity:.85}` +
-    // Opening, the stroke holds 1ms and leaves. The open's first frame (its time 0) still shows the
-    // lids at their meeting line, and without the hold that frame is a bare seam between the stroke
-    // and the white; any later frame has the lids moving and no stroke.
-    `.av-svg.av-blink:not(.av-shut) .de-av-flat{transition:opacity 0s 1ms,transform 0s 1ms}` +
-    `.av-svg.av-shut .de-av-e--l .de-av-flat{transform:rotate(var(--av-tilt)) translateY(calc((1 - 2 * var(--av-sb, var(--av-lb))) * var(--av-h) - 5.5px))}` +
-    `.av-svg.av-shut .de-av-e--r .de-av-flat{transform:rotate(calc(var(--av-tilt) * -1)) translateY(calc((1 - 2 * var(--av-sb, var(--av-lb))) * var(--av-h) - 5.5px))}` +
-    // The wink's eye swaps whole when its lids meet (runtime.js, winkShut()): no fade, no delay.
-    `.av-svg.av-wink .de-av-e--r :is(.de-av-arc,[clip-path]>ellipse,.de-av-pupil,.de-av-lid>rect~rect){transition:none}` +
-    // The wink move opens that eye from the meeting line (wink0): the arc and the hidden band hold
-    // for the open's first frame, as the blink's stroke does.
-    `.av-svg[data-emotion="wink0"] .de-av-e--r :is(.de-av-arc,.de-av-lid>rect~rect){transition:opacity 0s 1ms,visibility 0s 1ms}` +
-    `.av-svg .de-av-pupil{transition-duration:var(--av-eye-ms,150ms);transition-timing-function:var(--av-eye-ease,cubic-bezier(.22,1,.36,1))}` +
+    `.av-svg :is(.de-av-pupil,.de-av-glint){transition-duration:var(--av-eye-ms,140ms);transition-timing-function:var(--av-eye-ease,cubic-bezier(.22,1,.36,1))}` +
     // The host and its layers.
     `.avatar[data-avatar]{pointer-events:none;-webkit-tap-highlight-color:transparent}` +
     `.av-inline{display:inline-block;position:relative;vertical-align:middle;flex:none}` +
@@ -393,13 +369,11 @@ export function css() {
     `.av-lean{transition:transform 250ms cubic-bezier(.23,1,.32,1)}` +
     `.av-pose{transition:transform 250ms cubic-bezier(.34,1.2,.64,1) 60ms}` +
     `.av-svg,.av-paws-svg,.av-mark{position:absolute;left:0;top:0;display:block;overflow:visible}` +
-    `.av-svg .de-av-body>path:first-child{pointer-events:auto;cursor:default}` +
-    `.av-still .av-svg .de-av-body>path:first-child{pointer-events:none}` +
-    // Before its entrance a host cannot be seen, so it takes no pointer either (Avatar rule 1:
-    // an unseen move would end another avatar's move).
-    `.avatar[data-pending] .av-svg .de-av-body>path:first-child{pointer-events:none}` +
+    `.av-svg .av-coat>path:first-child{pointer-events:auto;cursor:default}` +
+    `.av-still .av-svg .av-coat>path:first-child,.avatar[data-pending] .av-svg .av-coat>path:first-child{pointer-events:none}` +
     `.av-mark{pointer-events:none;opacity:0;transform:translateY(4%);transition:opacity 150ms linear,transform 250ms cubic-bezier(.23,1,.32,1)}` +
     `[data-face="happy"] .av-mark--sparks,[data-face="oops"] .av-mark--shock,[data-face="sleep"]:not([data-woke]) .av-mark--zz{opacity:1;transform:none}` +
+    `.av-rm *{transition:none!important;animation:none!important}` +
     `@media (prefers-reduced-motion:reduce){.avatar[data-avatar] *{transition:none!important;animation:none!important}}`
   )
 }

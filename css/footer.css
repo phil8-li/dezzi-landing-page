@@ -44,7 +44,7 @@
   filter: drop-shadow(0 24px 44px rgb(0 0 0 / 0.48));
 }
 
-.footer-giant .de-av-body > path {
+.footer-giant .av-coat > path:first-child {
   pointer-events: visiblePainted;
 }
 

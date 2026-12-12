@@ -168,8 +168,13 @@ export function setup(root, runtime) {
   let ceiling = 0 // the highest the frame's top may go at rest (keeps room for the tag + parallax)
   let driftX = 0 // horizontal scroll offset on wide screens so the giant slides diagonally over .footer-band
 
-  // The coat's drawn bounds: the strands' own paths, not the eyes' clipped lids.
+  // The coat's drawn bounds: the coat group only, not the eyes' clipped lids.
   function coat() {
+    const group = giant.el.querySelector(".av-coat")
+    if (group) {
+      const q = group.getBoundingClientRect()
+      if (q.width) return { l: q.left, t: q.top, r: q.right, b: q.bottom }
+    }
     let [l, t, r, b] = [Infinity, Infinity, -Infinity, -Infinity]
     for (const path of giant.el.querySelectorAll(".de-av-body > path")) {
       const q = path.getBoundingClientRect()
