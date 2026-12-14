@@ -368,12 +368,20 @@ export function css() {
     `.av-win{overflow:hidden}` +
     `.av-lean{transition:transform 250ms cubic-bezier(.23,1,.32,1)}` +
     `.av-pose{transition:transform 250ms cubic-bezier(.34,1.2,.64,1) 60ms}` +
+    // On the giant footer avatar (rise), mood changes stay grounded in the body and read through eyes + 4-zone hair.
+    `[data-hug="rise"] .av-pose{transition:transform 280ms cubic-bezier(.23,1,.32,1) 40ms}` +
+    `.av-svg[data-emotion="wink"] .de-av-fur-a .de-av-fx{transform:rotate(calc(var(--av-sd)*1.8deg));transition:transform 360ms cubic-bezier(.34,1.4,.64,1) 20ms}` +
+    `.av-svg[data-emotion="wink"] .de-av-fur-c .de-av-fx{transform:rotate(calc(var(--av-sd)*-2.2deg));transition:transform 320ms cubic-bezier(.34,1.4,.64,1) 30ms}` +
+    `.av-svg[data-emotion="wink"] .de-av-fur-b .de-av-fx{transform:rotate(calc(var(--av-sd)*1.2deg));transition:transform 420ms cubic-bezier(.22,1,.36,1) 50ms}` +
+    `[data-hug="rise"] .av-svg[data-emotion="happy"] .de-av-fx{animation:de-av-fluff 540ms cubic-bezier(.22,1,.36,1) calc(var(--av-lag)*.25)}` +
+    `[data-hug="rise"] .av-svg[data-emotion="think"] .de-av-fur-d .de-av-fx{transform:rotate(calc(var(--av-sd)*1.2deg));transition:transform 520ms cubic-bezier(.22,1,.36,1) 90ms}` +
+    `[data-hug="rise"] .av-svg[data-emotion="oops"] .de-av-fx{transform:rotate(calc(var(--av-sd)*-1.4deg)) scale(1.01);animation:de-av-startle 500ms cubic-bezier(.22,1,.36,1) calc(var(--av-lag)*.12)}` +
     `.av-svg,.av-paws-svg,.av-mark{position:absolute;left:0;top:0;display:block;overflow:visible}` +
     `.av-svg .av-coat>path:first-child{pointer-events:auto;cursor:default}` +
     `.av-still .av-svg .av-coat>path:first-child,.avatar[data-pending] .av-svg .av-coat>path:first-child{pointer-events:none}` +
     `.av-mark{pointer-events:none;opacity:0;transform:translateY(4%);transition:opacity 150ms linear,transform 250ms cubic-bezier(.23,1,.32,1)}` +
     `[data-face="happy"] .av-mark--sparks,[data-face="oops"] .av-mark--shock,[data-face="sleep"]:not([data-woke]) .av-mark--zz{opacity:1;transform:none}` +
-    `.av-rm *{transition:none!important;animation:none!important}` +
+    `.av-rm *{transition:none!important;animation:none!important}.av-rm .de-av-fx{transform:none!important}` +
     `@media (prefers-reduced-motion:reduce){.avatar[data-avatar] *{transition:none!important;animation:none!important}}`
   )
 }
