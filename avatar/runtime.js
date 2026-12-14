@@ -41,8 +41,16 @@ const SPRING = "cubic-bezier(.34,1.2,.64,1)"
 const IN_OUT = "cubic-bezier(.77,0,.175,1)"
 // Per-keyframe curves on a linear run: the hop peaks at 35%, lands at 70%; the shake grows by 12%.
 const HOP = (k = 1) => [{ transform: "none", easing: EASE_OUT }, { offset: 0.35, transform: `translateY(${-7 * k}%) scale(${1 - 0.03 * k},${1 + 0.05 * k})`, easing: "cubic-bezier(.55,0,1,.45)" }, { offset: 0.7, transform: `scale(${1 + 0.04 * k},${1 - 0.05 * k})`, easing: SPRING }, { transform: "none" }]
-const SHAKE = [{ transform: "none", easing: EASE_OUT }, { offset: 0.12, transform: "scale(1.06)", easing: "ease-in-out" }, { offset: 0.4, transform: "translateX(-3%)", easing: "ease-in-out" }, { offset: 0.7, transform: "translateX(3%)", easing: EASE_OUT }, { transform: "none" }]
+const SHAKE = (k = 1) => [{ transform: "none", easing: EASE_OUT }, { offset: 0.12, transform: `scale(${1 + 0.06 * k})`, easing: "ease-in-out" }, { offset: 0.4, transform: `translateX(${-3 * k}%)`, easing: "ease-in-out" }, { offset: 0.7, transform: `translateX(${3 * k}%)`, easing: EASE_OUT }, { transform: "none" }]
 const SQUASH = [{ transform: "none" }, { offset: 0.4, transform: "scale(1.04,.96)" }, { transform: "none" }]
+// On the giant footer avatar (rise), damp body pose travel so mood changes stay grounded in eyes and hair.
+const dampPose = (body) =>
+  body.replace(/(translate[XY]|rotate|scale)\(([^)]*)\)/g, (_, fn, args) => {
+    const nums = args.split(",").map((v) => parseFloat(v))
+    if (fn === "rotate") return `rotate(${(nums[0] * 0.15).toFixed(2)}deg)`
+    if (fn === "scale") return `scale(${nums.map((n) => (1 + (n - 1) * 0.12).toFixed(3)).join(",")})`
+    return `${fn}(${(nums[0] * 0.06).toFixed(2)}%)`
+  })
 
 const coatBoxes = new Map() // form:size -> the strands' box in fractions of the drawing
 const handles = new Map() // name -> handle
@@ -377,7 +385,8 @@ function createHandle(el) {
   function applyPose(mood) {
     posed = mood
     if (!parts.pose) return
-    const body = MOODS[mood]?.body || ""
+    const raw = MOODS[mood]?.body || ""
+    const body = hug === "rise" ? dampPose(raw) : raw
     const pose = mirrored(mood) ? body.replace(/rotate\((-?[\d.]+)deg\)/, (_, d) => `rotate(${-d}deg)`) : body
     if (parts.pose.style.transform !== pose) parts.pose.style.transform = pose
   }
@@ -479,7 +488,8 @@ function createHandle(el) {
     }
     stopLoops()
     if (arrived && h.mood === "sleep" && live) {
-      const a = anim(parts.move, [{ transform: "none" }, { transform: "scale(1.025,.975)" }, { transform: "none" }], { duration: 4000, iterations: 2, easing: "ease-in-out" })
+      const b = hug === "rise" ? "scale(1.008,.992)" : "scale(1.025,.975)"
+      const a = anim(parts.move, [{ transform: "none" }, { transform: b }, { transform: "none" }], { duration: 4000, iterations: 2, easing: "ease-in-out" })
       if (a) h.loops = [a]
     }
   }
@@ -612,7 +622,7 @@ function createHandle(el) {
       r.onEnd(() => loops())
       finish(r, 300)
     },
-    happy: (r) => (r.anim(parts.move, HOP(), { duration: 600, easing: "linear" }), finish(r, 600)),
+    happy: (r) => (r.anim(parts.move, HOP(hug === "rise" ? 0.2 : 1), { duration: 600, easing: "linear" }), finish(r, 600)),
     // The right eye opens from its wink and winks again (300ms). It opens from the lids' meeting
     // line, and shuts by the blink's rule (winkShut): no grey arc over the white, no empty socket.
     wink: (r) => {
@@ -635,7 +645,7 @@ function createHandle(el) {
       r.onEnd(() => (delete el.dataset.woke, face(h.mood), rig(null)))
       if (!h.over) r.at(1200, () => closeEyes(r))
     },
-    oops: (r) => (r.anim(parts.move, SHAKE, { duration: 500, easing: "linear" }), finish(r, 500)),
+    oops: (r) => (r.anim(parts.move, SHAKE(hug === "rise" ? 0.2 : 1), { duration: 500, easing: "linear" }), finish(r, 500)),
   }
   function closeEyes(r) {
     rig({ "--av-lid-ms": "400ms" })
@@ -719,7 +729,7 @@ function createHandle(el) {
       r.at(wait, () => {
         face("happy")
         if (rm) applyPose("happy")
-        r.anim(parts.move, HOP(), { duration: 600, easing: "linear" })
+        r.anim(parts.move, HOP(hug === "rise" ? 0.2 : 1), { duration: 600, easing: "linear" })
       })
       r.onEnd(() => (face(h.mood), applyPose(h.mood)))
       finish(r, wait + 900)
@@ -738,12 +748,17 @@ function createHandle(el) {
       h.mood = mood
       if (el.dataset.mood !== mood) el.dataset.mood = mood
       const mk = MOODS[mood].mark
-      // A new form, a mark not drawn yet, or a peek whose ledge sinks for this mood's eyes: grown again.
-      if (formOf(mood, el.dataset.form) !== h.form || (mk && !el.querySelector(".av-mark--" + mk)) || (hug === "peek" && peekLedge(mood) !== ledge)) {
+      // A new form, or a peek whose ledge sinks for this mood's eyes: grown again.
+      if (formOf(mood, el.dataset.form) !== h.form || (hug === "peek" && peekLedge(mood) !== ledge)) {
         h.rebuild()
         // The new coat is in place: sleep's two breaths start now, as on the other path.
         if (was !== mood) loops(true)
         return h
+      }
+      // Mount a missing mark in place instead of regrowing the coat, so eye, pose and hair transitions stay smooth.
+      if (mk && !el.querySelector(".av-mark--" + mk) && parts.move) {
+        parts.move.insertAdjacentHTML("beforeend", mark(mk, h.form, s))
+        if (!reduced()) getComputedStyle(parts.move.lastElementChild).opacity
       }
       // Into the wink, the right eye shuts by the blink's rule; with motion off it swaps at once.
       if (mood === "wink" && was !== "wink" && !reduced() && visible.has(h)) winkIn()
@@ -760,8 +775,8 @@ function createHandle(el) {
       startMove((r) => {
         face(mood)
         applyPose(mood)
-        if (mood === "happy") r.anim(parts.move, HOP(), { duration: 600, easing: "linear" })
-        if (mood === "oops") r.anim(parts.move, SHAKE, { duration: 500, easing: "linear" })
+        if (mood === "happy") r.anim(parts.move, HOP(hug === "rise" ? 0.2 : 1), { duration: 600, easing: "linear" })
+        if (mood === "oops") r.anim(parts.move, SHAKE(hug === "rise" ? 0.2 : 1), { duration: 500, easing: "linear" })
         if (mood === "greet") (blink(r, 300), blink(r, 600))
         r.onEnd(() => (face(h.mood), applyPose(h.mood), rig(null)))
         finish(r, ms ?? { happy: 900, oops: 1600, greet: 1600 }[mood] ?? 600)

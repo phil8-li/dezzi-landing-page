@@ -248,7 +248,7 @@ export function setup(root, runtime) {
     sel.style.transform = `translate(${left.toFixed(1)}px, ${top.toFixed(1)}px)`
   }
 
-  // After a regrow or a mood's pose (250ms), the frame eases to the new bounds.
+  // After a size regrow, the frame eases to the new coat bounds.
   let easing = 0
   function settle() {
     sel.classList.add("is-easing")
@@ -333,14 +333,12 @@ export function setup(root, runtime) {
     if (giant) giant.resize(px), measure()
   })
 
-  // Mood: the eyes change first, the pose follows (the kit's own timing).
+  // Mood: eyes and hair carry the switch; the giant and its selection frame stay anchored.
   form.addEventListener("change", (event) => {
     const input = event.target
     if (input.name !== "mood" || !giant) return
     $(".tweak-label output", input.closest(".tweak-field")).value = MOODS[input.value]
     giant.set(input.value)
-    giant.show(shown) // a mood with a mark grows the coat again, at data-show
-    settle()
   })
 
   // What the visitor set before the giant was grown comes first.
