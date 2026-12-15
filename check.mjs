@@ -894,7 +894,17 @@ window.__siteCheck = (() => {
     if ((light && dark) || query) return ["light", "dark"]
     return [dark && !light ? "dark" : "light"]
   }
-  return { contrast, targets, overflow, scrollThrough, images, focusInfo, runningMotion, schemes, settle }
+  function footerClearance() {
+    if (innerWidth <= 1120) return []
+    const actions = document.querySelector(".footer-actions")
+    const sel = document.querySelector("[data-sel]")
+    if (!actions || !sel) return []
+    const a = actions.getBoundingClientRect()
+    const s = sel.getBoundingClientRect()
+    if (!a.width || !s.width) return []
+    return s.left > a.right ? [] : ["[data-sel] left " + Math.round(s.left) + "px <= .footer-actions right " + Math.round(a.right) + "px"]
+  }
+  return { contrast, targets, overflow, scrollThrough, images, focusInfo, runningMotion, schemes, settle, footerClearance }
 })()
 `
 
@@ -984,6 +994,9 @@ async function browserChecks(url) {
         await page.evaluate(() => window.__siteCheck.scrollThrough())
         await page.waitForLoadState("networkidle", { timeout: 5000 }).catch(() => {})
         const imageResult = await page.evaluate(() => window.__siteCheck.images())
+        await page.waitForSelector("[data-sel].is-on", { timeout: 3000 }).catch(() => {})
+        await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))))
+        const footerGap = await page.evaluate(() => window.__siteCheck.footerClearance())
         // Two frames first: a page that maps scroll to style in rAF needs one to
         // catch up with the jump, and settle() alone would measure before it.
         await page.evaluate(async () => {
@@ -996,6 +1009,7 @@ async function browserChecks(url) {
           const over = await page.evaluate(() => window.__siteCheck.overflow())
           record("no horizontal overflow", label, over.sw > over.vw + 1 ? [`scrollWidth ${over.sw} > ${over.vw}`, ...over.offenders] : [])
           record("images decoded after scrolling", label, imageResult.broken, `${imageResult.total} images`)
+          record("footer avatar frame clears .footer-actions", label, footerGap)
           const contrast = await page.evaluate(() => window.__siteCheck.contrast())
           record("text contrast (4.5:1, large 3:1)", label, contrast.offenders, `${contrast.checked} checked, ${contrast.unverified} unverified`)
           const t = await page.evaluate(() => window.__siteCheck.targets())
@@ -1048,6 +1062,7 @@ async function browserChecks(url) {
     const allRuns = VIEWPORTS.length * schemes.length
     const order = [
       "no console or page errors", "no failed same-origin requests", "no horizontal overflow", "images decoded after scrolling",
+      "footer avatar frame clears .footer-actions",
       "text contrast (4.5:1, large 3:1)", "interactive elements have an accessible name", "targets at least 24x24 CSS px",
       "visible focus on the first 15 Tab stops", "no motion under prefers-reduced-motion",
     ]

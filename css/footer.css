@@ -52,7 +52,7 @@
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: minmax(230px, 276px) 1fr minmax(390px, 436px);
+  grid-template-columns: minmax(280px, 332px) 1fr minmax(390px, 436px);
   gap: 24px;
   align-items: end;
   width: 100%;
@@ -77,8 +77,15 @@
   text-wrap: pretty;
 }
 
-.footer-gh {
+.footer-actions {
+  display: inline-grid;
+  grid-template-columns: max-content;
+  gap: 10px;
   margin-top: 18px;
+}
+
+.footer-actions .btn {
+  width: 100%;
 }
 
 .footer-cols {
@@ -448,6 +455,15 @@ html:not(.js) .footer-cols {
   .footer-promise,
   .footer-line {
     max-width: none;
+  }
+
+  .footer-actions {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .footer-actions .btn {
+    width: auto;
   }
 
   .footer-cols {

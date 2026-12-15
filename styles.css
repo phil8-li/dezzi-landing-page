@@ -395,41 +395,48 @@ kbd {
   color: var(--text);
 }
 
-.nav-gh {
-  min-height: 36px;
-  padding: 0 14px;
-  font-size: 14px;
+.dl {
+  flex: none;
 }
 
-.nav-gh {
-  padding-left: 12px;
+.nav-gh,
+.nav-dl {
+  min-height: 36px;
+  padding: 0 14px 0 12px;
+  font-size: 14px;
 }
 
 .nav .btn:hover {
   box-shadow: none;
 }
 
-.nav-gh .star-count {
-  color: rgb(11 11 11 / 0.6);
-}
-
-@media (max-width: 480px) {
-  .nav .brand-name {
+@media (max-width: 640px) {
+  .nav-dl-mac {
     display: none;
   }
 }
 
-@media (max-width: 360px) {
+@media (max-width: 480px) {
   .nav-inner {
     gap: 8px;
   }
 
+  .nav .brand-name,
+  .nav-gh-label {
+    display: none;
+  }
+
+  .nav-gh {
+    padding: 0 10px;
+  }
+}
+
+@media (max-width: 360px) {
   .nav-gh {
     width: 36px;
     padding: 0;
   }
 
-  .nav-gh-label,
   .nav-gh .star-count {
     display: none;
   }
