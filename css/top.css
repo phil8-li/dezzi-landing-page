@@ -67,7 +67,7 @@
    take their clicks. */
 .hero-copy {
   position: absolute;
-  top: clamp(56px, 13vh, 150px);
+  top: clamp(44px, 9vh, 112px);
   left: 0;
   right: 0;
   z-index: 1;
@@ -76,6 +76,14 @@
   align-items: center;
   text-align: center;
   will-change: transform, opacity;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 24px;
 }
 
 h1 {
@@ -109,13 +117,23 @@ h1 {
   }
 
   .hero-copy {
-    top: max(56px, 17vh);
+    top: max(44px, 10vh);
   }
 
   /* Its widest line, "Bring Dezzi to your", is about 9em: the size that keeps
      it on one line between the gutters. */
   h1 {
     font-size: min(36px, (100vw - 2 * var(--gutter)) / 9.4);
+  }
+}
+
+@media (max-width: 420px) {
+  .hero-actions {
+    margin-top: 20px;
+  }
+
+  .hero-actions .btn {
+    padding: 0 14px;
   }
 }
 
