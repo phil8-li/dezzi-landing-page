@@ -223,11 +223,36 @@
 }
 
 .path-lead {
-  margin: 6px 0 24px;
+  margin: 6px 0 20px;
   color: var(--text-2);
   font-size: 15px;
   line-height: 1.5;
   text-wrap: pretty;
+}
+
+.path-dl {
+  width: 100%;
+}
+
+.path-meta {
+  margin: 10px 0 18px;
+  color: var(--text-3);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.path-meta a {
+  color: var(--text-2);
+  white-space: nowrap;
+  text-underline-offset: 3px;
+}
+
+.path-meta a:hover {
+  color: var(--text);
+}
+
+[data-release-version] {
+  white-space: nowrap;
 }
 
 .paths-note {
@@ -257,6 +282,10 @@
 @media (max-width: 420px) {
   .path {
     padding: 20px;
+  }
+
+  .path-meta {
+    font-size: 12px;
   }
 
   /* The clone URL fits one line; the copy button's room comes off line one only. */

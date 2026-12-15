@@ -54,11 +54,12 @@
         <span class="brand-name">Dezzi</span>
       </a>
       <a class="nav-start" href="#start">Get started</a>
-      <a class="btn btn-primary nav-gh" href="https://github.com/phil8-li/dezzi" target="_blank" rel="noopener" aria-label="GitHub">
+      <a class="btn btn-secondary nav-gh" href="https://github.com/phil8-li/dezzi" target="_blank" rel="noopener" aria-label="GitHub">
         <svg class="gh" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use href="#gh"/></svg>
         <span class="nav-gh-label">GitHub</span>
         <span class="star-count" data-stars hidden></span>
       </a>
+      <a class="btn btn-primary nav-dl" data-mac-download href="https://github.com/phil8-li/dezzi/releases/latest/download/Dezzi-for-Mac.dmg"><svg class="dl" width="16" height="16" aria-hidden="true"><use href="#dl"/></svg><span class="nav-dl-label">Download<span class="nav-dl-mac"> for Mac</span></span></a>
     </div>
   </header>
 
@@ -69,6 +70,10 @@
         <div class="hero-stage">
           <div class="wrap hero-copy" data-hero-copy>
             <h1 id="hero-title">Bring <span class="hero-brand">Dezzi</span> to<br class="br-lg"> your<br class="br-sm"> <button class="token" type="button" data-token aria-describedby="token-hint"><span class="token-words"><span class="token-word">vibe-coded</span></span></button> apps.</h1>
+            <div class="hero-actions">
+              <a class="btn btn-primary" data-mac-download href="https://github.com/phil8-li/dezzi/releases/latest/download/Dezzi-for-Mac.dmg"><svg class="dl" width="16" height="16" aria-hidden="true"><use href="#dl"/></svg>Download for Mac</a>
+              <a class="btn btn-secondary" href="#start">Browser &amp; CLI</a>
+            </div>
             <p class="visually-hidden" id="token-hint">Select it for another kind of app.</p>
           </div>
 
@@ -278,6 +283,8 @@
             </div>
             <h3 id="path-mac">As a Mac app</h3>
             <p class="path-lead">Keep it in your Dock, next to your other tools.</p>
+            <a class="btn btn-primary path-dl" data-mac-download href="https://github.com/phil8-li/dezzi/releases/latest/download/Dezzi-for-Mac.dmg"><svg class="dl" width="16" height="16" aria-hidden="true"><use href="#dl"/></svg>Download for Mac</a>
+            <p class="path-meta">macOS · Auto-updates built in · <a href="https://github.com/phil8-li/dezzi/releases/latest" target="_blank" rel="noopener">All releases</a><span data-release-version hidden></span></p>
             <div class="path-cmd" data-copy-root>
 <pre><code><span class="t-cmd">git clone https://github.com/phil8-li/dezzi</span><span class="t-cmd">cd dezzi &amp;&amp; npm install</span><span class="t-cmd">node desktop/mac/install.mjs</span></code></pre>
               <button class="copy" type="button" data-copy aria-label="Copy the commands to install the Mac app">
@@ -360,10 +367,10 @@
       <div class="footer-lead">
         <p class="footer-promise">Edit your running app like a Figma file.</p>
         <p class="footer-line">Your coding agent puts every change in your source code.</p>
-        <a class="btn btn-primary footer-gh" href="https://github.com/phil8-li/dezzi" target="_blank" rel="noopener">
-          <svg class="gh" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use href="#gh"/></svg>
-          Get Dezzi on GitHub
-        </a>
+        <div class="footer-actions">
+          <a class="btn btn-primary" data-mac-download href="https://github.com/phil8-li/dezzi/releases/latest/download/Dezzi-for-Mac.dmg"><svg class="dl" width="16" height="16" aria-hidden="true"><use href="#dl"/></svg>Download for Mac</a>
+          <a class="btn btn-secondary footer-gh" href="https://github.com/phil8-li/dezzi" target="_blank" rel="noopener"><svg class="gh" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use href="#gh"/></svg>GitHub</a>
+        </div>
       </div>
       <nav class="footer-cols" aria-label="Footer">
         <div>
@@ -416,6 +423,7 @@
 
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <symbol id="gh" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></symbol>
+    <symbol id="dl" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M8 2.25v7.5M5 7l3 3 3-3M2.5 11.25v1.5a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-1.5"/></symbol>
   </svg>
 </body>
 </html>
