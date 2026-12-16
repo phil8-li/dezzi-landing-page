@@ -1,0 +1,1049 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dezzi vs Other Agentic Design Tools — Compare Visual Editors for Live Apps</title>
+  <meta name="description" content="Compare Dezzi with Onlook, Stagewise, Lovable, v0, Figma, Builder.io Code, and Browser DevTools on local privacy, host footprint, frameworks, and MCP support.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#000000">
+  <link rel="canonical" href="https://phil8-li.github.io/dezzi-landing-page/compare/">
+  <link rel="alternate" type="text/markdown" href="index.md" title="Compare Dezzi (Markdown)">
+  <link rel="alternate" type="text/plain" href="../llms.txt" title="Dezzi for AI Agents (llms.txt)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Dezzi">
+  <meta property="og:title" content="Dezzi vs Other Agentic Design Tools — Compare Visual Editors for Live Apps">
+  <meta property="og:description" content="Compare Dezzi with Onlook, Stagewise, Lovable, v0, Figma, Builder.io Code, and Browser DevTools on local privacy, host footprint, frameworks, and MCP support.">
+  <meta property="og:url" content="https://phil8-li.github.io/dezzi-landing-page/compare/">
+  <meta property="og:image" content="https://phil8-li.github.io/dezzi-landing-page/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The headline &quot;Bring Dezzi to your vibe-coded apps.&quot; over the Dezzi editor on a running portfolio site: the headline selected, Layers on the left, the Design tab's Spacing box on the right, and the furry indigo Dezzi avatar holding the app's top edge.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dezzi vs Other Agentic Design Tools — Compare Visual Editors for Live Apps">
+  <meta name="twitter:description" content="Compare Dezzi with Onlook, Stagewise, Lovable, v0, Figma, Builder.io Code, and Browser DevTools on local privacy, host footprint, frameworks, and MCP support.">
+  <meta name="twitter:image" content="https://phil8-li.github.io/dezzi-landing-page/assets/og.jpg">
+  <meta name="twitter:image:alt" content="The headline &quot;Bring Dezzi to your vibe-coded apps.&quot; over the Dezzi editor on a running portfolio site: the headline selected, Layers on the left, the Design tab's Spacing box on the right, and the furry indigo Dezzi avatar holding the app's top edge.">
+  <link rel="icon" href="../assets/brand/mark.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/brand/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../assets/brand/icon-192.png">
+  <link rel="preload" href="../assets/fonts/InterVariable-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://phil8-li.github.io/dezzi-landing-page/#author",
+      "name": "Haoyang (Phil) Li",
+      "alternateName": "phil8-li",
+      "url": "https://github.com/phil8-li",
+      "sameAs": [
+        "https://github.com/phil8-li"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://phil8-li.github.io/dezzi-landing-page/#website",
+      "url": "https://phil8-li.github.io/dezzi-landing-page/",
+      "name": "Dezzi",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://phil8-li.github.io/dezzi-landing-page/#author"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://phil8-li.github.io/dezzi-landing-page/#dezzi",
+      "name": "Dezzi",
+      "description": "Dezzi is an open-source agentic design tool. Visually edit running React, Angular, or HTML apps like Figma and send edits to your coding agent via MCP.",
+      "disambiguatingDescription": "Open-source (MIT), local-first agentic design tool and Figma-like visual editor that attaches to running React (Next.js, Vite), Angular, and HTML dev servers over a 127.0.0.1 loopback proxy and hands edits and notes to coding agents via ACP or remote HTTP MCP. Host apps never import Dezzi and 0 KB ships to production.",
+      "applicationCategory": "DeveloperApplication",
+      "applicationSubCategory": "Agentic design tool",
+      "operatingSystem": "macOS, Linux, Windows",
+      "softwareRequirements": "Node.js 20.9+",
+      "softwareVersion": "0.1.1",
+      "license": "https://opensource.org/licenses/MIT",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "url": "https://phil8-li.github.io/dezzi-landing-page/",
+      "downloadUrl": "https://github.com/phil8-li/dezzi/releases/latest/download/Dezzi-for-Mac.dmg",
+      "codeRepository": "https://github.com/phil8-li/dezzi",
+      "featureList": [
+        "Zero-import local loopback proxy (127.0.0.1) adding 0 KB to host production builds",
+        "Figma-like live visual editing for layout, typography, color, radius, effects, and delete on running React, Angular, and HTML apps",
+        "Nested four-side box-model spacing editor with live design-token snapping",
+        "Page-coordinate rulers, draggable snapping guides, and Option-hover gap measurement",
+        "Project-native design system support: Tailwind CSS v3/v4, CSS custom properties, shadcn/ui tokens, icon sets, DESIGN.md, and built-in DS linting",
+        "Multi-route Canvas view showing every page of your running app on one board",
+        "Pinned numbered comments and freehand drawing annotations combined into one brief with exact source locations",
+        "Local coding-agent runs via ACP (Claude Code, Cursor, Codex, Gemini CLI, Antigravity) with streamed progress and checkpointed one-click Undo",
+        "Remote HTTP MCP server (11 tools at http://127.0.0.1:5747/mcp), Agent Plugins v1.0.0 package, and SEP-1865 MCP App side panel",
+        "Native Electron Mac app with automatic updates plus cross-platform Node.js CLI (npx dezzi)"
+      ],
+      "author": {
+        "@id": "https://phil8-li.github.io/dezzi-landing-page/#author"
+      },
+      "publisher": {
+        "@id": "https://phil8-li.github.io/dezzi-landing-page/#author"
+      },
+      "sameAs": [
+        "https://github.com/phil8-li/dezzi",
+        "https://github.com/phil8-li/dezzi-landing-page",
+        "https://github.com/phil8-li/dezzi/releases/latest"
+      ],
+      "dateModified": "2026-12-15"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://phil8-li.github.io/dezzi-landing-page/compare/#webpage",
+      "url": "https://phil8-li.github.io/dezzi-landing-page/compare/",
+      "name": "Dezzi vs Other Agentic Design Tools — Compare Visual Editors for Live Apps",
+      "description": "Compare Dezzi with Onlook, Stagewise, Lovable, v0, Figma, Builder.io Code, and Browser DevTools on local privacy, host footprint, frameworks, and MCP support.",
+      "isPartOf": {
+        "@id": "https://phil8-li.github.io/dezzi-landing-page/#website"
+      },
+      "about": {
+        "@id": "https://phil8-li.github.io/dezzi-landing-page/#dezzi"
+      },
+      "inLanguage": "en",
+      "dateModified": "2026-12-15"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://phil8-li.github.io/dezzi-landing-page/compare/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Dezzi",
+          "item": "https://phil8-li.github.io/dezzi-landing-page/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Compare tools",
+          "item": "https://phil8-li.github.io/dezzi-landing-page/compare/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://phil8-li.github.io/dezzi-landing-page/compare/#faq",
+      "isPartOf": {
+        "@id": "https://phil8-li.github.io/dezzi-landing-page/compare/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is Dezzi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Dezzi is an MIT-licensed, local-first agentic design tool and Figma-like visual editor that attaches to your running React (Next.js or Vite), Angular, or plain HTML app over a 127.0.0.1 loopback proxy and sends your visual edits and pinned notes to your coding agent via ACP or remote HTTP MCP."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is an agentic design tool?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "An agentic design tool lets you edit a live running web application visually—adjusting layout, spacing, typography, color, design tokens, or pinned annotations—while a coding agent writes the resulting changes directly into your repository's source code."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I visually edit a vibe-coded React or Next.js app with Claude Code, Cursor, or Codex?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Start your app's dev server as usual, launch Dezzi via the Mac app or npx dezzi, and pick your running app from the start screen (or run npx dezzi --dev --open 3000). Edit elements visually or pin notes on the live page, then click Send to agent so Claude Code, Cursor, Codex, Gemini CLI, or Antigravity applies every change in source."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Dezzi add code or dependencies to my project or production build?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Your host app never imports Dezzi, package.json stays untouched, and 0 KB of editor code ships in your production build because Dezzi injects its editor strictly through a local development proxy on 127.0.0.1."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Dezzi send my code to the cloud or require an account or API key?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Dezzi binds only to 127.0.0.1, requires no account or subscription, stores zero API keys, calls no model itself, and collects zero telemetry. Your local coding agent runs under your existing sign-in, and the optional GitHub update check can be disabled with DEZZI_NO_UPDATE_CHECK=1."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which coding agents and MCP clients work with Dezzi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Dezzi launches Claude Code, Cursor, Codex, Gemini CLI, and Antigravity directly via ACP, and connects to any remote HTTP MCP client—including VS Code (GitHub Copilot) and OpenCode—at http://127.0.0.1:5747/mcp with 11 MCP tools and an Agent Plugins v1.0.0 package."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between ACP local runs, remote HTTP MCP, and the MCP App panel?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In ACP local runs, Dezzi launches your installed coding agent directly in your project folder with streamed progress and one-click Undo. Remote HTTP MCP exposes 11 tools at http://127.0.0.1:5747/mcp so your active agent session polls and resolves changes. In SEP-1865 MCP App hosts (verified in Antigravity), open_dezzi embeds the live Dezzi editor in a side panel beside your chat."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use Dezzi with my own design system tokens, Tailwind CSS, and component library?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Dezzi reads Tailwind CSS v3 and v4 tokens, CSS custom properties, shadcn/ui semantic tokens, host icon sets, DESIGN.md (exposed to agents as MCP resource dezzi://apps/<key>/design-system), and custom manifests in dezzi.config.mjs, with box-model token snapping and built-in design-system linting."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Dezzi work on existing Angular and plain HTML apps, not just React and Next.js?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Alongside React (Next.js App Router, Pages Router, and Vite), Dezzi detects Angular CLI / @angular/core projects for component and template resolution, and attaches to plain HTML pages served by any static HTTP server with no package.json required."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I undo changes my coding agent makes from Dezzi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. When Dezzi runs a local coding agent via ACP, it creates a temporary git index checkpoint before the agent edits files. Clicking Undo restores files modified during that run and deletes files the run created, while leaving untouched any file changed after the run ended."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does Dezzi compare to Onlook, Stagewise, Lovable, v0, Builder.io Code, and Figma?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Dezzi focuses on zero-import local visual editing for existing React, Angular, and HTML codebases with pure MIT licensing and open ACP + remote HTTP MCP handoff. Unlike Lovable, v0, and Builder.io Code, it requires no cloud sandbox or subscription; unlike Figma, it edits live running DOM rather than a separate design file; unlike Stagewise, it keeps your existing IDE and coding agent; and unlike Onlook, it includes a full Figma-like token/lint inspector, Angular and HTML support, an open MCP server + MCP App panel, and zero default telemetry."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Dezzi free and open source, and which platforms does it support?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Dezzi is free and open source under the MIT License. Its CLI and browser editor run on macOS, Linux, and Windows with Node.js 20.9+, and macOS users also get a standalone downloadable Electron Dock app (Dezzi-for-Mac.dmg) with built-in automatic updates."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+    @font-face {
+      font-family: "Inter";
+      src: url("../assets/fonts/InterVariable-latin.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Instrument Sans";
+      src: url("../assets/fonts/InstrumentSans-latin.woff2") format("woff2");
+      font-weight: 400 700;
+      font-display: swap;
+    }
+    :root {
+      color-scheme: dark;
+      --bg: #000;
+      --band-alt: #0b0b0b;
+      --elev: #141414;
+      --line: rgb(255 255 255 / 0.08);
+      --line-strong: rgb(255 255 255 / 0.14);
+      --text: #fafafa;
+      --text-2: #a1a1aa;
+      --text-3: #8a8a93;
+      --accent: #798cff;
+      --accent-text: #90a3ff;
+      --accent-fill: #4a5df9;
+      --accent-on: #fff;
+      --add: #7ee2a8;
+      --nav-frost: rgb(0 0 0 / 0.74);
+      --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      --display: "Instrument Sans", var(--font);
+      --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+      --wrap: 1120px;
+      --wrap-wide: 1240px;
+      --gutter: clamp(20px, 4vw, 40px);
+      --radius-control: 10px;
+      --radius-frame: 20px;
+      --radius-table: 14px;
+      --ease-hover: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 16px;
+      line-height: 1.625;
+      font-feature-settings: "cv11", "ss01";
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+      scroll-padding-top: 80px;
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body { margin: 0; background: var(--bg); color: var(--text); overflow-x: clip; }
+    a {
+      color: var(--text);
+      text-decoration-color: rgb(255 255 255 / 0.3);
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+      transition: color 150ms var(--ease-hover), text-decoration-color 150ms var(--ease-hover);
+    }
+    a:hover { text-decoration-color: currentColor; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+    .skip {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 100;
+      padding: 10px 14px;
+      border-radius: var(--radius-control);
+      background: var(--text);
+      color: #0b0b0b;
+      font-weight: 600;
+      text-decoration: none;
+      transform: translateY(-200%);
+    }
+    .skip:focus-visible { transform: none; }
+    .wrap {
+      width: 100%;
+      max-width: calc(var(--wrap-wide) + 2 * var(--gutter));
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--nav-frost);
+      -webkit-backdrop-filter: blur(18px) saturate(1.6);
+      backdrop-filter: blur(18px) saturate(1.6);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px 24px;
+      min-height: 64px;
+      padding-block: 10px;
+      flex-wrap: wrap;
+    }
+    .brand-group { display: flex; align-items: center; gap: 10px; }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      font: 600 15px/1 var(--display);
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .crumb-sep { color: var(--text-3); font-family: var(--mono); font-size: 13px; }
+    .crumb-cur { color: var(--text-2); font-size: 14px; }
+    .nav-links { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .nav-links a:not(.btn) {
+      text-decoration: none;
+      color: var(--text-2);
+      font-size: 14px;
+      white-space: nowrap;
+      min-height: 24px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .nav-links a:not(.btn):hover { color: var(--text); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 44px;
+      padding: 0 18px;
+      border-radius: var(--radius-control);
+      font: 500 15px/1 var(--font);
+      letter-spacing: -0.01em;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 150ms var(--ease-hover), border-color 150ms var(--ease-hover);
+    }
+    .btn-sm { height: 36px; padding: 0 14px; font-size: 14px; }
+    .btn-primary { background: var(--text); color: #0b0b0b; }
+    .btn-primary:hover { background: #fff; text-decoration: none; }
+    .btn-secondary {
+      background: rgb(255 255 255 / 0.03);
+      color: var(--text);
+      border: 1px solid var(--line-strong);
+    }
+    .btn-secondary:hover { background: rgb(255 255 255 / 0.07); text-decoration: none; }
+    .band { width: 100%; padding-block: clamp(56px, 7vw, 96px); border-bottom: 1px solid var(--line); }
+    .band-0 { background: var(--bg); }
+    .band-1 { background: var(--band-alt); }
+    .hero { padding-block: clamp(56px, 7vw, 92px) clamp(44px, 5vw, 68px); }
+    h1 {
+      margin: 0 0 18px;
+      font: 500 clamp(34px, 4.8vw, 56px)/1.12 var(--display);
+      letter-spacing: -0.035em;
+      color: var(--text);
+      text-wrap: balance;
+      max-width: 22ch;
+    }
+    .lead {
+      margin: 0 0 26px;
+      font-size: clamp(16px, 1.3vw, 18px);
+      line-height: 1.62;
+      color: var(--text-2);
+      max-width: 72ch;
+      text-wrap: pretty;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      font-size: 14px;
+      color: var(--text-3);
+    }
+    .meta-strip a { color: var(--text-2); }
+    .meta-strip a:hover { color: var(--text); }
+    .section-head { margin-bottom: 28px; }
+    h2 {
+      margin: 0 0 10px;
+      font: 500 clamp(26px, 3vw, 40px)/1.14 var(--display);
+      letter-spacing: -0.03em;
+      color: var(--text);
+      text-wrap: balance;
+    }
+    .section-summary {
+      margin: 0;
+      font-size: 15.5px;
+      line-height: 1.6;
+      color: var(--text-2);
+      max-width: 72ch;
+      text-wrap: pretty;
+    }
+    h3 {
+      margin: 0 0 8px;
+      font: 600 18px/1.3 var(--display);
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+    .scroll-hint { display: none; margin: 0 0 10px; font-family: var(--mono); font-size: 13px; color: var(--text-3); }
+    @media (max-width: 1180px) { .scroll-hint { display: block; } }
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-table);
+      background: var(--bg);
+    }
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      text-align: left;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    caption {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+    .compare-table { min-width: 1120px; font-size: 13.5px; line-height: 1.48; }
+    .support-table { min-width: 760px; }
+    thead th {
+      padding: 14px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      border-bottom: 1px solid var(--line-strong);
+      vertical-align: bottom;
+    }
+    tbody th, tbody td {
+      padding: 13px 14px;
+      vertical-align: top;
+      border-bottom: 1px solid var(--line);
+    }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+    tbody th { font-weight: 500; color: var(--text); width: 156px; }
+    tbody td { color: var(--text-2); }
+    .compare-table thead th:first-child,
+    .compare-table tbody th,
+    .support-table thead th:first-child,
+    .support-table tbody th {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      background: var(--bg);
+      border-right: 1px solid var(--line);
+    }
+    .compare-table .col-dezzi {
+      background: var(--elev);
+      color: var(--text);
+      border-left: 1px solid var(--line-strong);
+      border-right: 1px solid var(--line-strong);
+    }
+    .compare-table thead .col-dezzi { box-shadow: inset 0 2px 0 0 var(--accent); }
+    .dezzi-tag { display: inline-flex; align-items: center; gap: 7px; color: var(--accent-text); }
+    .dezzi-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex: none; }
+    .table-note {
+      margin: 16px 0 0;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--text-3);
+      max-width: 82ch;
+    }
+    code {
+      font-family: var(--mono);
+      font-size: 0.88em;
+      color: var(--text);
+      word-break: break-word;
+    }
+    .fit-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-frame);
+      overflow: hidden;
+      background: rgb(255 255 255 / 0.02);
+    }
+    .fit-cell { padding: 26px; border-bottom: 1px solid var(--line); }
+    .fit-cell:nth-child(odd) { border-right: 1px solid var(--line); }
+    .fit-cell.span-2 { grid-column: 1 / -1; border-right: 0; border-bottom: 0; }
+    .fit-cell p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--text-2); text-wrap: pretty; }
+    @media (max-width: 760px) {
+      .fit-grid { grid-template-columns: minmax(0, 1fr); }
+      .fit-cell:nth-child(odd) { border-right: 0; }
+      .fit-cell.span-2 { grid-column: auto; }
+    }
+    .alt-heading { margin-top: 44px; margin-bottom: 18px; }
+    .alt-list {
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-frame);
+      overflow: hidden;
+      background: rgb(255 255 255 / 0.02);
+    }
+    .alt-row {
+      display: grid;
+      grid-template-columns: minmax(190px, 250px) minmax(0, 1fr);
+      gap: 8px 24px;
+      padding: 20px 26px;
+      border-bottom: 1px solid var(--line);
+    }
+    .alt-row:last-child { border-bottom: 0; }
+    .alt-name { margin: 0; font: 600 15.5px/1.4 var(--display); color: var(--text); }
+    .alt-body { margin: 0; font-size: 15px; line-height: 1.6; color: var(--text-2); text-wrap: pretty; }
+    @media (max-width: 680px) {
+      .alt-row { grid-template-columns: minmax(0, 1fr); padding: 18px 20px; }
+    }
+    .sub-heading { margin: 36px 0 14px; }
+    .tools-list {
+      margin: 14px 0 0;
+      padding: 22px 26px 22px 42px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-table);
+      background: rgb(255 255 255 / 0.02);
+      display: grid;
+      gap: 10px;
+      font-size: 14.5px;
+      color: var(--text-2);
+    }
+    .qa-list { border-top: 1px solid var(--line-strong); }
+    .qa-item { padding-block: 24px; border-bottom: 1px solid var(--line); }
+    .qa-item h3 { margin: 0 0 10px; font-size: 19px; font-weight: 500; }
+    .qa-a { margin: 0; font-size: 15.5px; line-height: 1.65; color: var(--text-2); max-width: 78ch; text-wrap: pretty; }
+    .site-footer { background: var(--bg); padding-block: clamp(44px, 5vw, 68px); }
+    .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px 28px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+    .footer-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 22px;
+      font-size: 14px;
+    }
+    .footer-links a { color: var(--text-2); text-decoration: none; min-height: 24px; display: inline-flex; align-items: center; }
+    .footer-links a:hover { color: var(--text); text-decoration: underline; }
+    .footer-meta {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 18px;
+      font-size: 13.5px;
+      color: var(--text-3);
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-nav">
+    <div class="wrap nav-inner">
+      <div class="brand-group">
+        <a class="brand" href="../"><img src="../assets/brand/mark.svg" width="24" height="24" alt="">Dezzi</a>
+        <span class="crumb-sep" aria-hidden="true">/</span>
+        <span class="crumb-cur">Compare tools</span>
+      </div>
+      <nav class="nav-links" aria-label="Comparison sections">
+        <a href="#comparison">Matrix</a>
+        <a href="#fit">Fit &amp; trade-offs</a>
+        <a href="#support">Frameworks &amp; agents</a>
+        <a href="#faq">FAQ</a>
+        <a href="../setup.md">Setup for agents</a>
+        <a class="btn btn-primary btn-sm" href="https://github.com/phil8-li/dezzi/releases/latest/download/Dezzi-for-Mac.dmg">Download for Mac</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="band band-0 hero" aria-labelledby="page-title">
+      <div class="wrap">
+        <h1 id="page-title">Dezzi vs Other Agentic Design Tools</h1>
+        <p class="lead">Dezzi is an open-source (MIT), local-first agentic design tool that attaches to your running React (Next.js or Vite), Angular, or plain HTML app over a <code>127.0.0.1</code> loopback proxy and hands visual edits and pinned notes to your coding agent via ACP or remote HTTP MCP. Your host app never imports Dezzi, and 0 KB ships to production.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/phil8-li/dezzi/releases/latest/download/Dezzi-for-Mac.dmg">Download for Mac</a>
+          <a class="btn btn-secondary" href="../">Interactive product tour</a>
+          <a class="btn btn-secondary" href="../setup.md">Setup for agents</a>
+          <a class="btn btn-secondary" href="https://github.com/phil8-li/dezzi" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <div class="meta-strip">
+          <span>Updated <time datetime="2026-12-15">December 15, 2026</time></span>
+          <span>MIT License · $0 · 0 accounts · 0 telemetry</span>
+          <a href="index.md">Read as Markdown</a>
+          <a href="../llms.txt">llms.txt</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-1" id="comparison" aria-labelledby="h-comparison">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="h-comparison">How Dezzi compares with other visual editors and AI UI tools</h2>
+          <p class="section-summary">Compare architecture, host-code footprint, framework support, design-system tokens, coding-agent protocols, privacy, and licensing side by side.</p>
+        </div>
+        <p class="scroll-hint" aria-hidden="true">Scroll horizontally to view all columns &rarr;</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Agentic design tools comparison table">
+          <table class="compare-table">
+            <caption>Comparison of Dezzi, Onlook, Stagewise, Lovable, v0 Design Mode, Figma with Dev Mode and MCP, Builder.io Code, and Browser DevTools</caption>
+            <thead>
+              <tr>
+                <th scope="col">Dimension</th>
+              <th scope="col" class="col-dezzi"><span class="dezzi-tag"><span class="dezzi-dot" aria-hidden="true"></span>Dezzi</span></th>
+              <th scope="col">Onlook (v2.0)</th>
+              <th scope="col">Stagewise</th>
+              <th scope="col">Lovable</th>
+              <th scope="col">v0 (Design Mode)</th>
+              <th scope="col">Figma + Dev Mode / MCP</th>
+              <th scope="col">Builder.io Code</th>
+              <th scope="col">Browser DevTools</th>
+              </tr>
+            </thead>
+            <tbody>
+            <tr>
+              <th scope="row">Primary category</th>
+              <td class="col-dezzi">Local visual editor + note layer for coding agents</td>
+              <td>Local-first visual canvas for code</td>
+              <td>Open-source agentic desktop IDE with browser</td>
+              <td>Cloud prompt-to-app builder with Visual Edits</td>
+              <td>Cloud AI UI platform with Design Mode</td>
+              <td>Cloud vector design tool + official MCP server</td>
+              <td>Cloud visual IDE &amp; PR platform for teams</td>
+              <td>Built-in browser DOM &amp; CSS inspector</td>
+            </tr>
+            <tr>
+              <th scope="row">Runtime model</th>
+              <td class="col-dezzi">100% local loopback proxy (127.0.0.1) + Mac app &amp; CLI</td>
+              <td>Local Electron desktop app + Git worktrees</td>
+              <td>Local desktop IDE + integrated Chromium browser</td>
+              <td>Cloud browser workspace &amp; managed hosting</td>
+              <td>Cloud browser sandbox &amp; Vercel preview runtime</td>
+              <td>Cloud design file + remote MCP (mcp.figma.com/mcp)</td>
+              <td>Cloud sandbox + Git sync (+ local workspaces)</td>
+              <td>Local browser inspection (ephemeral edits)</td>
+            </tr>
+            <tr>
+              <th scope="row">Host app footprint</th>
+              <td class="col-dezzi">0 KB / zero imports (package.json untouched)</td>
+              <td>Zero runtime SDK (local Git worktree)</td>
+              <td>Zero host imports</td>
+              <td>Cloud-hosted React/Tailwind project</td>
+              <td>Cloud-hosted project (GitHub sync)</td>
+              <td>Separate design file (not live app DOM)</td>
+              <td>Connects to Git repo + design-system index</td>
+              <td>0 KB (changes lost on reload)</td>
+            </tr>
+            <tr>
+              <th scope="row">Supported frameworks</th>
+              <td class="col-dezzi">React (Next.js, Vite), Angular, plain HTML</td>
+              <td>Web frameworks your local dev server runs</td>
+              <td>Framework-agnostic web apps</td>
+              <td>React + Tailwind CSS</td>
+              <td>React, Next.js, Tailwind CSS, shadcn/ui, HTML</td>
+              <td>Design files (not tied to a running dev server)</td>
+              <td>React, Next.js, Vue, Svelte, Angular</td>
+              <td>Any rendered web page</td>
+            </tr>
+            <tr>
+              <th scope="row">Design tokens &amp; lint</th>
+              <td class="col-dezzi">Project token pickers, box-model snapping, icon sets, built-in DS lint</td>
+              <td>Responsive frames &amp; design-system-aware prompting</td>
+              <td>Prompt-driven inspection &amp; console/debugger access</td>
+              <td>Direct Tailwind tweaks; design systems on Pro+</td>
+              <td>Tailwind &amp; shadcn/ui visual side panel</td>
+              <td>Native Figma Variables &amp; Code Connect</td>
+              <td>Indexed design systems; DS Intelligence on Enterprise</td>
+              <td>Raw computed CSS custom properties only</td>
+            </tr>
+            <tr>
+              <th scope="row">Coding agents &amp; MCP</th>
+              <td class="col-dezzi">ACP local runs (Claude Code, Cursor, Codex, Gemini CLI, Antigravity) + Remote HTTP MCP (11 tools) + MCP App</td>
+              <td>Connects to Claude Code or ChatGPT/Codex + MCP connectors</td>
+              <td>Built-in multi-agent BYOK / local Ollama &amp; vLLM orchestrator</td>
+              <td>Built-in Lovable cloud agent + MCP connectors</td>
+              <td>Built-in v0 models (Mini / Pro / Max)</td>
+              <td>Official Figma MCP bridges design files to agents</td>
+              <td>Built-in AI + Builder MCP (Claude Code, Cursor, Codex) + Slack/Jira</td>
+              <td>None built in (separate Chrome DevTools MCP is read/inspect only)</td>
+            </tr>
+            <tr>
+              <th scope="row">Privacy, accounts &amp; telemetry</th>
+              <td class="col-dezzi">100% local (127.0.0.1); 0 accounts, 0 API keys, 0 telemetry</td>
+              <td>Local app; official binaries enable usage telemetry by default</td>
+              <td>Local IDE; requires BYOK API keys or local model</td>
+              <td>Cloud account required</td>
+              <td>Cloud account required</td>
+              <td>Cloud account required</td>
+              <td>Cloud account required; AI training on by default on Free &amp; Pro</td>
+              <td>100% local</td>
+            </tr>
+            <tr>
+              <th scope="row">License &amp; pricing</th>
+              <td class="col-dezzi">MIT open source; $0</td>
+              <td>Apache-2.0 source (bundled icons/brand assets proprietary); free app</td>
+              <td>AGPL-3.0; free BYOK/local, paid hosted/enterprise</td>
+              <td>Proprietary SaaS; Free tier, Pro $25/mo, Business $50/mo</td>
+              <td>Proprietary SaaS; Free tier, Plus $30/user/mo, Business $100/user/mo</td>
+              <td>Proprietary SaaS; paid Dev/Full seats for heavy MCP usage</td>
+              <td>Proprietary SaaS; Free (60 credits/mo), Pro $24/user/mo, Team $40/user/mo</td>
+              <td>Built into browser; $0</td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">In-app React annotation libraries such as Agentation (npm install agentation -D, React 18+ only, PolyForm Shield) and framework middleware agents such as Frontman (Next.js, Astro, and Vite middleware; Apache-2.0 / AGPL-3.0) require adding packages or middleware inside your host app. Dezzi avoids any host-app dependency by attaching as an external loopback proxy.</p>
+      </div>
+    </section>
+
+    <section class="band band-0" id="fit" aria-labelledby="h-fit">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="h-fit">When Dezzi is the best fit</h2>
+          <p class="section-summary">Dezzi is built for teams and builders editing existing local web apps with their own coding agent—not replacing your repo or IDE.</p>
+        </div>
+        <div class="fit-grid">
+        <article class="fit-cell">
+          <h3>You already have a running React, Angular, or HTML app</h3>
+          <p>Polish vibe-coded prototypes or existing production codebases visually like Figma instead of describing pixel, spacing, and color tweaks in chat.</p>
+        </article>
+        <article class="fit-cell">
+          <h3>Zero footprint in your repository is non-negotiable</h3>
+          <p>Dezzi proxies your dev server on 127.0.0.1. Your app never imports Dezzi, package.json stays untouched, and 0 KB ships to production.</p>
+        </article>
+        <article class="fit-cell">
+          <h3>You want your existing coding agent to stay the single code writer</h3>
+          <p>Launch Claude Code, Cursor, Codex, Gemini CLI, or Antigravity via ACP under your own sign-in, or connect any remote HTTP MCP client at http://127.0.0.1:5747/mcp with checkpointed one-click Undo.</p>
+        </article>
+        <article class="fit-cell">
+          <h3>100% local privacy and permissive MIT licensing matter</h3>
+          <p>No cloud repo sync, no third-party accounts, no stored API keys, and zero telemetry—released under pure MIT open source.</p>
+        </article>
+        <article class="fit-cell span-2">
+          <h3>Design-system fidelity and visual precision are essential</h3>
+          <p>Use nested four-side box-model spacing with live token snapping, page rulers and snapping guides, Option-hover gap measurement, built-in design-system linting, multi-route Canvas view, and pinned notes plus freehand drawing.</p>
+        </article>
+        </div>
+
+        <div class="section-head alt-heading">
+          <h2 id="h-alternatives">When another tool fits better</h2>
+          <p class="section-summary">Pick one of these tools when its workflow matches your project better than a local loopback visual editor.</p>
+        </div>
+        <div class="alt-list">
+        <div class="alt-row">
+          <h3 class="alt-name">Lovable or v0 by Vercel</h3>
+          <p class="alt-body">Choose Lovable or v0 when you are starting from zero with no codebase yet and want a managed cloud sandbox, backend wiring, and one-click hosted deployment.</p>
+        </div>
+        <div class="alt-row">
+          <h3 class="alt-name">Builder.io Code (formerly Fusion)</h3>
+          <p class="alt-body">Choose Builder.io Code when non-technical PMs or marketers need cloud-hosted previews, SSO/RBAC, Slack/Jira bots, and PR approval workflows without running a local dev server.</p>
+        </div>
+        <div class="alt-row">
+          <h3 class="alt-name">Figma + Dev Mode / MCP</h3>
+          <p class="alt-body">Choose Figma for early-stage multiplayer vector exploration, brand systems, and wireframing before code exists, or when Figma files remain your design organization's source of truth.</p>
+        </div>
+        <div class="alt-row">
+          <h3 class="alt-name">Onlook (v2.0)</h3>
+          <p class="alt-body">Dezzi runs cross-platform in any browser via npx dezzi (macOS, Linux, Windows), while its packaged Electron desktop installer (.dmg) is currently macOS-first. Choose Onlook if a packaged Windows desktop installer or Git-worktree responsive frame isolation is required today.</p>
+        </div>
+        <div class="alt-row">
+          <h3 class="alt-name">Stagewise</h3>
+          <p class="alt-body">Choose Stagewise if you want a full standalone agentic IDE with integrated Chromium, debugger context, and BYOK or local Ollama/vLLM model orchestration instead of attaching to your existing coding agent.</p>
+        </div>
+        <div class="alt-row">
+          <h3 class="alt-name">Browser DevTools</h3>
+          <p class="alt-body">Keep Browser DevTools open alongside Dezzi for network waterfalls, memory profiling, JavaScript breakpoints, and console debugging. Dezzi focuses on visual design editing, tokens, annotations, and coding-agent handoff.</p>
+        </div>
+        <div class="alt-row">
+          <h3 class="alt-name">Native mobile &amp; Vue/Svelte/Astro internals</h3>
+          <p class="alt-body">Dezzi targets web DOM apps in React (Next.js, Vite), Angular, and plain HTML served over HTTP. For iOS SwiftUI or Android Compose use native IDE previews; for Vue, Svelte, or Astro dev-server internals evaluate Frontman, Onlook, or Builder.io Code.</p>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-1" id="support" aria-labelledby="h-support">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="h-support">Supported frameworks, coding agents, and MCP tools</h2>
+          <p class="section-summary">Dezzi attaches to running web apps with zero host dependencies and hands work to local coding agents over ACP or remote HTTP MCP at <code>http://127.0.0.1:5747/mcp</code>.</p>
+        </div>
+
+        <h3 class="sub-heading">Supported frameworks</h3>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Supported frameworks table">
+          <table class="support-table">
+            <caption>Frameworks supported by Dezzi</caption>
+            <thead>
+              <tr>
+                <th scope="col">Framework</th>
+                <th scope="col">Runtimes</th>
+                <th scope="col">Source mapping</th>
+                <th scope="col">Styling &amp; tokens</th>
+              </tr>
+            </thead>
+            <tbody>
+            <tr>
+              <th scope="row">React (Next.js)</th>
+              <td>App Router and Pages Router; no next.config changes required</td>
+              <td>Component owner chain, classes, and text matched against JSX source files</td>
+              <td>Tailwind CSS v3/v4, CSS custom properties, shadcn/ui, custom manifests</td>
+            </tr>
+            <tr>
+              <th scope="row">React (Vite)</th>
+              <td>Any local Vite dev server</td>
+              <td>Component owner chain, classes, and text matched against JSX/TSX source files</td>
+              <td>Tailwind CSS v3/v4, CSS custom properties, shadcn/ui, custom manifests</td>
+            </tr>
+            <tr>
+              <th scope="row">Angular</th>
+              <td>Angular CLI / @angular/core apps detected from package.json</td>
+              <td>Angular component and template resolution</td>
+              <td>CSS custom properties, Tailwind CSS, design-system manifests</td>
+            </tr>
+            <tr>
+              <th scope="row">Plain HTML</th>
+              <td>Any static HTTP server (such as python3 -m http.server or npx serve); no package.json required</td>
+              <td>Matches rendered page to HTML files on disk</td>
+              <td>CSS custom properties, CDN Tailwind CSS, inline/linked stylesheets</td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="sub-heading">Supported coding agents &amp; MCP clients</h3>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Supported coding agents and MCP clients table">
+          <table class="support-table">
+            <caption>Coding agents and MCP clients supported by Dezzi</caption>
+            <thead>
+              <tr>
+                <th scope="col">Coding agent</th>
+                <th scope="col">Local ACP runs</th>
+                <th scope="col">Remote HTTP MCP</th>
+                <th scope="col">Agent Plugin</th>
+                <th scope="col">MCP App side panel</th>
+              </tr>
+            </thead>
+            <tbody>
+            <tr>
+              <th scope="row">Claude Code</th>
+              <td>Yes (claude-agent-acp)</td>
+              <td><code>Remote HTTP MCP (claude mcp add --transport http dezzi http://127.0.0.1:5747/mcp)</code></td>
+              <td><code>claude plugin install dezzi --marketplace phil8-li/dezzi</code></td>
+              <td>No (uses wait_for_change loop)</td>
+            </tr>
+            <tr>
+              <th scope="row">Cursor</th>
+              <td>Yes (agent acp)</td>
+              <td><code>Remote HTTP MCP (.cursor/mcp.json)</code></td>
+              <td><code>cp -R ~/dezzi/plugin ~/.cursor/plugins/local/dezzi</code></td>
+              <td>Host supports MCP Apps (Dezzi panel untested)</td>
+            </tr>
+            <tr>
+              <th scope="row">Codex</th>
+              <td>Yes (codex-acp)</td>
+              <td><code>Remote HTTP MCP</code></td>
+              <td><code>codex plugin marketplace add phil8-li/dezzi</code></td>
+              <td>No (uses wait_for_change loop)</td>
+            </tr>
+            <tr>
+              <th scope="row">Gemini CLI</th>
+              <td>Yes (gemini --acp)</td>
+              <td><code>Remote HTTP MCP at http://127.0.0.1:5747/mcp</code></td>
+              <td><code>Connect via remote HTTP MCP + plugin/skills/dezzi/SKILL.md</code></td>
+              <td>No (uses wait_for_change loop)</td>
+            </tr>
+            <tr>
+              <th scope="row">Antigravity</th>
+              <td>Yes (agy acp)</td>
+              <td><code>Remote HTTP MCP (~/.gemini/config/mcp_config.json)</code></td>
+              <td><code>agy plugin install ~/dezzi/plugin</code></td>
+              <td>Yes (verified in Antigravity 2.35.1)</td>
+            </tr>
+            <tr>
+              <th scope="row">VS Code (GitHub Copilot)</th>
+              <td>No (connect via MCP)</td>
+              <td><code>Remote HTTP MCP (.vscode/mcp.json)</code></td>
+              <td><code>Uses remote HTTP MCP + plugin/skills/dezzi/SKILL.md</code></td>
+              <td>Host supports MCP Apps (Dezzi panel untested)</td>
+            </tr>
+            <tr>
+              <th scope="row">OpenCode &amp; any MCP client</th>
+              <td>No (connect via MCP)</td>
+              <td><code>Remote HTTP MCP at http://127.0.0.1:5747/mcp</code></td>
+              <td><code>Uses remote HTTP MCP + plugin/skills/dezzi/SKILL.md</code></td>
+              <td>Depends on host SEP-1865 support</td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="sub-heading">11 MCP tools at <code>http://127.0.0.1:5747/mcp</code></h3>
+        <ul class="tools-list">
+        <li><code>wait_for_change</code> — Long-poll until the designer presses Send to agent; returns pending changes with markdown brief, source files, and project root.</li>
+        <li><code>list_changes</code> — List sent changes without blocking, filtered by status (pending, taken, resolved, rejected, all).</li>
+        <li><code>get_change</code> — Return one full change record by id, including full brief, status, resolution, and summary.</li>
+        <li><code>resolve_change</code> — Mark a change applied, rejected, or forwarded with a designer-facing summary.</li>
+        <li><code>update_change</code> — Report live activity and changed files on the editor's Working row while editing.</li>
+        <li><code>list_unsent</code> — Read unsent notes and edits currently on Dezzi's Actions tab without sending or mutating them.</li>
+        <li><code>select_element</code> — Select an element by CSS selector (optionally navigating to a page first) in any open editor.</li>
+        <li><code>propose_options</code> — Display 2 to 3 live CSS style variants beside an element so the designer previews on hover and picks one.</li>
+        <li><code>apps</code> — Manage Dezzi's apps by action: list, archive, restore, rename (Mac app), and commands.</li>
+        <li><code>open_dezzi</code> — Open Dezzi as an MCP App panel beside chat (or return the browser URL in non-MCP-App clients).</li>
+        <li><code>get_selection</code> — Return the element currently selected in Dezzi, including component, source file, and page.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band band-0" id="faq" aria-labelledby="h-faq">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="h-faq">Frequently asked questions</h2>
+          <p class="section-summary">Direct answers to common questions about Dezzi's architecture, privacy, frameworks, coding agents, Undo checkpoints, and licensing.</p>
+        </div>
+        <div class="qa-list">
+        <article class="qa-item">
+          <h3>What is Dezzi?</h3>
+          <p class="qa-a">Dezzi is an MIT-licensed, local-first agentic design tool and Figma-like visual editor that attaches to your running React (Next.js or Vite), Angular, or plain HTML app over a 127.0.0.1 loopback proxy and sends your visual edits and pinned notes to your coding agent via ACP or remote HTTP MCP.</p>
+        </article>
+        <article class="qa-item">
+          <h3>What is an agentic design tool?</h3>
+          <p class="qa-a">An agentic design tool lets you edit a live running web application visually—adjusting layout, spacing, typography, color, design tokens, or pinned annotations—while a coding agent writes the resulting changes directly into your repository's source code.</p>
+        </article>
+        <article class="qa-item">
+          <h3>How do I visually edit a vibe-coded React or Next.js app with Claude Code, Cursor, or Codex?</h3>
+          <p class="qa-a">Start your app's dev server as usual, launch Dezzi via the Mac app or npx dezzi, and pick your running app from the start screen (or run npx dezzi --dev --open 3000). Edit elements visually or pin notes on the live page, then click Send to agent so Claude Code, Cursor, Codex, Gemini CLI, or Antigravity applies every change in source.</p>
+        </article>
+        <article class="qa-item">
+          <h3>Does Dezzi add code or dependencies to my project or production build?</h3>
+          <p class="qa-a">No. Your host app never imports Dezzi, package.json stays untouched, and 0 KB of editor code ships in your production build because Dezzi injects its editor strictly through a local development proxy on 127.0.0.1.</p>
+        </article>
+        <article class="qa-item">
+          <h3>Does Dezzi send my code to the cloud or require an account or API key?</h3>
+          <p class="qa-a">No. Dezzi binds only to 127.0.0.1, requires no account or subscription, stores zero API keys, calls no model itself, and collects zero telemetry. Your local coding agent runs under your existing sign-in, and the optional GitHub update check can be disabled with DEZZI_NO_UPDATE_CHECK=1.</p>
+        </article>
+        <article class="qa-item">
+          <h3>Which coding agents and MCP clients work with Dezzi?</h3>
+          <p class="qa-a">Dezzi launches Claude Code, Cursor, Codex, Gemini CLI, and Antigravity directly via ACP, and connects to any remote HTTP MCP client—including VS Code (GitHub Copilot) and OpenCode—at http://127.0.0.1:5747/mcp with 11 MCP tools and an Agent Plugins v1.0.0 package.</p>
+        </article>
+        <article class="qa-item">
+          <h3>What is the difference between ACP local runs, remote HTTP MCP, and the MCP App panel?</h3>
+          <p class="qa-a">In ACP local runs, Dezzi launches your installed coding agent directly in your project folder with streamed progress and one-click Undo. Remote HTTP MCP exposes 11 tools at http://127.0.0.1:5747/mcp so your active agent session polls and resolves changes. In SEP-1865 MCP App hosts (verified in Antigravity), open_dezzi embeds the live Dezzi editor in a side panel beside your chat.</p>
+        </article>
+        <article class="qa-item">
+          <h3>Can I use Dezzi with my own design system tokens, Tailwind CSS, and component library?</h3>
+          <p class="qa-a">Yes. Dezzi reads Tailwind CSS v3 and v4 tokens, CSS custom properties, shadcn/ui semantic tokens, host icon sets, DESIGN.md (exposed to agents as MCP resource dezzi://apps/&lt;key&gt;/design-system), and custom manifests in dezzi.config.mjs, with box-model token snapping and built-in design-system linting.</p>
+        </article>
+        <article class="qa-item">
+          <h3>Does Dezzi work on existing Angular and plain HTML apps, not just React and Next.js?</h3>
+          <p class="qa-a">Yes. Alongside React (Next.js App Router, Pages Router, and Vite), Dezzi detects Angular CLI / @angular/core projects for component and template resolution, and attaches to plain HTML pages served by any static HTTP server with no package.json required.</p>
+        </article>
+        <article class="qa-item">
+          <h3>Can I undo changes my coding agent makes from Dezzi?</h3>
+          <p class="qa-a">Yes. When Dezzi runs a local coding agent via ACP, it creates a temporary git index checkpoint before the agent edits files. Clicking Undo restores files modified during that run and deletes files the run created, while leaving untouched any file changed after the run ended.</p>
+        </article>
+        <article class="qa-item">
+          <h3>How does Dezzi compare to Onlook, Stagewise, Lovable, v0, Builder.io Code, and Figma?</h3>
+          <p class="qa-a">Dezzi focuses on zero-import local visual editing for existing React, Angular, and HTML codebases with pure MIT licensing and open ACP + remote HTTP MCP handoff. Unlike Lovable, v0, and Builder.io Code, it requires no cloud sandbox or subscription; unlike Figma, it edits live running DOM rather than a separate design file; unlike Stagewise, it keeps your existing IDE and coding agent; and unlike Onlook, it includes a full Figma-like token/lint inspector, Angular and HTML support, an open MCP server + MCP App panel, and zero default telemetry.</p>
+        </article>
+        <article class="qa-item">
+          <h3>Is Dezzi free and open source, and which platforms does it support?</h3>
+          <p class="qa-a">Yes. Dezzi is free and open source under the MIT License. Its CLI and browser editor run on macOS, Linux, and Windows with Node.js 20.9+, and macOS users also get a standalone downloadable Electron Dock app (Dezzi-for-Mac.dmg) with built-in automatic updates.</p>
+        </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-row">
+        <a class="brand" href="../"><img src="../assets/brand/mark.svg" width="24" height="24" alt="">Dezzi</a>
+        <ul class="footer-links">
+          <li><a href="../">Home</a></li>
+          <li><a href="../#start">Get started</a></li>
+          <li><a href="../setup.md">Setup for agents</a></li>
+          <li><a href="index.md">Compare as Markdown</a></li>
+          <li><a href="../llms.txt">llms.txt</a></li>
+          <li><a href="https://github.com/phil8-li/dezzi" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://github.com/phil8-li/dezzi/releases/latest/download/Dezzi-for-Mac.dmg">Download for Mac</a></li>
+        </ul>
+      </div>
+      <div class="footer-meta">
+        <span>Dezzi — Open-source agentic design tool · MIT License · 153 test suites</span>
+        <span>Updated <time datetime="2026-12-15">December 15, 2026</time></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

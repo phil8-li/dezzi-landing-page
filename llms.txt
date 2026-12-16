@@ -1,0 +1,33 @@
+# Dezzi
+
+> Dezzi is an open-source agentic design tool. Visually edit running React, Angular, or HTML apps like Figma and send edits to your coding agent via MCP.
+
+Open-source (MIT), local-first agentic design tool and Figma-like visual editor that attaches to running React (Next.js, Vite), Angular, and HTML dev servers over a 127.0.0.1 loopback proxy and hands edits and notes to coding agents via ACP or remote HTTP MCP. Host apps never import Dezzi and 0 KB ships to production.
+
+## Start Here (Coding Agents & Overview)
+
+- [Coding-Agent Setup Guide (setup.md)](https://phil8-li.github.io/dezzi-landing-page/setup.md): Step-by-step setup for Claude Code, Cursor, Codex, Gemini CLI, Antigravity, VS Code Copilot, and any remote HTTP MCP client at `http://127.0.0.1:5747/mcp`.
+- [Dezzi Homepage (Markdown)](https://phil8-li.github.io/dezzi-landing-page/index.md): Complete homepage content including all 5 visual editor stages, loopback privacy facts, and browser/Mac install commands.
+- [Compare Dezzi vs Other Agentic Design Tools](https://phil8-li.github.io/dezzi-landing-page/compare/index.md): Honest side-by-side matrix (Dezzi vs Onlook, Stagewise, Lovable, v0, Figma, Builder.io Code, Browser DevTools), framework/agent support, and 12 FAQs.
+
+## Core Technical Facts
+
+- **Frameworks:** React (Next.js App & Pages Router, Vite), Angular, plain HTML.
+- **Host app footprint:** 0 KB in production; zero host imports; `package.json` untouched.
+- **Privacy & security:** Loopback-only (`127.0.0.1`), 0 accounts, 0 API keys, 0 telemetry, MIT License.
+- **MCP endpoint:** `http://127.0.0.1:5747/mcp` (Streamable HTTP, 11 tools: `wait_for_change`, `list_changes`, `get_change`, `resolve_change`, `update_change`, `list_unsent`, `select_element`, `propose_options`, `apps`, `open_dezzi`, `get_selection`).
+- **Local ACP agents:** Claude Code, Cursor, Codex, Gemini CLI, Antigravity (with checkpointed one-click Undo).
+- **MCP App panel:** `open_dezzi` renders `ui://dezzi/editor.html` beside chat in SEP-1865 hosts (verified in Antigravity).
+- **Platforms:** macOS Electron Dock app (`Dezzi-for-Mac.dmg`) + cross-platform CLI (`npx dezzi`, Node.js 20.9+).
+
+## Repository Documentation & Plugin
+
+- [GitHub Repository (phil8-li/dezzi)](https://github.com/phil8-li/dezzi)
+- [Download Dezzi for Mac (.dmg)](https://github.com/phil8-li/dezzi/releases/latest/download/Dezzi-for-Mac.dmg)
+- [Agent Handoff & MCP Docs](https://github.com/phil8-li/dezzi/blob/main/docs/agent-handoff.md)
+- [Agent Plugin Package (Agent Plugins v1.0.0)](https://github.com/phil8-li/dezzi/blob/main/docs/agent-plugin.md)
+- [Dezzi Skill (SKILL.md)](https://github.com/phil8-li/dezzi/blob/main/plugin/skills/dezzi/SKILL.md)
+- [Using Dezzi](https://github.com/phil8-li/dezzi/blob/main/docs/using.md)
+- [Architecture & Security Model](https://github.com/phil8-li/dezzi/blob/main/docs/architecture.md)
+- [Angular Hosts Guide](https://github.com/phil8-li/dezzi/blob/main/docs/angular.md)
+- [Comparison Guide (Repo)](https://github.com/phil8-li/dezzi/blob/main/docs/comparison.md)

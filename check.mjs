@@ -60,8 +60,10 @@ const KB = 1024
 // then 165 KB until the hero's app token and the footer's inspector (about 12 KB) joined it,
 // then 180 KB until the avatar joined it (Dec 8 2026), then 240 KB until the v3 ultra-fine
 // fur + Pixar eye generator replaced v1 (Dec 12 2026: avatar/generator.js grew 20 KB -> 57 KB
-// while draw.js shrank 23 KB -> 19 KB; full avatar kit is ~123 KB raw, ~43 KB gzipped).
-const BUDGET = { core: 270 * KB, image: 700 * KB, video: 4 * KB * KB, firstView: 2.5 * KB * KB }
+// while draw.js shrank 23 KB -> 19 KB; full avatar kit is ~123 KB raw, ~43 KB gzipped),
+// then 270 KB until single-source JSON-LD @graph, alternate links, crawler summary, and
+// footer links to /compare/, /setup.md, and /llms.txt joined index.html (+4.6 KB, Dec 15 2026).
+const BUDGET = { core: 276 * KB, image: 700 * KB, video: 4 * KB * KB, firstView: 2.5 * KB * KB }
 const IMAGE_EXT = new Set([".png", ".jpg", ".jpeg", ".webp", ".avif", ".gif", ".svg", ".ico"])
 const VIDEO_EXT = new Set([".webm", ".mp4", ".mov", ".ogv"])
 const FONT_EXT = new Set([".woff2", ".woff", ".ttf", ".otf"])
