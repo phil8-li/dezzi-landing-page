@@ -16,12 +16,16 @@ node check.mjs                 # plus a Playwright browser pass
 npm test                       # DESIGN.md tokens, get-started commands
 node tools/build-avatar.mjs    # regenerate avatar/generator.js from the app
 node tools/build-sprite.mjs    # regenerate assets/icons.svg from the app
+node tools/aeo-gen.mjs         # regenerate JSON-LD, /compare/, Markdown mirrors, llms.txt, robots.txt, sitemap.xml
+node tools/aeo-audit.mjs       # audit SEO/AEO/metadata gates across HTML and generated artifacts
 ```
 
 Run `node check.mjs --only static && npm test` before saying a change works.
-The page has a hard budget: html+css+js of the first view under 270 KB (it was
-180 KB until the avatar kit joined on 2026-12-08, and 240 KB until the v3
-ultra-fine fur and Pixar eye generator landed on 2026-12-12), each image under
+The page has a hard budget: html+css+js of the first view under 276 KB (it was
+180 KB until the avatar kit joined on 2026-12-08, 240 KB until the v3
+ultra-fine fur and Pixar eye generator landed on 2026-12-12, and 270 KB until
+AEO JSON-LD, alternate links, and crawler links joined `index.html` on
+2026-12-15), each image under
 700 KB, each video under 4 MB, first view under 2.5 MB. A section's script, the
 stages and `js/stages.js` load with `import()` when their section comes near and
 are not counted.

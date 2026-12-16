@@ -3,23 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dezzi — Edit your running app like Figma</title>
-  <meta name="description" content="Edit your running React, Angular or HTML app like a Figma file, or leave notes on it. Dezzi starts your coding agent, and it puts every change in your code. Open source, with a Mac app.">
+  <title>Dezzi — Open-Source Agentic Design Tool &amp; Visual Editor</title>
+  <meta name="description" content="Dezzi is an open-source agentic design tool. Visually edit running React, Angular, or HTML apps like Figma and send edits to your coding agent via MCP.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#000">
+  <meta name="theme-color" content="#000000">
   <link rel="canonical" href="https://phil8-li.github.io/dezzi-landing-page/">
+  <link rel="alternate" type="text/markdown" href="index.md" title="Dezzi Homepage (Markdown)">
+  <link rel="alternate" type="text/plain" href="llms.txt" title="Dezzi for AI Agents (llms.txt)">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Dezzi">
-  <meta property="og:title" content="Dezzi — Edit your running app like Figma">
-  <meta property="og:description" content="Edit your running React, Angular or HTML app like a Figma file, or leave notes on it. Dezzi starts your coding agent, and it puts every change in your code. Open source, with a Mac app.">
+  <meta property="og:title" content="Dezzi — Open-Source Agentic Design Tool &amp; Visual Editor">
+  <meta property="og:description" content="Dezzi is an open-source agentic design tool. Visually edit running React, Angular, or HTML apps like Figma and send edits to your coding agent via MCP.">
   <meta property="og:url" content="https://phil8-li.github.io/dezzi-landing-page/">
   <meta property="og:image" content="https://phil8-li.github.io/dezzi-landing-page/assets/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="The headline “Bring Dezzi to your vibe-coded apps.” over the Dezzi editor on a running portfolio site: the headline selected, Layers on the left, the Design tab’s Spacing box on the right, and the furry indigo Dezzi avatar holding the app’s top edge.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Dezzi — Edit your running app like Figma">
-  <meta name="twitter:description" content="Edit your running React, Angular or HTML app like a Figma file, or leave notes on it. Dezzi starts your coding agent, and it puts every change in your code. Open source, with a Mac app.">
+  <meta name="twitter:title" content="Dezzi — Open-Source Agentic Design Tool &amp; Visual Editor">
+  <meta name="twitter:description" content="Dezzi is an open-source agentic design tool. Visually edit running React, Angular, or HTML apps like Figma and send edits to your coding agent via MCP.">
   <meta name="twitter:image" content="https://phil8-li.github.io/dezzi-landing-page/assets/og.jpg">
   <meta name="twitter:image:alt" content="The headline “Bring Dezzi to your vibe-coded apps.” over the Dezzi editor on a running portfolio site: the headline selected, Layers on the left, the Design tab’s Spacing box on the right, and the furry indigo Dezzi avatar holding the app’s top edge.">
   <link rel="icon" href="assets/brand/mark.svg" type="image/svg+xml">
@@ -43,6 +46,9 @@
   <link rel="modulepreload" href="avatar/runtime.js">
   <link rel="modulepreload" href="avatar/draw.js">
   <link rel="modulepreload" href="avatar/generator.js">
+  <!-- AEO:JSONLD:START -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://phil8-li.github.io/dezzi-landing-page/#author","name":"Haoyang (Phil) Li","alternateName":"phil8-li","url":"https://github.com/phil8-li","sameAs":["https://github.com/phil8-li"]},{"@type":"WebSite","@id":"https://phil8-li.github.io/dezzi-landing-page/#website","url":"https://phil8-li.github.io/dezzi-landing-page/","name":"Dezzi","inLanguage":"en","publisher":{"@id":"https://phil8-li.github.io/dezzi-landing-page/#author"}},{"@type":"SoftwareApplication","@id":"https://phil8-li.github.io/dezzi-landing-page/#dezzi","name":"Dezzi","description":"Dezzi is an open-source agentic design tool. Visually edit running React, Angular, or HTML apps like Figma and send edits to your coding agent via MCP.","disambiguatingDescription":"Open-source (MIT), local-first agentic design tool and Figma-like visual editor that attaches to running React (Next.js, Vite), Angular, and HTML dev servers over a 127.0.0.1 loopback proxy and hands edits and notes to coding agents via ACP or remote HTTP MCP. Host apps never import Dezzi and 0 KB ships to production.","applicationCategory":"DeveloperApplication","applicationSubCategory":"Agentic design tool","operatingSystem":"macOS, Linux, Windows","softwareRequirements":"Node.js 20.9+","softwareVersion":"0.1.1","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://phil8-li.github.io/dezzi-landing-page/","downloadUrl":"https://github.com/phil8-li/dezzi/releases/latest/download/Dezzi-for-Mac.dmg","codeRepository":"https://github.com/phil8-li/dezzi","featureList":["Zero-import local loopback proxy (127.0.0.1) adding 0 KB to host production builds","Figma-like live visual editing for layout, typography, color, radius, effects, and delete on running React, Angular, and HTML apps","Nested four-side box-model spacing editor with live design-token snapping","Page-coordinate rulers, draggable snapping guides, and Option-hover gap measurement","Project-native design system support: Tailwind CSS v3/v4, CSS custom properties, shadcn/ui tokens, icon sets, DESIGN.md, and built-in DS linting","Multi-route Canvas view showing every page of your running app on one board","Pinned numbered comments and freehand drawing annotations combined into one brief with exact source locations","Local coding-agent runs via ACP (Claude Code, Cursor, Codex, Gemini CLI, Antigravity) with streamed progress and checkpointed one-click Undo","Remote HTTP MCP server (11 tools at http://127.0.0.1:5747/mcp), Agent Plugins v1.0.0 package, and SEP-1865 MCP App side panel","Native Electron Mac app with automatic updates plus cross-platform Node.js CLI (npx dezzi)"],"author":{"@id":"https://phil8-li.github.io/dezzi-landing-page/#author"},"publisher":{"@id":"https://phil8-li.github.io/dezzi-landing-page/#author"},"sameAs":["https://github.com/phil8-li/dezzi","https://github.com/phil8-li/dezzi-landing-page","https://github.com/phil8-li/dezzi/releases/latest"],"dateModified":"2026-12-15"},{"@type":"WebPage","@id":"https://phil8-li.github.io/dezzi-landing-page/#webpage","url":"https://phil8-li.github.io/dezzi-landing-page/","name":"Dezzi — Open-Source Agentic Design Tool & Visual Editor","description":"Dezzi is an open-source agentic design tool. Visually edit running React, Angular, or HTML apps like Figma and send edits to your coding agent via MCP.","isPartOf":{"@id":"https://phil8-li.github.io/dezzi-landing-page/#website"},"about":{"@id":"https://phil8-li.github.io/dezzi-landing-page/#dezzi"},"inLanguage":"en","dateModified":"2026-12-15"}]}</script>
+  <!-- AEO:JSONLD:END -->
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -75,6 +81,7 @@
               <a class="btn btn-secondary" href="#start">Browser &amp; CLI</a>
             </div>
             <p class="visually-hidden" id="token-hint">Select it for another kind of app.</p>
+            <p class="visually-hidden">Dezzi is an open-source, local-first agentic design tool that attaches to running vibe-coded, React, Next.js, Vite, Angular, and HTML apps via a 127.0.0.1 loopback proxy with 0 KB in your production build. Visually edit layout, spacing tokens, colors, design-system lint rules, and pinned notes like Figma, then hand every change to Claude Code, Cursor, Codex, Gemini CLI, Antigravity, or any MCP client via ACP or remote HTTP MCP.</p>
           </div>
 
           <div class="hero-film" data-hero-film>
@@ -317,7 +324,7 @@
             <a class="way" href="https://github.com/phil8-li/dezzi/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">
               <span class="way-pin" aria-hidden="true">2</span>
               <h3>Fix it yourself</h3>
-              <p>A fresh clone is green: 144 test suites.</p>
+              <p>A fresh clone is green: 153 test suites.</p>
               <span class="way-cta">Read the contributing guide<svg class="icon" width="14" height="14" aria-hidden="true"><use href="assets/icons.svg#i-ArrowRight"/></svg></span>
             </a>
           </li>
@@ -377,6 +384,8 @@
           <p class="footer-head" id="footer-use">Use it</p>
           <ul aria-labelledby="footer-use">
             <li><a href="#start">Get started</a></li>
+            <li><a href="compare/">Compare tools</a></li>
+            <li><a href="setup.md">Setup for agents</a></li>
             <li><a href="https://github.com/phil8-li/dezzi/blob/main/docs/agent-handoff.md" target="_blank" rel="noopener">With your agent</a></li>
             <li><a href="https://github.com/phil8-li/dezzi#readme" target="_blank" rel="noopener">Docs</a></li>
           </ul>
@@ -396,6 +405,7 @@
             <li><a href="https://github.com/phil8-li/dezzi/issues/new?template=bug_report.yml" target="_blank" rel="noopener">Report a bug</a></li>
             <li><a href="https://github.com/phil8-li/dezzi/issues/new?template=feature_request.yml" target="_blank" rel="noopener">Ask for a tool</a></li>
             <li><a href="https://github.com/phil8-li/dezzi/blob/main/THIRD_PARTY_NOTICES.md" target="_blank" rel="noopener">Notices</a></li>
+            <li><a href="llms.txt">llms.txt</a></li>
           </ul>
         </div>
       </nav>
