@@ -7,6 +7,7 @@ Open-source (MIT), local-first agentic design tool and Figma-like visual editor 
 ## Start Here (Coding Agents & Overview)
 
 - [Coding-Agent Setup Guide (setup.md)](https://phil8-li.github.io/dezzi-landing-page/setup.md): Step-by-step setup for Claude Code, Cursor, Codex, Gemini CLI, Antigravity, VS Code Copilot, and any remote HTTP MCP client at `http://127.0.0.1:5747/mcp`.
+- [Full documentation (llms-full.txt)](https://phil8-li.github.io/dezzi-landing-page/llms-full.txt): Homepage, coding-agent setup and comparison in one file.
 - [Dezzi Homepage (Markdown)](https://phil8-li.github.io/dezzi-landing-page/index.md): Complete homepage content including all 5 visual editor stages, loopback privacy facts, and browser/Mac install commands.
 - [Compare Dezzi vs Other Agentic Design Tools](https://phil8-li.github.io/dezzi-landing-page/compare/index.md): Honest side-by-side matrix (Dezzi vs Onlook, Stagewise, Lovable, v0, Figma, Builder.io Code, Browser DevTools), framework/agent support, and 12 FAQs.
 

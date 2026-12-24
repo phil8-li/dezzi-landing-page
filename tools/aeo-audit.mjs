@@ -2,7 +2,7 @@
 /**
  * Zero-dependency SEO, AEO & metadata auditor for the Dezzi landing page.
  *
- * Audits index.html, compare/index.html, robots.txt, sitemap.xml, llms.txt,
+ * Audits index.html, compare/index.html, robots.txt, sitemap.xml, llms.txt, llms-full.txt,
  * index.md, compare/index.md, and setup.md against P0/P1/P2 SEO, AEO, and
  * metadata gates.
  *
@@ -300,6 +300,7 @@ function auditGeneratedTextArtifacts() {
     `${SITE_ORIGIN}compare/index.md`,
     `${SITE_ORIGIN}setup.md`,
     `${SITE_ORIGIN}llms.txt`,
+    `${SITE_ORIGIN}llms-full.txt`,
   ]
   const missingLocs = expectedLocs.filter((u) => !locs.includes(u))
   const badDates = lastmods.filter((d) => !/^\d{4}-\d{2}-\d{2}$/.test(d))
@@ -314,7 +315,7 @@ function auditGeneratedTextArtifacts() {
   const entity = JSON.parse(fs.readFileSync(path.join(HERE, "dezzi-entity.json"), "utf8"))
   const toolNames = entity.mcp.tools.map((t) => t.name)
 
-  for (const rel of ["llms.txt", "index.md", "compare/index.md", "setup.md"]) {
+  for (const rel of ["llms.txt", "llms-full.txt", "index.md", "compare/index.md", "setup.md"]) {
     const abs = path.join(ROOT, rel)
     const text = existsFile(abs) ? fs.readFileSync(abs, "utf8") : ""
     const hasCore = text.length > 500 && /\bDezzi\b/.test(text)
@@ -326,6 +327,10 @@ function auditGeneratedTextArtifacts() {
   check("setup.md documents http://127.0.0.1:5747/mcp (never stdio), Agent Plugins, and all 11 MCP tools", setupMd.includes("http://127.0.0.1:5747/mcp") && /never/i.test(setupMd) && /stdio/i.test(setupMd) && setupMd.includes("claude plugin install dezzi") && all11InSetup)
 
   const llmsTxt = fs.readFileSync(path.join(ROOT, "llms.txt"), "utf8")
+  const full = fs.readFileSync(path.join(ROOT, "llms-full.txt"), "utf8")
+  const complete = ["index.md", "setup.md", "compare/index.md"].every((file) =>
+    full.includes(fs.readFileSync(path.join(ROOT, file), "utf8").trimEnd()))
+  check("llms.txt links the complete single-file documentation", llmsTxt.includes(`${SITE_ORIGIN}llms-full.txt`) && complete)
   const all11InLlms = toolNames.every((name) => llmsTxt.includes(name))
   check("llms.txt links setup.md, index.md, compare/index.md, and names all 11 MCP tools", llmsTxt.includes(`${SITE_ORIGIN}setup.md`) && llmsTxt.includes(`${SITE_ORIGIN}index.md`) && llmsTxt.includes(`${SITE_ORIGIN}compare/index.md`) && all11InLlms)
 }
@@ -380,6 +385,7 @@ async function auditHttp(baseUrl) {
     ["/robots.txt", "text/plain"],
     ["/sitemap.xml", "application/xml"],
     ["/llms.txt", "text/plain"],
+    ["/llms-full.txt", "text/plain"],
     ["/index.md", "text/markdown"],
     ["/compare/index.md", "text/markdown"],
     ["/setup.md", "text/markdown"],

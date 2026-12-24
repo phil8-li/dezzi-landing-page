@@ -98,3 +98,11 @@ import("./backgrounds.js")
   })
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => initAvatars(), { once: true })
 else initAvatars()
+
+// Keep optional site measurement out of the first-view module graph.
+function loadTracking() {
+  const modulePath = "./js/track.js"
+  import(modulePath).then(({ initTracking }) => initTracking()).catch(() => {})
+}
+if (document.readyState === "complete") loadTracking()
+else window.addEventListener("load", loadTracking, { once: true })
