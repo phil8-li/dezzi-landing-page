@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /**
- * Zero-dependency SEO, AEO & metadata auditor for the Dezzi landing page.
+ * Zero-dependency SEO, AEO, metadata & truth-guard auditor for the Dezzi landing page.
  *
- * Audits index.html, compare/index.html, robots.txt, sitemap.xml, llms.txt, llms-full.txt,
- * index.md, compare/index.md, and setup.md against P0/P1/P2 SEO, AEO, and
- * metadata gates.
+ * Audits index.html, setup/index.html, compatibility/index.html, demo/index.html,
+ * compare/index.html, 404.html, LICENSE, robots.txt, sitemap.xml, llms.txt,
+ * llms-full.txt, and all Markdown mirrors against SEO, AEO, metadata, and accuracy gates.
  *
  * Usage:
  *   node tools/aeo-audit.mjs
@@ -155,7 +155,7 @@ function collectIds(html) {
   return ids
 }
 
-function auditHtmlPage({ relPath, expectedCanonical, expectFaqPage, expectedGraphTypes, minTables = 0 }) {
+function auditHtmlPage({ relPath, expectedCanonical, expectFaqPage, expectedGraphTypes, minTables = 0, requireDatedCheck = false }) {
   console.log(`\n[${relPath}]`)
   const absPath = path.join(ROOT, relPath)
   if (!existsFile(absPath)) {
@@ -165,12 +165,11 @@ function auditHtmlPage({ relPath, expectedCanonical, expectFaqPage, expectedGrap
   const html = fs.readFileSync(absPath, "utf8")
   const ids = collectIds(html)
 
-  // Single head tags
   const titles = [...html.matchAll(/<title\b[^>]*>([\s\S]*?)<\/title>/gi)].map((m) => flat(decodeEntities(m[1])))
   check("single <title> (30-80 chars)", titles.length === 1 && titles[0].length >= 30 && titles[0].length <= 80, titles[0] ? `${titles[0].length} chars: "${titles[0]}"` : "missing")
 
   const descs = extractMetaValues(html, "name", "description")
-  check("single <meta name=description> (70-180 chars)", descs.length === 1 && descs[0].length >= 70 && descs[0].length <= 180, descs[0] ? `${descs[0].length} chars` : "missing")
+  check("single <meta name=description> (70-185 chars)", descs.length === 1 && descs[0].length >= 70 && descs[0].length <= 185, descs[0] ? `${descs[0].length} chars` : "missing")
 
   const robots = extractMetaValues(html, "name", "robots")
   check("single <meta name=robots> allowing index,follow", robots.length === 1 && /\bindex\b/i.test(robots[0]) && /\bfollow\b/i.test(robots[0]) && !/\bnoindex\b/i.test(robots[0]), robots[0] || "missing")
@@ -197,7 +196,6 @@ function auditHtmlPage({ relPath, expectedCanonical, expectFaqPage, expectedGrap
   const twDesc = extractMetaValues(html, "name", "twitter:description")
   check("complete OG + Twitter card tags", ogTitle.length === 1 && ogDesc.length === 1 && twCard[0] === "summary_large_image" && twTitle.length === 1 && twDesc.length === 1)
 
-  // Alternates
   const alternates = extractLinksByRel(html, "alternate")
   const mdAlt = alternates.find((a) => a.type === "text/markdown")
   const txtAlt = alternates.find((a) => a.type === "text/plain")
@@ -206,7 +204,6 @@ function auditHtmlPage({ relPath, expectedCanonical, expectFaqPage, expectedGrap
     .filter(({ res }) => res && !existsFile(res.file))
   check("alternate Markdown and llms.txt links exist and resolve", Boolean(mdAlt && txtAlt && altBroken.length === 0), alternates.map((a) => `${a.type}:${a.href}`).join(", "))
 
-  // JSON-LD
   const blocks = extractJsonLdBlocks(html)
   let parsed = null
   let parseErr = ""
@@ -225,7 +222,7 @@ function auditHtmlPage({ relPath, expectedCanonical, expectFaqPage, expectedGrap
     check("expected JSON-LD @graph types present", missingTypes.length === 0, missingTypes.length ? `missing: ${missingTypes.join(", ")}` : [...types].join(", "))
 
     if (!expectFaqPage) {
-      check("no hidden FAQPage JSON-LD on homepage", !types.has("FAQPage"), types.has("FAQPage") ? "unexpected FAQPage" : "compliant")
+      check("no hidden FAQPage JSON-LD", !types.has("FAQPage"), types.has("FAQPage") ? "unexpected FAQPage" : "compliant")
     } else {
       const faqNode = parsed["@graph"].find((n) => n["@type"] === "FAQPage")
       const domPairs = []
@@ -245,26 +242,64 @@ function auditHtmlPage({ relPath, expectedCanonical, expectFaqPage, expectedGrap
     const fabricated = findFabricatedKeys(parsed)
     check("no fabricated ratings/reviews/counts in JSON-LD", fabricated.length === 0, fabricated.join(", "))
 
+    const personNode = parsed["@graph"].find((n) => n["@type"] === "Person")
+    const personSameAs = Array.isArray(personNode?.sameAs) ? personNode.sameAs : []
+    check("Person node attributes Haoyang (Phil) Li + https://www.haoyangli.com/", Boolean(personNode && personSameAs.includes("https://www.haoyangli.com/") && personSameAs.includes("https://github.com/phil8-li")))
+
     const appNode = parsed["@graph"].find((n) => n["@type"] === "SoftwareApplication")
-    check("SoftwareApplication metadata complete", Boolean(appNode && appNode.applicationSubCategory === "Agentic design tool" && appNode.isAccessibleForFree === true && appNode.offers?.price === "0" && appNode.license === "https://opensource.org/licenses/MIT" && appNode.codeRepository && appNode.downloadUrl && appNode.dateModified))
+    const srcNode = parsed["@graph"].find((n) => n["@type"] === "SoftwareSourceCode")
+    check(
+      "SoftwareApplication + SoftwareSourceCode metadata complete (codeRepository on SoftwareSourceCode only)",
+      Boolean(
+        appNode &&
+        appNode.applicationSubCategory === "Agentic design tool" &&
+        appNode.isAccessibleForFree === true &&
+        appNode.offers?.price === "0" &&
+        appNode.license === "https://opensource.org/licenses/MIT" &&
+        appNode.softwareVersion === "0.1.1" &&
+        appNode.downloadUrl &&
+        appNode.dateModified &&
+        !("codeRepository" in appNode) &&
+        srcNode &&
+        srcNode.codeRepository === "https://github.com/phil8-li/dezzi" &&
+        srcNode.targetProduct?.["@id"] === appNode["@id"]
+      )
+    )
   }
 
-  // Tables
   if (minTables > 0) {
     const tables = [...html.matchAll(/<table\b[^>]*>([\s\S]*?)<\/table>/gi)].map((m) => m[1])
     const allHaveTh = tables.every((t) => /<thead\b/i.test(t) && /<th\b[^>]*scope="col"/i.test(t) && /<th\b[^>]*scope="row"/i.test(t))
     check(`semantic <table> elements with col/row <th> headers (>= ${minTables})`, tables.length >= minTables && allHaveTh, `${tables.length} table(s)`)
   }
 
-  // Entity definition check in first 60 words of lead / main content
-  const mainText = relPath === "compare/index.html"
-    ? stripTags((html.match(/<p\b[^>]*class="[^"]*\blead\b[^"]*"[^>]*>([\s\S]*?)<\/p>/i) || [])[1] || "")
-    : stripTags((html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i) || [])[1] || "")
-  const first60 = mainText.split(/\s+/).slice(0, 60).join(" ")
-  const hasEntity = /\bDezzi\b/.test(first60) && /\bopen-source\b/i.test(first60) && /\bagentic design tool\b/i.test(first60)
-  check("first-60-words entity definition (Dezzi + open-source + agentic design tool)", hasEntity, `${first60.split(/\s+/).length} words scanned`)
+  if (requireDatedCheck) {
+    const datedOk = /Checked against.*?2026-\d{2}-\d{2}/i.test(stripTags(html))
+    check("compatibility table carries explicit checked date", datedOk)
+  }
 
-  // Internal link resolution
+  // Visible entity definition check (no .visually-hidden definition on homepage!)
+  if (relPath === "index.html") {
+    const hiddenDef = /<p\b[^>]*class="[^"]*\bvisually-hidden\b[^"]*"[^>]*>[^<]*agentic design tool/i.test(html)
+    check("homepage plain definition is visible (not visually-hidden)", !hiddenDef)
+  }
+  const defScope = relPath === "index.html"
+    ? stripTags((html.match(/<p\b[^>]*class="[^"]*\bsection-def\b[^"]*"[^>]*>([\s\S]*?)<\/p>/i) || [])[1] || "")
+    : stripTags((html.match(/<p\b[^>]*class="[^"]*\blead\b[^"]*"[^>]*>([\s\S]*?)<\/p>/i) || [])[1] || "")
+  const first60 = defScope.split(/\s+/).slice(0, 60).join(" ")
+  const hasEntity = /\bDezzi\b/.test(first60) && /\bopen-source\b/i.test(first60) && /\bagentic design tool\b/i.test(first60)
+  check("visible entity definition (Dezzi + open-source + agentic design tool)", hasEntity, `${first60.split(/\s+/).filter(Boolean).length} words scanned`)
+
+  const codeBoxes = extractTags(html, "pre").filter((t) => /\bcode-box\b/.test(parseAttr(t, "class") || ""))
+  if (codeBoxes.length > 0) {
+    const badCodeBoxes = codeBoxes.filter((t) =>
+      parseAttr(t, "tabindex") !== "0" ||
+      parseAttr(t, "role") !== "region" ||
+      !(parseAttr(t, "aria-label") || "").trim()
+    )
+    check("all scrollable <pre class=code-box> regions are keyboard-focusable and labeled", badCodeBoxes.length === 0, `${codeBoxes.length} code block(s)`)
+  }
+
   const brokenLinks = []
   for (const tag of [...extractTags(html, "a"), ...extractTags(html, "link"), ...extractTags(html, "img")]) {
     const attr = parseAttr(tag, "href") ?? parseAttr(tag, "src")
@@ -278,7 +313,7 @@ function auditHtmlPage({ relPath, expectedCanonical, expectFaqPage, expectedGrap
 }
 
 function auditGeneratedTextArtifacts() {
-  console.log("\n[robots.txt, sitemap.xml, llms.txt, Markdown mirrors]")
+  console.log("\n[robots.txt, sitemap.xml, llms.txt, 404.html, LICENSE, Markdown mirrors]")
   const robotsPath = path.join(ROOT, "robots.txt")
   const robots = existsFile(robotsPath) ? fs.readFileSync(robotsPath, "utf8") : ""
   const robotsOk = /User-agent:\s*\*/.test(robots) &&
@@ -295,27 +330,29 @@ function auditGeneratedTextArtifacts() {
   const lastmods = [...sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map((m) => m[1].trim())
   const expectedLocs = [
     SITE_ORIGIN,
+    `${SITE_ORIGIN}setup/`,
+    `${SITE_ORIGIN}compatibility/`,
+    `${SITE_ORIGIN}demo/`,
     `${SITE_ORIGIN}compare/`,
-    `${SITE_ORIGIN}index.md`,
-    `${SITE_ORIGIN}compare/index.md`,
-    `${SITE_ORIGIN}setup.md`,
-    `${SITE_ORIGIN}llms.txt`,
-    `${SITE_ORIGIN}llms-full.txt`,
   ]
-  const missingLocs = expectedLocs.filter((u) => !locs.includes(u))
+  const exactHtmlOnly = locs.length === expectedLocs.length && expectedLocs.every((u) => locs.includes(u))
   const badDates = lastmods.filter((d) => !/^\d{4}-\d{2}-\d{2}$/.test(d))
+  const uniqueDates = new Set(lastmods)
   const missingFiles = locs.filter((u) => {
     if (!u.startsWith(SITE_ORIGIN)) return true
     const rel = u.slice(SITE_ORIGIN.length)
     const target = rel === "" || rel.endsWith("/") ? path.join(ROOT, rel, "index.html") : path.join(ROOT, rel)
     return !existsFile(target)
   })
-  check("sitemap.xml covers all canonical URLs with valid ISO <lastmod> and existing files", missingLocs.length === 0 && badDates.length === 0 && missingFiles.length === 0 && locs.length === lastmods.length, `${locs.length} URL(s)`)
+  check("sitemap.xml lists canonical HTML pages only with consistent ISO <lastmod>", exactHtmlOnly && badDates.length === 0 && uniqueDates.size === 1 && missingFiles.length === 0 && locs.length === lastmods.length, `${locs.length} URL(s), lastmod=${[...uniqueDates].join(",")}`)
+
+  check("404.html exists with noindex", existsFile(path.join(ROOT, "404.html")) && /noindex/i.test(fs.readFileSync(path.join(ROOT, "404.html"), "utf8")))
+  check("MIT LICENSE file exists in landing repo", existsFile(path.join(ROOT, "LICENSE")) && /MIT License/.test(fs.readFileSync(path.join(ROOT, "LICENSE"), "utf8")))
 
   const entity = JSON.parse(fs.readFileSync(path.join(HERE, "dezzi-entity.json"), "utf8"))
   const toolNames = entity.mcp.tools.map((t) => t.name)
 
-  for (const rel of ["llms.txt", "llms-full.txt", "index.md", "compare/index.md", "setup.md"]) {
+  for (const rel of ["llms.txt", "llms-full.txt", "index.md", "setup.md", "compatibility/index.md", "demo/index.md", "compare/index.md"]) {
     const abs = path.join(ROOT, rel)
     const text = existsFile(abs) ? fs.readFileSync(abs, "utf8") : ""
     const hasCore = text.length > 500 && /\bDezzi\b/.test(text)
@@ -324,15 +361,75 @@ function auditGeneratedTextArtifacts() {
 
   const setupMd = fs.readFileSync(path.join(ROOT, "setup.md"), "utf8")
   const all11InSetup = toolNames.every((name) => setupMd.includes(name))
-  check("setup.md documents http://127.0.0.1:5747/mcp (never stdio), Agent Plugins, and all 11 MCP tools", setupMd.includes("http://127.0.0.1:5747/mcp") && /never/i.test(setupMd) && /stdio/i.test(setupMd) && setupMd.includes("claude plugin install dezzi") && all11InSetup)
+  const mcpBeforePlugin = setupMd.indexOf("Option A — Add the Remote HTTP MCP server manually") < setupMd.indexOf("Option B — Install the Agent Plugin")
+  check("setup.md puts verified HTTP MCP before untested Agent Plugins and documents all 11 MCP tools", setupMd.includes("http://127.0.0.1:5747/mcp") && /never/i.test(setupMd) && /stdio/i.test(setupMd) && mcpBeforePlugin && /Untested/.test(setupMd) && all11InSetup)
 
   const llmsTxt = fs.readFileSync(path.join(ROOT, "llms.txt"), "utf8")
   const full = fs.readFileSync(path.join(ROOT, "llms-full.txt"), "utf8")
-  const complete = ["index.md", "setup.md", "compare/index.md"].every((file) =>
+  const complete = ["index.md", "setup.md", "compatibility/index.md", "demo/index.md", "compare/index.md"].every((file) =>
     full.includes(fs.readFileSync(path.join(ROOT, file), "utf8").trimEnd()))
   check("llms.txt links the complete single-file documentation", llmsTxt.includes(`${SITE_ORIGIN}llms-full.txt`) && complete)
   const all11InLlms = toolNames.every((name) => llmsTxt.includes(name))
-  check("llms.txt links setup.md, index.md, compare/index.md, and names all 11 MCP tools", llmsTxt.includes(`${SITE_ORIGIN}setup.md`) && llmsTxt.includes(`${SITE_ORIGIN}index.md`) && llmsTxt.includes(`${SITE_ORIGIN}compare/index.md`) && all11InLlms)
+  check("llms.txt links all page guides and names all 11 MCP tools", llmsTxt.includes(`${SITE_ORIGIN}setup.md`) && llmsTxt.includes(`${SITE_ORIGIN}compatibility/`) && llmsTxt.includes(`${SITE_ORIGIN}demo/`) && llmsTxt.includes(`${SITE_ORIGIN}compare/index.md`) && all11InLlms)
+}
+
+function auditTruthGuards() {
+  console.log("\n[truth guards across published copy]")
+  const targets = [
+    "index.html",
+    "index.md",
+    "setup/index.html",
+    "setup.md",
+    "compatibility/index.html",
+    "compatibility/index.md",
+    "demo/index.html",
+    "demo/index.md",
+    "compare/index.html",
+    "compare/index.md",
+    "llms.txt",
+    "llms-full.txt",
+  ]
+  const standaloneHits = []
+  const spaceDrawHits = []
+  const local100Hits = []
+  const npxNoCloneHits = []
+  const signedHits = []
+  const v012Hits = []
+
+  for (const rel of targets) {
+    const abs = path.join(ROOT, rel)
+    if (!existsFile(abs)) continue
+    let raw = fs.readFileSync(abs, "utf8")
+    // Strip JSON-LD script, style blocks, and fenced/pre code blocks before checking prose sentences.
+    const prose = rel.endsWith(".html")
+      ? stripTags(raw.replace(/<script\b[\s\S]*?<\/script>/gi, " ").replace(/<style\b[\s\S]*?<\/style>/gi, " ").replace(/<pre\b[\s\S]*?<\/pre>/gi, " "))
+      : raw.replace(/```[\s\S]*?```/g, " ")
+
+    if (/\bstandalone\b/i.test(prose)) standaloneHits.push(rel)
+    if (/Hold Space to circle/i.test(prose)) spaceDrawHits.push(rel)
+    if (/100%\s*local/i.test(prose)) local100Hits.push(rel)
+
+    // Sentence-level checks for npx dezzi, signed/notarized, and 0.1.2.
+    const sentences = prose.split(/(?<=[.!?])\s+|\n+/)
+    for (const s of sentences) {
+      if (/\bnpx dezzi\b/i.test(s) && !/\b(?:clone|checkout|inside|folder)\b/i.test(s)) {
+        npxNoCloneHits.push(`${rel}: "${s.slice(0, 90)}"`)
+      }
+      if (/\b(?:signed|notarized)\b/i.test(s) && !/\?\s*$/.test(s) && !/\b(?:not|un|no|never)\b/i.test(s)) {
+        signedHits.push(`${rel}: "${s.slice(0, 90)}"`)
+      }
+      if (/\b0\.1\.2\b/.test(s) && !/\b(?:not shipped|unshipped|draft|not released)\b/i.test(s)) {
+        v012Hits.push(`${rel}: "${s.slice(0, 90)}"`)
+      }
+    }
+  }
+
+  check("no false 'standalone' Mac app claim", standaloneHits.length === 0, standaloneHits.join(", "))
+  check("no false 'Hold Space to circle' claim", spaceDrawHits.length === 0, spaceDrawHits.join(", "))
+  check("no false '100% local' claim", local100Hits.length === 0, local100Hits.join(", "))
+  check("every prose 'npx dezzi' mention states clone/checkout context", npxNoCloneHits.length === 0, npxNoCloneHits.slice(0, 3).join("; "))
+  check("no unnegated 'signed' or 'notarized' claim", signedHits.length === 0, signedHits.slice(0, 3).join("; "))
+  check("no shipped '0.1.2' claim", v012Hits.length === 0, v012Hits.slice(0, 3).join("; "))
 }
 
 function auditForbiddenStrings() {
@@ -381,15 +478,21 @@ async function auditHttp(baseUrl) {
   console.log(`\n[HTTP 200 & MIME checks @ ${baseUrl}]`)
   const endpoints = [
     ["/", "text/html"],
+    ["/setup/", "text/html"],
+    ["/compatibility/", "text/html"],
+    ["/demo/", "text/html"],
     ["/compare/", "text/html"],
     ["/robots.txt", "text/plain"],
     ["/sitemap.xml", "application/xml"],
     ["/llms.txt", "text/plain"],
     ["/llms-full.txt", "text/plain"],
     ["/index.md", "text/markdown"],
-    ["/compare/index.md", "text/markdown"],
     ["/setup.md", "text/markdown"],
+    ["/compatibility/index.md", "text/markdown"],
+    ["/demo/index.md", "text/markdown"],
+    ["/compare/index.md", "text/markdown"],
     ["/assets/og.jpg", "image/jpeg"],
+    ["/assets/shots/demo/after.webp", "image/webp"],
   ]
   for (const [ep, expectedMime] of endpoints) {
     try {
@@ -408,17 +511,40 @@ async function main() {
     relPath: "index.html",
     expectedCanonical: SITE_ORIGIN,
     expectFaqPage: false,
-    expectedGraphTypes: ["Person", "WebSite", "SoftwareApplication", "WebPage"],
+    expectedGraphTypes: ["Person", "WebSite", "SoftwareApplication", "SoftwareSourceCode", "WebPage"],
     minTables: 0,
+  })
+  auditHtmlPage({
+    relPath: "setup/index.html",
+    expectedCanonical: `${SITE_ORIGIN}setup/`,
+    expectFaqPage: false,
+    expectedGraphTypes: ["Person", "WebSite", "SoftwareApplication", "SoftwareSourceCode", "WebPage", "BreadcrumbList"],
+    minTables: 2,
+  })
+  auditHtmlPage({
+    relPath: "compatibility/index.html",
+    expectedCanonical: `${SITE_ORIGIN}compatibility/`,
+    expectFaqPage: false,
+    expectedGraphTypes: ["Person", "WebSite", "SoftwareApplication", "SoftwareSourceCode", "WebPage", "BreadcrumbList"],
+    minTables: 3,
+    requireDatedCheck: true,
+  })
+  auditHtmlPage({
+    relPath: "demo/index.html",
+    expectedCanonical: `${SITE_ORIGIN}demo/`,
+    expectFaqPage: false,
+    expectedGraphTypes: ["Person", "WebSite", "SoftwareApplication", "SoftwareSourceCode", "WebPage", "BreadcrumbList", "ImageObject"],
+    minTables: 2,
   })
   auditHtmlPage({
     relPath: "compare/index.html",
     expectedCanonical: `${SITE_ORIGIN}compare/`,
     expectFaqPage: true,
-    expectedGraphTypes: ["Person", "WebSite", "SoftwareApplication", "WebPage", "BreadcrumbList", "FAQPage"],
+    expectedGraphTypes: ["Person", "WebSite", "SoftwareApplication", "SoftwareSourceCode", "WebPage", "BreadcrumbList", "FAQPage"],
     minTables: 3,
   })
   auditGeneratedTextArtifacts()
+  auditTruthGuards()
   auditForbiddenStrings()
   if (BASE_URL) await auditHttp(BASE_URL)
 

@@ -1,0 +1,879 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dezzi Compatibility &amp; Known Limitations — Frameworks, Agents &amp; Platforms</title>
+  <meta name="description" content="Dated compatibility matrix and known limitations for Dezzi v0.1.1: React (Next.js, Vite), Angular, plain HTML, Vue/Svelte status, Claude Code/Cursor/Codex MCP &amp; ACP, and macOS signing.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#000000">
+  <link rel="canonical" href="https://phil8-li.github.io/dezzi-landing-page/compatibility/">
+  <link rel="alternate" type="text/markdown" href="index.md" title="Dezzi Compatibility &amp; Known Limitations (Markdown)">
+  <link rel="alternate" type="text/plain" href="../llms.txt" title="Dezzi for AI Agents (llms.txt)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Dezzi">
+  <meta property="og:title" content="Dezzi Compatibility &amp; Known Limitations — Frameworks, Agents &amp; Platforms">
+  <meta property="og:description" content="Dated compatibility matrix and known limitations for Dezzi v0.1.1: React (Next.js, Vite), Angular, plain HTML, Vue/Svelte status, Claude Code/Cursor/Codex MCP &amp; ACP, and macOS signing.">
+  <meta property="og:url" content="https://phil8-li.github.io/dezzi-landing-page/compatibility/">
+  <meta property="og:image" content="https://phil8-li.github.io/dezzi-landing-page/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The headline &quot;Bring Dezzi to your vibe-coded apps.&quot; over the Dezzi editor on a running portfolio site: the headline selected, Layers on the left, the Design tab's Spacing box on the right, and the furry indigo Dezzi avatar holding the app's top edge.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dezzi Compatibility &amp; Known Limitations — Frameworks, Agents &amp; Platforms">
+  <meta name="twitter:description" content="Dated compatibility matrix and known limitations for Dezzi v0.1.1: React (Next.js, Vite), Angular, plain HTML, Vue/Svelte status, Claude Code/Cursor/Codex MCP &amp; ACP, and macOS signing.">
+  <meta name="twitter:image" content="https://phil8-li.github.io/dezzi-landing-page/assets/og.jpg">
+  <meta name="twitter:image:alt" content="The headline &quot;Bring Dezzi to your vibe-coded apps.&quot; over the Dezzi editor on a running portfolio site: the headline selected, Layers on the left, the Design tab's Spacing box on the right, and the furry indigo Dezzi avatar holding the app's top edge.">
+  <script type="module">
+    const track = () => import("../js/track.js").then(m => m.initTracking()).catch(() => {})
+    if (document.readyState === "complete") track()
+    else addEventListener("load", track, { once: true })
+  </script>
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" href="../assets/brand/mark.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/brand/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../assets/brand/icon-192.png">
+  <link rel="preload" href="../assets/fonts/InterVariable-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://phil8-li.github.io/dezzi-landing-page/#author",
+      "name": "Haoyang (Phil) Li",
+      "alternateName": [
+        "Phil Li",
+        "Haoyang Li",
+        "phil8-li"
+      ],
+      "url": "https://www.haoyangli.com/",
+      "sameAs": [
+        "https://www.haoyangli.com/",
+        "https://github.com/phil8-li"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://phil8-li.github.io/dezzi-landing-page/#website",
+      "url": "https://phil8-li.github.io/dezzi-landing-page/",
+      "name": "Dezzi",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://phil8-li.github.io/dezzi-landing-page/#author"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://phil8-li.github.io/dezzi-landing-page/#dezzi",
+      "name": "Dezzi",
+      "description": "Dezzi is an open-source agentic design tool. Visually edit running React, Angular, or HTML apps like Figma and send edits to your coding agent via MCP.",
+      "disambiguatingDescription": "Open-source (MIT), local-first agentic design tool and Figma-like visual editor that attaches to running React (Next.js, Vite with React), Angular, and plain HTML dev servers over a 127.0.0.1 loopback proxy and hands visual edits and notes to coding agents via ACP or remote HTTP MCP. Host apps never import Dezzi and 0 KB ships to production; local dev state lives in .local/dezzi/.",
+      "applicationCategory": "DeveloperApplication",
+      "applicationSubCategory": "Agentic design tool",
+      "operatingSystem": "macOS, Linux, Windows (CLI from git clone; GitHub Actions CI configured for Ubuntu and macOS, currently disabled; last local macOS run 2026-12-25)",
+      "softwareRequirements": "Node.js 20.9+",
+      "softwareVersion": "0.1.1",
+      "license": "https://opensource.org/licenses/MIT",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "url": "https://phil8-li.github.io/dezzi-landing-page/",
+      "downloadUrl": "https://github.com/phil8-li/dezzi/releases/latest/download/Dezzi-for-Mac.dmg",
+      "featureList": [
+        "Zero-import local loopback proxy (127.0.0.1) adding 0 KB to production builds (local state in .local/dezzi/)",
+        "Figma-like visual editing for layout, spacing, typography, color, radius, effects, and delete on React, Angular, and HTML apps",
+        "Nested four-side box-model spacing editor with live design-token snapping, page rulers, and Option-hover gap measurement",
+        "Project design system support: Tailwind CSS v3/v4, CSS custom properties, shadcn/ui tokens, icon sets, DESIGN.md, and built-in DS linting",
+        "Multi-route Canvas view showing up to 16 routes of your running app on one board",
+        "Pinned comments and freehand drawing in Notes mode packaged into one brief with source locations when matched",
+        "Local ACP agent runs (Claude Code, Cursor, Codex, Gemini CLI, Antigravity) with streamed progress and checkpointed Undo",
+        "Remote HTTP MCP server (11 tools at http://127.0.0.1:5747/mcp) and SEP-1865 MCP App side panel (verified in Antigravity 2.35.1)",
+        "macOS Electron Dock app (unsigned in v0.1.1) and cross-platform CLI run from a git clone (Node.js 20.9+)"
+      ],
+      "author": {
+        "@id": "https://phil8-li.github.io/dezzi-landing-page/#author"
+      },
+      "publisher": {
+        "@id": "https://phil8-li.github.io/dezzi-landing-page/#author"
+      },
+      "sameAs": [
+        "https://github.com/phil8-li/dezzi",
+        "https://github.com/phil8-li/dezzi-landing-page",
+        "https://github.com/phil8-li/dezzi/releases/latest"
+      ],
+      "dateModified": "2026-12-25"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://phil8-li.github.io/dezzi-landing-page/#source",
+      "name": "Dezzi source code",
+      "codeRepository": "https://github.com/phil8-li/dezzi",
+      "license": "https://opensource.org/licenses/MIT",
+      "programmingLanguage": [
+        "TypeScript",
+        "JavaScript"
+      ],
+      "targetProduct": {
+        "@id": "https://phil8-li.github.io/dezzi-landing-page/#dezzi"
+      },
+      "author": {
+        "@id": "https://phil8-li.github.io/dezzi-landing-page/#author"
+      },
+      "dateModified": "2026-12-25"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://phil8-li.github.io/dezzi-landing-page/compatibility/#webpage",
+      "url": "https://phil8-li.github.io/dezzi-landing-page/compatibility/",
+      "name": "Dezzi Compatibility & Known Limitations — Frameworks, Agents & Platforms",
+      "description": "Dated compatibility matrix and known limitations for Dezzi v0.1.1: React (Next.js, Vite), Angular, plain HTML, Vue/Svelte status, Claude Code/Cursor/Codex MCP & ACP, and macOS signing.",
+      "isPartOf": {
+        "@id": "https://phil8-li.github.io/dezzi-landing-page/#website"
+      },
+      "about": {
+        "@id": "https://phil8-li.github.io/dezzi-landing-page/#dezzi"
+      },
+      "inLanguage": "en",
+      "dateModified": "2026-12-25"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://phil8-li.github.io/dezzi-landing-page/compatibility/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Dezzi",
+          "item": "https://phil8-li.github.io/dezzi-landing-page/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Compatibility & limits",
+          "item": "https://phil8-li.github.io/dezzi-landing-page/compatibility/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+    @font-face {
+      font-family: "Inter";
+      src: url("../assets/fonts/InterVariable-latin.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Instrument Sans";
+      src: url("../assets/fonts/InstrumentSans-latin.woff2") format("woff2");
+      font-weight: 400 700;
+      font-display: swap;
+    }
+    :root {
+      color-scheme: dark;
+      --bg: #000;
+      --band-alt: #0b0b0b;
+      --elev: #141414;
+      --line: rgb(255 255 255 / 0.08);
+      --line-strong: rgb(255 255 255 / 0.14);
+      --text: #fafafa;
+      --text-2: #a1a1aa;
+      --text-3: #8a8a93;
+      --accent: #798cff;
+      --accent-text: #90a3ff;
+      --accent-fill: #4a5df9;
+      --accent-on: #fff;
+      --add: #7ee2a8;
+      --warn: #f0b866;
+      --del: #f38ba8;
+      --nav-frost: rgb(0 0 0 / 0.74);
+      --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      --display: "Instrument Sans", var(--font);
+      --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+      --wrap: 1120px;
+      --wrap-wide: 1240px;
+      --gutter: clamp(20px, 4vw, 40px);
+      --radius-control: 10px;
+      --radius-frame: 20px;
+      --radius-table: 14px;
+      --ease-hover: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 16px;
+      line-height: 1.625;
+      font-feature-settings: "cv11", "ss01";
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+      scroll-padding-top: 80px;
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body { margin: 0; background: var(--bg); color: var(--text); overflow-x: clip; }
+    img { display: block; max-width: 100%; height: auto; }
+    a {
+      color: var(--text);
+      text-decoration-color: rgb(255 255 255 / 0.3);
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+      transition: color 150ms var(--ease-hover), text-decoration-color 150ms var(--ease-hover);
+    }
+    a:hover { text-decoration-color: currentColor; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+    .skip {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 100;
+      padding: 10px 14px;
+      border-radius: var(--radius-control);
+      background: var(--text);
+      color: #0b0b0b;
+      font-weight: 600;
+      text-decoration: none;
+      transform: translateY(-200%);
+    }
+    .skip:focus-visible { transform: none; }
+    .wrap {
+      width: 100%;
+      max-width: calc(var(--wrap-wide) + 2 * var(--gutter));
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--nav-frost);
+      -webkit-backdrop-filter: blur(18px) saturate(1.6);
+      backdrop-filter: blur(18px) saturate(1.6);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      min-height: 64px;
+      padding-block: 10px;
+      flex-wrap: wrap;
+    }
+    .brand-group { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 36px;
+      text-decoration: none;
+      font: 600 15px/1 var(--display);
+      letter-spacing: -0.02em;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .crumb-sep { color: var(--text-3); font-family: var(--mono); font-size: 13px; }
+    .crumb-cur { color: var(--text-2); font-size: 14px; white-space: nowrap; }
+    .nav-links { display: flex; align-items: center; gap: 14px 18px; flex-wrap: wrap; }
+    .nav-links a:not(.btn) {
+      text-decoration: none;
+      color: var(--text-2);
+      font-size: 14px;
+      white-space: nowrap;
+      min-height: 28px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .nav-links a:not(.btn):hover,
+    .nav-links a[aria-current="page"] { color: var(--text); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: var(--radius-control);
+      font: 500 15px/1 var(--font);
+      letter-spacing: -0.01em;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 150ms var(--ease-hover), border-color 150ms var(--ease-hover);
+    }
+    .btn-sm { min-height: 36px; padding: 0 14px; font-size: 14px; }
+    .btn-primary { background: var(--text); color: #0b0b0b; }
+    .btn-primary:hover { background: #fff; text-decoration: none; }
+    .btn-secondary {
+      background: rgb(255 255 255 / 0.03);
+      color: var(--text);
+      border: 1px solid var(--line-strong);
+    }
+    .btn-secondary:hover { background: rgb(255 255 255 / 0.07); text-decoration: none; }
+    .band { width: 100%; padding-block: clamp(48px, 6.5vw, 88px); border-bottom: 1px solid var(--line); }
+    .band-0 { background: var(--bg); }
+    .band-1 { background: var(--band-alt); }
+    .hero { padding-block: clamp(48px, 6.5vw, 84px) clamp(38px, 5vw, 60px); }
+    h1 {
+      margin: 0 0 16px;
+      font: 500 clamp(32px, 4.6vw, 54px)/1.12 var(--display);
+      letter-spacing: -0.035em;
+      color: var(--text);
+      text-wrap: balance;
+      max-width: 24ch;
+    }
+    .lead {
+      margin: 0 0 24px;
+      font-size: clamp(16px, 1.3vw, 18px);
+      line-height: 1.62;
+      color: var(--text-2);
+      max-width: 72ch;
+      text-wrap: pretty;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px 12px; margin-bottom: 22px; }
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      font-size: 14px;
+      color: var(--text-3);
+    }
+    .meta-strip a { color: var(--text-2); display: inline-flex; align-items: center; min-height: 28px; }
+    .meta-strip a:hover { color: var(--text); }
+    .section-head { margin-bottom: 24px; }
+    h2 {
+      margin: 0 0 10px;
+      font: 500 clamp(24px, 3vw, 38px)/1.14 var(--display);
+      letter-spacing: -0.03em;
+      color: var(--text);
+      text-wrap: balance;
+    }
+    .section-summary {
+      margin: 0;
+      font-size: 15.5px;
+      line-height: 1.6;
+      color: var(--text-2);
+      max-width: 74ch;
+      text-wrap: pretty;
+    }
+    h3 {
+      margin: 0 0 8px;
+      font: 600 18px/1.3 var(--display);
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+    .sub-heading { margin: 32px 0 12px; }
+    .notice {
+      margin: 18px 0 0;
+      padding: 16px 20px;
+      border: 1px solid var(--line-strong);
+      border-left: 3px solid var(--warn);
+      border-radius: var(--radius-control);
+      background: rgb(255 255 255 / 0.025);
+      font-size: 14.5px;
+      line-height: 1.58;
+      color: var(--text-2);
+      max-width: 78ch;
+    }
+    .notice strong { color: var(--text); }
+    .scroll-hint { display: none; margin: 0 0 10px; font-family: var(--mono); font-size: 13px; color: var(--text-3); }
+    @media (max-width: 1180px) { .scroll-hint { display: block; } }
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-table);
+      background: var(--bg);
+    }
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      text-align: left;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    caption {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+    .compare-table { min-width: 1120px; font-size: 13.5px; line-height: 1.48; }
+    .support-table { min-width: 680px; }
+    thead th {
+      padding: 13px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      border-bottom: 1px solid var(--line-strong);
+      vertical-align: bottom;
+    }
+    tbody th, tbody td {
+      padding: 13px 14px;
+      vertical-align: top;
+      border-bottom: 1px solid var(--line);
+    }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+    tbody th { font-weight: 500; color: var(--text); width: 170px; }
+    tbody td { color: var(--text-2); }
+    .compare-table thead th:first-child,
+    .compare-table tbody th,
+    .support-table thead th:first-child,
+    .support-table tbody th {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      background: var(--bg);
+      border-right: 1px solid var(--line);
+    }
+    .compare-table .col-dezzi {
+      background: var(--elev);
+      color: var(--text);
+      border-left: 1px solid var(--line-strong);
+      border-right: 1px solid var(--line-strong);
+    }
+    .compare-table thead .col-dezzi { box-shadow: inset 0 2px 0 0 var(--accent); }
+    .dezzi-tag { display: inline-flex; align-items: center; gap: 7px; color: var(--accent-text); }
+    .dezzi-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex: none; }
+    .status-ok { color: var(--add); font-weight: 500; }
+    .status-no { color: var(--del); font-weight: 500; }
+    .status-warn { color: var(--warn); font-weight: 500; }
+    .table-note {
+      margin: 14px 0 0;
+      font-size: 14px;
+      line-height: 1.58;
+      color: var(--text-3);
+      max-width: 84ch;
+    }
+    code {
+      font-family: var(--mono);
+      font-size: 0.88em;
+      color: var(--text);
+      word-break: break-word;
+    }
+    pre.code-box {
+      margin: 12px 0 0;
+      padding: 16px 18px;
+      overflow-x: auto;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-table);
+      background: var(--elev);
+      color: var(--text);
+      font: 13px/1.62 var(--mono);
+    }
+    pre.code-box:focus-visible,
+    .table-scroll:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+    pre.code-box code { font-size: inherit; word-break: normal; }
+    .diff-del { color: var(--del); display: block; }
+    .diff-add { color: var(--add); display: block; }
+    .fit-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-frame);
+      overflow: hidden;
+      background: rgb(255 255 255 / 0.02);
+    }
+    .fit-cell { padding: 24px; border-bottom: 1px solid var(--line); }
+    .fit-cell:nth-child(odd) { border-right: 1px solid var(--line); }
+    .fit-cell.span-2 { grid-column: 1 / -1; border-right: 0; border-bottom: 0; }
+    .fit-cell p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--text-2); text-wrap: pretty; }
+    @media (max-width: 760px) {
+      .fit-grid { grid-template-columns: minmax(0, 1fr); }
+      .fit-cell:nth-child(odd) { border-right: 0; }
+      .fit-cell.span-2 { grid-column: auto; }
+    }
+    .alt-heading { margin-top: 40px; margin-bottom: 16px; }
+    .alt-list {
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-frame);
+      overflow: hidden;
+      background: rgb(255 255 255 / 0.02);
+    }
+    .alt-row {
+      display: grid;
+      grid-template-columns: minmax(190px, 260px) minmax(0, 1fr);
+      gap: 8px 24px;
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--line);
+    }
+    .alt-row:last-child { border-bottom: 0; }
+    .alt-name { margin: 0; font: 600 15.5px/1.4 var(--display); color: var(--text); }
+    .alt-body { margin: 0; font-size: 15px; line-height: 1.6; color: var(--text-2); text-wrap: pretty; }
+    @media (max-width: 680px) {
+      .alt-row { grid-template-columns: minmax(0, 1fr); padding: 16px 18px; }
+    }
+    .tools-list {
+      margin: 14px 0 0;
+      padding: 20px 24px 20px 40px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-table);
+      background: rgb(255 255 255 / 0.02);
+      display: grid;
+      gap: 10px;
+      font-size: 14.5px;
+      color: var(--text-2);
+    }
+    .shot-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    @media (max-width: 960px) { .shot-grid { grid-template-columns: minmax(0, 1fr); } }
+    .shot-card {
+      margin: 0;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-table);
+      overflow: hidden;
+      background: var(--elev);
+    }
+    .shot-card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+    .shot-card figcaption {
+      padding: 12px 14px;
+      border-top: 1px solid var(--line);
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--text-2);
+    }
+    .shot-card figcaption strong { color: var(--text); }
+    .qa-list { border-top: 1px solid var(--line-strong); }
+    .qa-item { padding-block: 22px; border-bottom: 1px solid var(--line); }
+    .qa-item h3 { margin: 0 0 10px; font-size: 18.5px; font-weight: 500; }
+    .qa-a { margin: 0; font-size: 15.5px; line-height: 1.65; color: var(--text-2); max-width: 78ch; text-wrap: pretty; }
+    .site-footer { background: var(--bg); padding-block: clamp(40px, 5vw, 64px); }
+    .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px 28px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--line);
+    }
+    .footer-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      font-size: 14px;
+    }
+    .footer-links a { color: var(--text-2); text-decoration: none; min-height: 28px; display: inline-flex; align-items: center; }
+    .footer-links a:hover { color: var(--text); text-decoration: underline; }
+    .footer-meta {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 18px;
+      font-size: 13.5px;
+      color: var(--text-3);
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-nav">
+    <div class="wrap nav-inner">
+      <div class="brand-group">
+        <a class="brand" href="../"><img src="../assets/brand/mark.svg" width="24" height="24" alt="">Dezzi</a>
+        <span class="crumb-sep" aria-hidden="true">/</span>
+        <span class="crumb-cur">Compatibility &amp; limits</span>
+      </div>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../setup/">Setup</a>
+        <a href="../compatibility/" aria-current="page">Compatibility</a>
+        <a href="../demo/">Demo</a>
+        <a href="../compare/">Compare</a>
+        <a class="btn btn-primary btn-sm" href="https://github.com/phil8-li/dezzi/releases/latest/download/Dezzi-for-Mac.dmg">Download for Mac</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="band band-0 hero" aria-labelledby="page-title">
+      <div class="wrap">
+        <h1 id="page-title">Dezzi Compatibility &amp; Known Limitations</h1>
+        <p class="lead">Dezzi is an open-source (MIT) agentic design tool for running React (Next.js App and Pages Router, Vite with React), Angular, and plain HTML apps on <code>127.0.0.1</code>. Every visual edit goes to your coding agent—Dezzi does not write Tailwind classes or template edits directly to source files.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="../setup/">Setup guide</a>
+          <a class="btn btn-secondary" href="../demo/">See verified live edit</a>
+          <a class="btn btn-secondary" href="../compare/">Compare tools</a>
+          <a class="btn btn-secondary" href="https://github.com/phil8-li/dezzi" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <div class="meta-strip">
+          <span>Checked against <code>main</code> 973eb38 on <time datetime="2026-12-25">December 25, 2026</time></span>
+          <span>Shipped release: v0.1.1 (internal manifests: 0.1.0)</span>
+          <a href="index.md">Read as Markdown</a>
+          <a href="../llms.txt">llms.txt</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-1" id="frameworks" aria-labelledby="h-frameworks">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="h-frameworks">Framework support</h2>
+          <p class="section-summary">Checked against <code>main</code> <code>973eb38</code> on 2026-12-25. Vue, Svelte, Solid, and Astro are not supported today.</p>
+        </div>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Framework compatibility table">
+          <table class="support-table">
+            <caption>Dezzi framework compatibility checked against main 973eb38 on 2026-12-25</caption>
+            <thead>
+              <tr>
+                <th scope="col">Framework</th>
+                <th scope="col">Status</th>
+                <th scope="col">Runtime</th>
+                <th scope="col">Limit to state</th>
+              </tr>
+            </thead>
+            <tbody>
+            <tr>
+              <th scope="row">React + Next.js</th>
+              <td><span class="status-ok">Supported</span></td>
+              <td>App Router and Pages Router; no next.config changes required</td>
+              <td>Source match can be ranked rather than certain; every visual edit goes to your coding agent (Tailwind briefs also name the class to change).</td>
+            </tr>
+            <tr>
+              <th scope="row">React + Vite</th>
+              <td><span class="status-ok">Supported</span></td>
+              <td>Local Vite dev server running React</td>
+              <td>Vite support means Vite with React only.</td>
+            </tr>
+            <tr>
+              <th scope="row">Angular</th>
+              <td><span class="status-ok">Supported</span></td>
+              <td>Angular CLI / @angular/core apps detected from package.json</td>
+              <td>Angular edits go to your coding agent. If two template elements match equally, Dezzi names only the component file.</td>
+            </tr>
+            <tr>
+              <th scope="row">Plain HTML</th>
+              <td><span class="status-ok">Supported</span></td>
+              <td>Any local static HTTP server (python3 -m http.server, npx serve); no package.json required</td>
+              <td>Start your own static server; plain HTML has no framework component names.</td>
+            </tr>
+            <tr>
+              <th scope="row">Vue, Svelte, Solid, Astro</th>
+              <td><span class="status-no">Not supported</span></td>
+              <td>Not supported</td>
+              <td>Not supported. A project with a root index.html opens as plain HTML by fallback; without one it falls back to React.</td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-0" id="agents" aria-labelledby="h-agents">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="h-agents">Coding agents &amp; MCP clients</h2>
+          <p class="section-summary">Connect one waiting agent per Dezzi over Streamable HTTP at <code>http://127.0.0.1:5747/mcp</code> (never stdio). Direct ACP launch of Claude Code and Codex needs their global ACP adapter package.</p>
+        </div>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Coding agent compatibility table">
+          <table class="support-table">
+            <caption>Coding agents and MCP clients supported by Dezzi</caption>
+            <thead>
+              <tr>
+                <th scope="col">Coding agent</th>
+                <th scope="col">Local ACP runs</th>
+                <th scope="col">Remote HTTP MCP</th>
+                <th scope="col">Agent Plugin</th>
+                <th scope="col">MCP App panel</th>
+              </tr>
+            </thead>
+            <tbody>
+            <tr>
+              <th scope="row">Claude Code</th>
+              <td>Yes — install adapter first: npm install -g @agentclientprotocol/claude-agent-acp</td>
+              <td><code>claude mcp add --transport http dezzi http://127.0.0.1:5747/mcp</code></td>
+              <td><code>claude plugin install dezzi --marketplace phil8-li/dezzi (Untested)</code></td>
+              <td>No (uses wait_for_change loop)</td>
+            </tr>
+            <tr>
+              <th scope="row">Cursor</th>
+              <td>Yes (agent acp)</td>
+              <td><code>.cursor/mcp.json with http://127.0.0.1:5747/mcp</code></td>
+              <td><code>cp -R ~/dezzi/plugin ~/.cursor/plugins/local/dezzi (Untested)</code></td>
+              <td>Host supports MCP Apps (Dezzi panel untested)</td>
+            </tr>
+            <tr>
+              <th scope="row">Codex</th>
+              <td>Yes — install adapter first: npm install -g @agentclientprotocol/codex-acp</td>
+              <td><code>Remote HTTP MCP at http://127.0.0.1:5747/mcp</code></td>
+              <td><code>codex plugin marketplace add phil8-li/dezzi (Untested)</code></td>
+              <td>No (uses wait_for_change loop)</td>
+            </tr>
+            <tr>
+              <th scope="row">Gemini CLI</th>
+              <td>Yes (gemini --acp)</td>
+              <td><code>Remote HTTP MCP at http://127.0.0.1:5747/mcp</code></td>
+              <td><code>Connect via remote HTTP MCP + plugin/skills/dezzi/SKILL.md</code></td>
+              <td>No (uses wait_for_change loop)</td>
+            </tr>
+            <tr>
+              <th scope="row">Antigravity</th>
+              <td>Yes (agy acp)</td>
+              <td><code>~/.gemini/config/mcp_config.json with http://127.0.0.1:5747/mcp</code></td>
+              <td><code>agy plugin install ~/dezzi/plugin (Untested)</code></td>
+              <td>Yes (verified in Antigravity 2.35.1)</td>
+            </tr>
+            <tr>
+              <th scope="row">VS Code (GitHub Copilot)</th>
+              <td>No (connect via HTTP MCP)</td>
+              <td><code>.vscode/mcp.json (type: http, url: http://127.0.0.1:5747/mcp)</code></td>
+              <td><code>Uses remote HTTP MCP + plugin/skills/dezzi/SKILL.md</code></td>
+              <td>Host supports MCP Apps (Dezzi panel untested)</td>
+            </tr>
+            <tr>
+              <th scope="row">OpenCode &amp; any HTTP MCP client</th>
+              <td>No (connect via HTTP MCP)</td>
+              <td><code>Remote HTTP MCP at http://127.0.0.1:5747/mcp</code></td>
+              <td><code>Uses remote HTTP MCP + plugin/skills/dezzi/SKILL.md</code></td>
+              <td>Depends on host SEP-1865 support</td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-1" id="platforms" aria-labelledby="h-platforms">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="h-platforms">Platforms &amp; packaging status</h2>
+          <p class="section-summary">Shipped GitHub release is tagged v0.1.1 (published 2026-12-15); package.json and plugin manifests inside it report 0.1.0. Version 0.1.2 is an unshipped draft and is not released. Updates follow main, not release tags.</p>
+        </div>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Platform and packaging compatibility table">
+          <table class="support-table">
+            <caption>Dezzi platform and packaging support</caption>
+            <thead>
+              <tr>
+                <th scope="col">Platform / Package</th>
+                <th scope="col">Status</th>
+                <th scope="col">Verified behavior &amp; requirements</th>
+              </tr>
+            </thead>
+            <tbody>
+            <tr>
+              <th scope="row">macOS (git clone + CLI / Dock app)</th>
+              <td><span class="status-ok">Supported (verified locally 2026-12-25)</span></td>
+              <td>Run npx dezzi or node desktop/mac/install.mjs from a git clone. Avoids macOS unsigned-download quarantine prompts; needs Node.js 20.9+. GitHub Actions CI is configured for macOS and Ubuntu in the repo but currently disabled on phil8-li/dezzi (last main CI run 2026-10-23); verified by full local macOS test run on 2026-12-25 (153 passed, 4 skipped, 0 failed across 157 suites run).</td>
+            </tr>
+            <tr>
+              <th scope="row">macOS (.dmg / .zip download, v0.1.1)</th>
+              <td><span class="status-warn">Supported — unsigned &amp; unnotarized</span></td>
+              <td>Not signed or notarized in v0.1.1. macOS asks you to confirm once (or run Install Dezzi.command with bash). Needs Node.js 20.9+, runs npm ci, and fetches Electron (~105 MB).</td>
+            </tr>
+            <tr>
+              <th scope="row">Linux (Ubuntu)</th>
+              <td><span class="status-warn">Supported (CI configured, currently disabled)</span></td>
+              <td>Run npx dezzi inside a git clone with Node.js 20.9+. Browser editor only (no packaged desktop installer). GitHub Actions CI is configured for Ubuntu and macOS in the repo but currently disabled on phil8-li/dezzi (last main CI run 2026-10-23); last full local test run was on macOS on 2026-12-25.</td>
+            </tr>
+            <tr>
+              <th scope="row">Windows</th>
+              <td><span class="status-warn">Expected to run — untested</span></td>
+              <td>Expected to run from a git clone with Node.js 20.9+, but not covered by our local tests or CI (GitHub Actions CI is configured for Ubuntu and macOS only and is currently disabled).</td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-0" id="limits" aria-labelledby="h-limits">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="h-limits">Known limitations</h2>
+          <p class="section-summary">Verified against shipped code on 2026-12-25 (including reconciled repository issues #14, #15, #16, and #17).</p>
+        </div>
+        <div class="fit-grid">
+        <article class="fit-cell">
+          <h3>Not published on npm</h3>
+          <p>Dezzi has &quot;private&quot;: true in package.json. Always clone the repository, run npm install inside the checkout, and run npx dezzi from inside that clone. Running npx dezzi outside a clone fails.</p>
+        </article>
+        <article class="fit-cell">
+          <h3>Every visual edit goes to your coding agent (React, Tailwind, Angular)</h3>
+          <p>Dezzi does not write Tailwind classes or JSX/Angular template edits directly to source files. Every visual edit becomes a structured note for your coding agent; on Tailwind projects, the brief also names the class to change. Dezzi itself writes files only for one-click DS lint fixes, saved control defaults, and Undo.</p>
+        </article>
+        <article class="fit-cell">
+          <h3>One waiting MCP agent per Dezzi</h3>
+          <p>Sent changes are not claimed when read. Two agents waiting on wait_for_change at the same time both receive the same change (verified by test/mcp-handoff-cases.mjs).</p>
+        </article>
+        <article class="fit-cell">
+          <h3>Source matching can be ranked or absent</h3>
+          <p>Dezzi gives exact source file and line locations when it can match the element cleanly. When uncertain, the brief lists up to three ranked Probable source candidates (or none). On Angular, if two template elements match equally, Dezzi names only the component file.</p>
+        </article>
+        <article class="fit-cell">
+          <h3>Canvas board shows up to 16 routes</h3>
+          <p>Canvas view renders at most 16 pages on one board. Dynamic routes appear when a link in the app points to a concrete page URL.</p>
+        </article>
+        <article class="fit-cell">
+          <h3>Undo requires git and uses a two-step conflict flow</h3>
+          <p>Checkpointed Undo for local ACP runs requires a git repository. If any file was edited after the run ended, clicking Undo changes nothing first, names the conflicting file, and offers Undo the rest as a second step.</p>
+        </article>
+        <article class="fit-cell">
+          <h3>Local state folder in your project</h3>
+          <p>Your app never imports Dezzi and 0 KB ships to production, and package.json stays untouched when run from a separate git clone. Dezzi writes local development state (briefs, options, endpoint.json) to .local/dezzi/ in the host project; add .local/dezzi/ to .gitignore.</p>
+        </article>
+        <article class="fit-cell">
+          <h3>Network boundaries (updates and your agent)</h3>
+          <p>Dezzi binds strictly to 127.0.0.1 and collects zero telemetry, accounts, or API keys. Two external connections still happen: Dezzi checks GitHub for updates on main (disable with DEZZI_NO_UPDATE_CHECK=1; applying an update requires your click), and your coding agent connects to its own model service under your sign-in.</p>
+        </article>
+        <article class="fit-cell">
+          <h3>Mac download signing &amp; version drift</h3>
+          <p>The public v0.1.1 Mac download is not signed or notarized and fetches Electron (~105 MB) using Node.js 20.9+. Files inside v0.1.1 report version 0.1.0, updates follow main rather than tags, and 0.1.2 is an unshipped draft.</p>
+        </article>
+        <article class="fit-cell">
+          <h3>Agent plugins are currently untested</h3>
+          <p>Install steps in docs/agent-plugin.md for Claude Code, Codex, Cursor, and Antigravity are marked Untested. Use manual remote HTTP MCP configuration as the primary setup path.</p>
+        </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-row">
+        <a class="brand" href="../"><img src="../assets/brand/mark.svg" width="24" height="24" alt="">Dezzi</a>
+        <ul class="footer-links">
+          <li><a href="../">Home</a></li>
+          <li><a href="../setup/">Setup</a></li>
+          <li><a href="../compatibility/">Compatibility</a></li>
+          <li><a href="../demo/">Live edit demo</a></li>
+          <li><a href="../compare/">Compare</a></li>
+          <li><a href="index.md">Read as Markdown</a></li>
+          <li><a href="../llms.txt">llms.txt</a></li>
+          <li><a href="https://github.com/phil8-li/dezzi" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
+      <div class="footer-meta">
+        <span>Dezzi — Open-source agentic design tool · MIT License · Release v0.1.1</span>
+        <span>Checked against main 973eb38 · Updated <time datetime="2026-12-25">December 25, 2026</time></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

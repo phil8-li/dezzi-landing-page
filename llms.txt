@@ -2,31 +2,37 @@
 
 > Dezzi is an open-source agentic design tool. Visually edit running React, Angular, or HTML apps like Figma and send edits to your coding agent via MCP.
 
-Open-source (MIT), local-first agentic design tool and Figma-like visual editor that attaches to running React (Next.js, Vite), Angular, and HTML dev servers over a 127.0.0.1 loopback proxy and hands edits and notes to coding agents via ACP or remote HTTP MCP. Host apps never import Dezzi and 0 KB ships to production.
+Open-source (MIT), local-first agentic design tool and Figma-like visual editor that attaches to running React (Next.js, Vite with React), Angular, and plain HTML dev servers over a 127.0.0.1 loopback proxy and hands visual edits and notes to coding agents via ACP or remote HTTP MCP. Host apps never import Dezzi and 0 KB ships to production; local dev state lives in .local/dezzi/.
 
 ## Start Here (Coding Agents & Overview)
 
-- [Coding-Agent Setup Guide (setup.md)](https://phil8-li.github.io/dezzi-landing-page/setup.md): Step-by-step setup for Claude Code, Cursor, Codex, Gemini CLI, Antigravity, VS Code Copilot, and any remote HTTP MCP client at `http://127.0.0.1:5747/mcp`.
-- [Full documentation (llms-full.txt)](https://phil8-li.github.io/dezzi-landing-page/llms-full.txt): Homepage, coding-agent setup and comparison in one file.
-- [Dezzi Homepage (Markdown)](https://phil8-li.github.io/dezzi-landing-page/index.md): Complete homepage content including all 5 visual editor stages, loopback privacy facts, and browser/Mac install commands.
-- [Compare Dezzi vs Other Agentic Design Tools](https://phil8-li.github.io/dezzi-landing-page/compare/index.md): Honest side-by-side matrix (Dezzi vs Onlook, Stagewise, Lovable, v0, Figma, Builder.io Code, Browser DevTools), framework/agent support, and 12 FAQs.
+- [Setup Guide (HTML)](https://phil8-li.github.io/dezzi-landing-page/setup/) ([Markdown: setup.md](https://phil8-li.github.io/dezzi-landing-page/setup.md)): Clone Dezzi (not published on npm), connect remote HTTP MCP at `http://127.0.0.1:5747/mcp`, install Claude Code / Codex ACP adapters, and check Mac download status.
+- [Compatibility & Known Limitations (HTML)](https://phil8-li.github.io/dezzi-landing-page/compatibility/) ([Markdown](https://phil8-li.github.io/dezzi-landing-page/compatibility/index.md)): Dated matrix (checked 2026-12-25 against `main` `973eb38`) covering frameworks, coding agents, platforms, and known limits.
+- [Reproducible Live Edit Demo (HTML)](https://phil8-li.github.io/dezzi-landing-page/demo/) ([Markdown](https://phil8-li.github.io/dezzi-landing-page/demo/index.md)): Verified React edit, real `wait_for_change` brief, reviewed 1-line git diff, and HMR verification.
+- [Compare Dezzi vs Other Agentic Design Tools (HTML)](https://phil8-li.github.io/dezzi-landing-page/compare/) ([Markdown](https://phil8-li.github.io/dezzi-landing-page/compare/index.md)): Dated side-by-side matrix with primary sources and 12 FAQs.
+- [Dezzi Homepage (Markdown)](https://phil8-li.github.io/dezzi-landing-page/index.md): Concise mirror of the homepage.
+- [Full documentation (llms-full.txt)](https://phil8-li.github.io/dezzi-landing-page/llms-full.txt): Homepage, setup, compatibility, demo, and comparison in one file.
 
 ## Core Technical Facts
 
-- **Frameworks:** React (Next.js App & Pages Router, Vite), Angular, plain HTML.
-- **Host app footprint:** 0 KB in production; zero host imports; `package.json` untouched.
-- **Privacy & security:** Loopback-only (`127.0.0.1`), 0 accounts, 0 API keys, 0 telemetry, MIT License.
-- **MCP endpoint:** `http://127.0.0.1:5747/mcp` (Streamable HTTP, 11 tools: `wait_for_change`, `list_changes`, `get_change`, `resolve_change`, `update_change`, `list_unsent`, `select_element`, `propose_options`, `apps`, `open_dezzi`, `get_selection`).
-- **Local ACP agents:** Claude Code, Cursor, Codex, Gemini CLI, Antigravity (with checkpointed one-click Undo).
-- **MCP App panel:** `open_dezzi` renders `ui://dezzi/editor.html` beside chat in SEP-1865 hosts (verified in Antigravity).
-- **Platforms:** macOS Electron Dock app (`Dezzi-for-Mac.dmg`) + cross-platform CLI (`npx dezzi`, Node.js 20.9+).
+- **Shipped version:** GitHub release `v0.1.1` (internal files report `0.1.0`; `0.1.2` is not shipped).
+- **Install:** Not published on npm. From a git clone, run `npm install` and `npx dezzi` (Node.js 20.9+).
+- **Mac download:** The Mac download is not signed or notarized. macOS asks you to confirm it once, or you can run the installer with bash. It needs Node.js 20.9 or later and fetches Electron (about 105 MB) during setup. A git clone avoids the prompt.
+- **Frameworks:** React (Next.js App & Pages Router, Vite with React), Angular, plain HTML. Vue, Svelte, Solid, and Astro are not supported.
+- **Visual edits:** Every visual edit goes to your coding agent (Dezzi does not write Tailwind classes directly to source; on Tailwind projects the brief also names the class to change).
+- **Host app footprint:** 0 KB in production; zero host imports; `package.json` untouched when run from a git clone; local dev state goes in `.local/dezzi/`.
+- **Privacy & network:** Loopback-only (`127.0.0.1`), 0 accounts, 0 API keys, 0 telemetry, MIT License. Dezzi checks GitHub for updates (disable with `DEZZI_NO_UPDATE_CHECK=1`), and your coding agent uses its own model service.
+- **MCP endpoint:** `http://127.0.0.1:5747/mcp` (Streamable HTTP; never stdio; connect one waiting agent per Dezzi; 11 tools: `wait_for_change`, `list_changes`, `get_change`, `resolve_change`, `update_change`, `list_unsent`, `select_element`, `propose_options`, `apps`, `open_dezzi`, `get_selection`).
+- **Local ACP agents:** Cursor, Gemini CLI, Antigravity, plus Claude Code (`npm install -g @agentclientprotocol/claude-agent-acp`) and Codex (`npm install -g @agentclientprotocol/codex-acp`).
+- **MCP App panel:** `open_dezzi` renders `ui://dezzi/editor.html` beside chat in SEP-1865 hosts (verified in Antigravity 2.35.1).
+- **Platforms:** GitHub Actions CI is configured for Ubuntu and macOS in the repo but currently disabled on `phil8-li/dezzi` (last `main` CI run: 2026-10-23); last full local macOS test run: 2026-12-25. Windows is expected to run from a git clone but is untested.
 
 ## Repository Documentation & Plugin
 
 - [GitHub Repository (phil8-li/dezzi)](https://github.com/phil8-li/dezzi)
-- [Download Dezzi for Mac (.dmg)](https://github.com/phil8-li/dezzi/releases/latest/download/Dezzi-for-Mac.dmg)
+- [Download Dezzi for Mac (.dmg, unsigned v0.1.1)](https://github.com/phil8-li/dezzi/releases/latest/download/Dezzi-for-Mac.dmg)
 - [Agent Handoff & MCP Docs](https://github.com/phil8-li/dezzi/blob/main/docs/agent-handoff.md)
-- [Agent Plugin Package (Agent Plugins v1.0.0)](https://github.com/phil8-li/dezzi/blob/main/docs/agent-plugin.md)
+- [Agent Plugin Package (currently untested)](https://github.com/phil8-li/dezzi/blob/main/docs/agent-plugin.md)
 - [Dezzi Skill (SKILL.md)](https://github.com/phil8-li/dezzi/blob/main/plugin/skills/dezzi/SKILL.md)
 - [Using Dezzi](https://github.com/phil8-li/dezzi/blob/main/docs/using.md)
 - [Architecture & Security Model](https://github.com/phil8-li/dezzi/blob/main/docs/architecture.md)
