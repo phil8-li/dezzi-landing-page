@@ -25,6 +25,12 @@
   <meta name="twitter:description" content="Compare Dezzi with Onlook, Stagewise, Lovable, v0, Figma, Builder.io Code, and Browser DevTools on local privacy, host footprint, frameworks, and MCP support.">
   <meta name="twitter:image" content="https://phil8-li.github.io/dezzi-landing-page/assets/og.jpg">
   <meta name="twitter:image:alt" content="The headline &quot;Bring Dezzi to your vibe-coded apps.&quot; over the Dezzi editor on a running portfolio site: the headline selected, Layers on the left, the Design tab's Spacing box on the right, and the furry indigo Dezzi avatar holding the app's top edge.">
+  <script type="module">
+    const track = () => import("../js/track.js").then(m => m.initTracking()).catch(() => {})
+    if (document.readyState === "complete") track()
+    else addEventListener("load", track, { once: true })
+  </script>
+  <link rel="icon" href="../favicon.ico" sizes="any">
   <link rel="icon" href="../assets/brand/mark.svg" type="image/svg+xml">
   <link rel="icon" href="../assets/brand/icon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="../assets/brand/icon-192.png">
