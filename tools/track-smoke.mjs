@@ -8,8 +8,23 @@ import { startServer } from "../serve.mjs"
 
 const src = readFileSync(new URL("../js/track.js", import.meta.url), "utf8")
 const bytes = Buffer.byteLength(src)
-assert.ok(bytes < 3072, `${bytes} bytes exceeds the tracking budget`)
+const blank = src.replace(/GOATCOUNTER_SITE_CODE\s*=\s*["'][^"']*["']/, 'GOATCOUNTER_SITE_CODE = ""')
+assert.ok(bytes < 3000 && Buffer.byteLength(blank) < 2900, `${bytes} bytes exceeds the tracking budget`)
 assert.doesNotMatch(src, /document\.cookie|localStorage|sessionStorage|preventDefault|stopPropagation/)
+const icon = readFileSync(new URL("../favicon.ico", import.meta.url))
+assert.equal(icon.subarray(0, 6).toString("hex"), "000001000300")
+for (const [i, size] of [16, 32, 48].entries()) {
+  const entry = 6 + 16 * i
+  assert.deepEqual([icon[entry], icon[entry + 1]], [size, size])
+  const offset = icon.readUInt32LE(entry + 12)
+  const length = icon.readUInt32LE(entry + 8)
+  const png = icon.subarray(offset, offset + length)
+  assert.equal(png.length, length)
+  assert.equal(png.subarray(0, 8).toString("hex"), "89504e470d0a1a0a")
+  assert.equal(png.toString("ascii", 12, 16), "IHDR")
+  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [size, size])
+  assert.equal(png.toString("ascii", length - 8, length - 4), "IEND")
+}
 const { PLAYWRIGHT_MODULE, SITE_PLAYWRIGHT_DIR } = process.env
 const { chromium } = PLAYWRIGHT_MODULE
   ? await import(PLAYWRIGHT_MODULE)
@@ -34,34 +49,33 @@ async function open(path, mode, search = query, referer) {
   await page.route("https://api.github.com/**", (r) => r.fulfill({ json: { stargazers_count: 1 } }))
   await page.route(/^https:\/\/(gc\.zgo\.at|[^/]*goatcounter\.com)\//, (r) => {
     requests.push(r.request().url())
-    if (mode === "queue") return r.fulfill({ contentType: "application/javascript", body: "/* delayed client */" })
+    if (mode !== "blocked") return r.fulfill({ contentType: "application/javascript", body: "/* delayed client */" })
     return r.abort()
   })
-  // Exercise the enabled path without changing the committed config or contacting GoatCounter.
-  const enabled = ["queue", "dnt", "gpc"].includes(mode)
-  const code = enabled ? "smoke-test" : ""
-  if (enabled || !src.includes('GOATCOUNTER_SITE_CODE = ""')) {
-    await page.route("**/js/track.js", (r) => r.fulfill({
-      contentType: "application/javascript",
-      body: src.replace(/GOATCOUNTER_SITE_CODE = "[^"]*"/, `GOATCOUNTER_SITE_CODE = "${code}"`),
-    }))
+  // Keep the default disabled in fixtures even after the owner configures production.
+  if (src !== blank) {
+    await page.route("**/js/track.js", (r) => r.fulfill({ contentType: "application/javascript", body: blank }))
   }
   await page.addInitScript((mode) => {
     window.events = []
     if (mode === "dnt") Object.defineProperty(navigator, "doNotTrack", { value: "1" })
     if (mode === "gpc") Object.defineProperty(navigator, "globalPrivacyControl", { value: true })
-    if (["instrumented", "dnt", "gpc"].includes(mode)) {
+    if (["instrumented", "dnt", "gpc", "disabled"].includes(mode)) {
       window.goatcounter = { count: (event) => events.push(event) }
     }
   }, mode)
   const virtualTime = mode === "instrumented" || mode === "queue"
   if (virtualTime) await page.clock.install()
-  const script = mode === "queue" ? page.waitForResponse(provider) : null
   const loaded = page.waitForResponse("**/js/track.js")
   await page.goto(server.url + path + search, { referer })
   await loaded
-  assert.equal(await page.evaluate(async () => (await import("/js/track.js")).GOATCOUNTER_SITE_CODE), code)
-  if (script) await (await script).finished()
+  const defaults = await page.evaluate(async () => {
+    const { initTracking } = await import("/js/track.js")
+    return [initTracking(), initTracking({ siteCode: "bad.code" }), Object.keys(window.goatcounter || {}),
+      "goatcounter" in window, events, localStorage.length, sessionStorage.length]
+  })
+  const mock = !["blocked", "queue"].includes(mode)
+  assert.deepEqual(defaults, [false, false, mock ? ["count"] : [], mock, [], 0, 0])
   // Playwright's test clock replaces the browser's resource timing API.
   if (!virtualTime) {
     const result = await page.evaluate(() => {
@@ -69,19 +83,28 @@ async function open(path, mode, search = query, referer) {
       const resources = performance.getEntriesByType("resource").filter((r) => r.name.endsWith("/js/track.js"))
       return [resources.length, resources[0].startTime >= nav.loadEventStart, resources[0].renderBlockingStatus]
     })
-    // Comparison references a non-render-blocking module directly and initializes at load.
-    assert.deepEqual(result, [1, path === "/", "non-blocking"])
+    assert.deepEqual(result, [1, true, "non-blocking"])
   }
   assert.deepEqual(await page.context().cookies(), [])
   assert.equal(await page.evaluate(() => localStorage.length), 0)
-  if (mode !== "queue") assert.deepEqual(requests, [])
+  assert.deepEqual(requests, [])
+  if (["instrumented", "queue", "dnt", "gpc"].includes(mode)) {
+    const optedOut = mode === "dnt" || mode === "gpc"
+    const script = optedOut ? null : page.waitForResponse(provider)
+    const result = await page.evaluate(async () => {
+      const { initTracking } = await import("/js/track.js")
+      return initTracking({ siteCode: "smoke-test", engageMs: 30000 })
+    })
+    if (optedOut) assert.equal(result, false)
+    if (script) await (await script).finished()
+  }
   return { page, requests }
 }
 
 async function actions(page, home) {
   return page.evaluate(async ({ repo, home }) => {
     const { initTracking } = await import("/js/track.js")
-    initTracking() // duplicate initialization must be harmless
+    if (goatcounter.path) initTracking({ siteCode: "smoke-test" }) // no duplicate listeners
     const click = (element) => {
       element.addEventListener("click", (event) => {
         if (event.defaultPrevented) throw new Error("Tracking canceled navigation")
@@ -101,10 +124,15 @@ async function actions(page, home) {
     click(document.querySelector(`a[href="${repo}"]`))
     link(`${repo}/releases/download/v1/test.zip?src=mac`)
     for (const suffix of ["/issues", "/blob/main/README.md", "/tree/main", "/pulls", "#readme", "/releases-other"]) link(repo + suffix)
+    link("https://example.org/compare/")
+    link("#main")
     if (home) {
       click(document.querySelector(`a[href="${repo}/releases/latest"]`))
       click(document.querySelector('a[href="compare/"]'))
-      for (const button of document.querySelectorAll("[data-copy]")) click(button)
+      for (const button of document.querySelectorAll("[data-copy]")) {
+        button.setAttribute("aria-label", "Copied")
+        click(button)
+      }
       document.body.dispatchEvent(new PointerEvent("pointerdown"))
       const stage = document.querySelector("[data-stage]")
       stage.dispatchEvent(new KeyboardEvent("keydown"))
@@ -144,7 +172,7 @@ async function instrument(path) {
   assert.equal(await engaged(), 1)
   await page.clock.fastForward(40000)
   assert.equal(await engaged(), 1)
-  assert.deepEqual(requests, [])
+  assert.deepEqual(requests, [provider])
   await page.close()
 }
 
@@ -164,7 +192,11 @@ async function blocked(path) {
     return [first, second, scripts.length, s.async, s.defer, s.src, s.dataset.goatcounter]
   }), [true, false, 1, true, true, provider, "https://smoke-test.goatcounter.com/count"])
   await failure
-  assert.deepEqual(requests, [provider])
+  const script = page.locator("script[data-goatcounter]")
+  await script.waitFor({ state: "detached" })
+  assert.equal(await page.evaluate(async () => (await import("/js/track.js")).injectGoatCounter("retry")), true)
+  await script.waitFor({ state: "detached" })
+  assert.deepEqual(requests, [provider, provider])
   await page.close()
 }
 
@@ -186,10 +218,13 @@ try {
   for (const path of ["/", "/compare/"]) {
     await instrument(path)
     await blocked(path)
-    for (const mode of ["dnt", "gpc"]) {
+    for (const mode of ["disabled", "dnt", "gpc"]) {
       const { page, requests } = await open(path, mode)
       assert.deepEqual(await actions(page, path === "/"), [])
-      assert.equal(await page.evaluate(async () => (await import("/js/track.js")).injectGoatCounter("smoke-test")), false)
+      if (mode !== "disabled") {
+        assert.equal(await page.evaluate(async () => (await import("/js/track.js")).injectGoatCounter("smoke-test")), false)
+      }
+      assert.deepEqual(await page.evaluate(() => Object.keys(goatcounter)), ["count"])
       assert.equal(await page.locator("script[data-goatcounter]").count(), 0)
       assert.deepEqual(requests, [])
       await page.close()
@@ -197,9 +232,12 @@ try {
     console.log(`${path}: events, engagement, disabled, blocked, DNT and GPC passed`)
   }
   await queue()
-  const { page } = await open("/compare/", "instrumented", "?utm_campaign=&other=hidden", server.url + "/")
-  assert.deepEqual(await page.evaluate(() => [goatcounter.path(), events.map((e) => e.path)]), ["/compare/", ["source:direct"]])
-  await page.close()
+  for (const referer of [server.url + "/", undefined]) {
+    const { page } = await open("/compare/", "instrumented", "?utm_campaign=&other=hidden", referer)
+    assert.deepEqual(await page.evaluate(() => [goatcounter.path(), events.map((e) => e.path)]),
+      ["/compare/", referer ? [] : ["source:direct"]])
+    await page.close()
+  }
   assert.deepEqual(errors, [])
   console.log(`Tracking smoke passed (${bytes} bytes, no live analytics requests)`)
 } finally {
