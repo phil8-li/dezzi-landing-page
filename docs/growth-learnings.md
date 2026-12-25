@@ -6,7 +6,7 @@ Use one UTC date range for the landing page and `/compare/`. Record which pages 
 
 | Stage | Calculation and source |
 | --- | --- |
-| Channel traffic | GoatCounter: `source:<val>` count / visits, with `campaign:<val>` as a separate total. Break down pageviews by `utm_source`, `utm_medium`, `utm_campaign` and `utm_content` in the page path. Source is per page load: tagged source, external referrer host, or `direct`. |
+| Channel traffic | GoatCounter: `source:<val>` count / visits, with `campaign:<val>` as a separate total. Break down pageviews by `utm_source`, `utm_medium`, `utm_campaign` and `utm_content` in the page path. Attribute tagged sources first, then an external referrer host. Count `direct` only without a tag or referrer; untagged same-host navigations emit no source. |
 | Intent | GoatCounter: separately divide `engaged:30s` (visible time), `scroll:50`, `scroll:90` and `demo:interaction` by visits. For the stage interaction rate use homepage visits only. |
 | Activation | GoatCounter: `(download:dmg + download:zip + copy:clone-commands + copy:mac-install-commands) / visits`. Also report each component separately. Download and copy clicks signal intent, not successful installation or app use. |
 | Other exits | GoatCounter: `click:github-repo / visits`, `click:releases / visits`, `click:compare / visits`. Exclude these from activation. |
@@ -17,7 +17,7 @@ Named events do not contain UTM dimensions. Do not join anonymous totals into pe
 
 ## 2. Standardized UTM Link Matrix
 
-Use these examples for the v0.1.2 launch. Keep source and medium fixed; use one `utm_campaign` per release and change `utm_content` for each post ID or hook variant. Use public labels only, never personal information.
+Use these examples for the v0.1.2 launch. Keep source and medium fixed; use one `utm_campaign` of at most 24 characters per release and change `utm_content` for each post ID or hook variant. Use public labels only, never personal information.
 
 | Placement | Ready-to-use URL |
 | --- | --- |
@@ -35,7 +35,7 @@ Use these examples for the v0.1.2 launch. Keep source and medium fixed; use one 
 - Relative lift = `(test rate / baseline rate − 1) × 100%`. If the baseline is zero or missing, do not invent a percentage. Never extrapolate small samples.
 - Wait **at least 7 full days AND (at least 100 visits OR at least 30 conversion events)** in each window before KEEP or REVERT. Below that mark EARLY SIGNAL and prioritize demonstrable friction such as broken links. The sample floor alone is not proof.
 - KEEP a credible ≥20% gain with guardrails intact. REVERT a clear loss or a well-measured miss. Mark ambiguous or confounded outcomes INCONCLUSIVE. Roll back broken or unsafe behavior immediately, independent of experiment scoring.
-- Marketing pages only. No product, CLI, plugin or desktop telemetry, cookies, persistent IDs or fingerprinting. Respect DNT/GPC. Protect visible product claims and SEO/AEO. Require `node check.mjs --only static`, `npm test`, `node tools/aeo-gen.mjs --check`, `node tools/aeo-audit.mjs` and `node tools/track-smoke.mjs`. Keep core <276 KB, first view <2.5 MB, each image <700 KB, each video <4 MB and tracking <3072 bytes.
+- Marketing pages only. No product, CLI, plugin or desktop telemetry, cookies, persistent IDs or fingerprinting. Respect DNT/GPC. Protect visible product claims and SEO/AEO. Require `node check.mjs --only static`, `npm test`, `node tools/aeo-gen.mjs --check`, `node tools/aeo-audit.mjs` and `node tools/track-smoke.mjs`. Keep core <276 KB, first view <2.5 MB, each image <700 KB, each video <4 MB and tracking <2900 bytes.
 
 ## 4. Experiment Ledger
 
@@ -75,7 +75,7 @@ Define one observable install-intent action per install route. Tag distribution 
 
 ### Manual Owner Setup Checklist
 
-- [ ] Create a GoatCounter site for this landing page. Turn **"ignore query strings" OFF**. Before enabling, review the provider script: the four-key allowlist applies to the page path, not every provider field. The provider may also send the full query, referrer and screen width and read its opt-out preference. Keep secrets out of URLs.
+- [ ] Create a GoatCounter site for this landing page. Turn **"ignore query strings" OFF**. The first-party `js/track.js` sets no cookies, never reads or writes Web Storage, and makes no network requests with `GOATCOUNTER_SITE_CODE === ""`. When enabled, upstream `gc.zgo.at/count.js` sends cookieless telemetry including referrer, screen width and the full query string, and checks `localStorage.skipgc` for owner opt-out. The four-key allowlist applies to the page path, not every provider field. Keep secrets out of URLs. This applies only to the marketing site, never the product runtime.
 - [ ] Set `GOATCOUNTER_SITE_CODE` in `js/track.js` to the site code, not a URL. Blank disables injection. Verify a tagged visit and one action on the published site, plus DNT/GPC suppression, before recording a baseline.
 - [ ] Upload `assets/og.jpg` (1200×630) in the Dezzi GitHub repository under Settings → Social preview.
 - [ ] Add the owner-issued `google-site-verification` token to the homepage head, verify the site in Search Console and submit https://phil8-li.github.io/dezzi-landing-page/sitemap.xml.

@@ -634,7 +634,11 @@ function buildCompareHtml(entity, dateModified) {
   <meta name="twitter:description" content="${escapeHtml(desc)}">
   <meta name="twitter:image" content="${escapeHtml(entity.ogImage)}">
   <meta name="twitter:image:alt" content="${escapeHtml(entity.ogImageAlt)}">
-  <script type="module" src="../js/track.js"></script>
+  <script type="module">
+    const track = () => import("../js/track.js").then(m => m.initTracking()).catch(() => {})
+    if (document.readyState === "complete") track()
+    else addEventListener("load", track, { once: true })
+  </script>
   <link rel="icon" href="../favicon.ico" sizes="any">
   <link rel="icon" href="../assets/brand/mark.svg" type="image/svg+xml">
   <link rel="icon" href="../assets/brand/icon-192.png" type="image/png" sizes="192x192">
