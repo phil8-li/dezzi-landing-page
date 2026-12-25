@@ -6,7 +6,7 @@
  *   - index.html JSON-LD @graph between <!-- AEO:JSONLD:START --> and <!-- AEO:JSONLD:END -->
  *   - index.md
  *   - setup.md
- *   - llms.txt
+ *   - llms.txt and llms-full.txt
  *   - compare/index.html
  *   - compare/index.md
  *   - robots.txt
@@ -475,6 +475,7 @@ function buildLlmsTxt(entity) {
     "## Start Here (Coding Agents & Overview)",
     "",
     `- [Coding-Agent Setup Guide (setup.md)](${entity.url}setup.md): Step-by-step setup for Claude Code, Cursor, Codex, Gemini CLI, Antigravity, VS Code Copilot, and any remote HTTP MCP client at \`${entity.mcp.endpoint}\`.`,
+    `- [Full documentation (llms-full.txt)](${entity.url}llms-full.txt): Homepage, coding-agent setup and comparison in one file.`,
     `- [Dezzi Homepage (Markdown)](${entity.url}index.md): Complete homepage content including all 5 visual editor stages, loopback privacy facts, and browser/Mac install commands.`,
     `- [Compare Dezzi vs Other Agentic Design Tools](${entity.url}compare/index.md): Honest side-by-side matrix (Dezzi vs Onlook, Stagewise, Lovable, v0, Figma, Builder.io Code, Browser DevTools), framework/agent support, and 12 FAQs.`,
     "",
@@ -633,6 +634,12 @@ function buildCompareHtml(entity, dateModified) {
   <meta name="twitter:description" content="${escapeHtml(desc)}">
   <meta name="twitter:image" content="${escapeHtml(entity.ogImage)}">
   <meta name="twitter:image:alt" content="${escapeHtml(entity.ogImageAlt)}">
+  <script type="module">
+    const track = () => import("../js/track.js").then(m => m.initTracking()).catch(() => {})
+    if (document.readyState === "complete") track()
+    else addEventListener("load", track, { once: true })
+  </script>
+  <link rel="icon" href="../favicon.ico" sizes="any">
   <link rel="icon" href="../assets/brand/mark.svg" type="image/svg+xml">
   <link rel="icon" href="../assets/brand/icon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="../assets/brand/icon-192.png">
@@ -1278,6 +1285,7 @@ function buildSitemapXml(entity, fallbackDate) {
     { loc: `${entity.url}compare/index.md`, src: ENTITY_PATH },
     { loc: `${entity.url}setup.md`, src: ENTITY_PATH },
     { loc: `${entity.url}llms.txt`, src: ENTITY_PATH },
+    { loc: `${entity.url}llms-full.txt`, src: INDEX_PATH },
   ]
   const rows = entries.map(({ loc, src }) => {
     const lastmod = getLastModDate(src, fallbackDate)
@@ -1298,13 +1306,22 @@ function run() {
   const dateModified = entity.updatedDate
 
   const nextIndex = injectHomeJsonLd(rawIndex, entity, dateModified)
+  const overview = buildIndexMd(nextIndex, entity, dateModified)
+  const setup = buildSetupMd(entity, dateModified)
+  const comparison = buildCompareMd(entity, dateModified)
+  const full = [
+    `# ${entity.name} — full documentation`,
+    `Source: ${entity.url} | Updated: ${dateModified}`,
+    ...[overview, setup, comparison].map((text) => `---\n\n${text.trimEnd()}`),
+  ].join("\n\n") + "\n"
   const outputs = [
     [INDEX_PATH, nextIndex],
-    [path.join(ROOT, "index.md"), buildIndexMd(nextIndex, entity, dateModified)],
-    [path.join(ROOT, "setup.md"), buildSetupMd(entity, dateModified)],
+    [path.join(ROOT, "index.md"), overview],
+    [path.join(ROOT, "setup.md"), setup],
+    [path.join(ROOT, "llms-full.txt"), full],
     [path.join(ROOT, "llms.txt"), buildLlmsTxt(entity)],
     [path.join(ROOT, "compare", "index.html"), buildCompareHtml(entity, dateModified)],
-    [path.join(ROOT, "compare", "index.md"), buildCompareMd(entity, dateModified)],
+    [path.join(ROOT, "compare", "index.md"), comparison],
     [path.join(ROOT, "robots.txt"), buildRobotsTxt(entity)],
     [path.join(ROOT, "sitemap.xml"), buildSitemapXml(entity, dateModified)],
   ]
