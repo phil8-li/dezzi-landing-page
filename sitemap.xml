@@ -2,30 +2,22 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://phil8-li.github.io/dezzi-landing-page/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://phil8-li.github.io/dezzi-landing-page/setup/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://phil8-li.github.io/dezzi-landing-page/compatibility/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://phil8-li.github.io/dezzi-landing-page/demo/</loc>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://phil8-li.github.io/dezzi-landing-page/compare/</loc>
-    <lastmod>2026-12-16</lastmod>
-  </url>
-  <url>
-    <loc>https://phil8-li.github.io/dezzi-landing-page/index.md</loc>
-    <lastmod>2026-12-24</lastmod>
-  </url>
-  <url>
-    <loc>https://phil8-li.github.io/dezzi-landing-page/compare/index.md</loc>
-    <lastmod>2026-12-16</lastmod>
-  </url>
-  <url>
-    <loc>https://phil8-li.github.io/dezzi-landing-page/setup.md</loc>
-    <lastmod>2026-12-16</lastmod>
-  </url>
-  <url>
-    <loc>https://phil8-li.github.io/dezzi-landing-page/llms.txt</loc>
-    <lastmod>2026-12-16</lastmod>
-  </url>
-  <url>
-    <loc>https://phil8-li.github.io/dezzi-landing-page/llms-full.txt</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
 </urlset>

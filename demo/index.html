@@ -1,0 +1,1038 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dezzi Live Edit Demo — Real React Edit, MCP Brief &amp; Reviewed Diff</title>
+  <meta name="description" content="Reproducible end-to-end proof of Dezzi editing a running Vite + React app: live Corner radius change, real wait_for_change MCP brief, reviewed 1-line git diff, and HMR verification.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#000000">
+  <link rel="canonical" href="https://phil8-li.github.io/dezzi-landing-page/demo/">
+  <link rel="alternate" type="text/markdown" href="index.md" title="Dezzi Live Edit Demo (Markdown)">
+  <link rel="alternate" type="text/plain" href="../llms.txt" title="Dezzi for AI Agents (llms.txt)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Dezzi">
+  <meta property="og:title" content="Dezzi Live Edit Demo — Real React Edit, MCP Brief &amp; Reviewed Diff">
+  <meta property="og:description" content="Reproducible end-to-end proof of Dezzi editing a running Vite + React app: live Corner radius change, real wait_for_change MCP brief, reviewed 1-line git diff, and HMR verification.">
+  <meta property="og:url" content="https://phil8-li.github.io/dezzi-landing-page/demo/">
+  <meta property="og:image" content="https://phil8-li.github.io/dezzi-landing-page/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The headline &quot;Bring Dezzi to your vibe-coded apps.&quot; over the Dezzi editor on a running portfolio site: the headline selected, Layers on the left, the Design tab's Spacing box on the right, and the furry indigo Dezzi avatar holding the app's top edge.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dezzi Live Edit Demo — Real React Edit, MCP Brief &amp; Reviewed Diff">
+  <meta name="twitter:description" content="Reproducible end-to-end proof of Dezzi editing a running Vite + React app: live Corner radius change, real wait_for_change MCP brief, reviewed 1-line git diff, and HMR verification.">
+  <meta name="twitter:image" content="https://phil8-li.github.io/dezzi-landing-page/assets/og.jpg">
+  <meta name="twitter:image:alt" content="The headline &quot;Bring Dezzi to your vibe-coded apps.&quot; over the Dezzi editor on a running portfolio site: the headline selected, Layers on the left, the Design tab's Spacing box on the right, and the furry indigo Dezzi avatar holding the app's top edge.">
+  <script type="module">
+    const track = () => import("../js/track.js").then(m => m.initTracking()).catch(() => {})
+    if (document.readyState === "complete") track()
+    else addEventListener("load", track, { once: true })
+  </script>
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" href="../assets/brand/mark.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/brand/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../assets/brand/icon-192.png">
+  <link rel="preload" href="../assets/fonts/InterVariable-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://phil8-li.github.io/dezzi-landing-page/#author",
+      "name": "Haoyang (Phil) Li",
+      "alternateName": [
+        "Phil Li",
+        "Haoyang Li",
+        "phil8-li"
+      ],
+      "url": "https://www.haoyangli.com/",
+      "sameAs": [
+        "https://www.haoyangli.com/",
+        "https://github.com/phil8-li"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://phil8-li.github.io/dezzi-landing-page/#website",
+      "url": "https://phil8-li.github.io/dezzi-landing-page/",
+      "name": "Dezzi",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://phil8-li.github.io/dezzi-landing-page/#author"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://phil8-li.github.io/dezzi-landing-page/#dezzi",
+      "name": "Dezzi",
+      "description": "Dezzi is an open-source agentic design tool. Visually edit running React, Angular, or HTML apps like Figma and send edits to your coding agent via MCP.",
+      "disambiguatingDescription": "Open-source (MIT), local-first agentic design tool and Figma-like visual editor that attaches to running React (Next.js, Vite with React), Angular, and plain HTML dev servers over a 127.0.0.1 loopback proxy and hands visual edits and notes to coding agents via ACP or remote HTTP MCP. Host apps never import Dezzi and 0 KB ships to production; local dev state lives in .local/dezzi/.",
+      "applicationCategory": "DeveloperApplication",
+      "applicationSubCategory": "Agentic design tool",
+      "operatingSystem": "macOS, Linux, Windows (CLI from git clone; GitHub Actions CI configured for Ubuntu and macOS, currently disabled; last local macOS run 2026-12-25)",
+      "softwareRequirements": "Node.js 20.9+",
+      "softwareVersion": "0.1.1",
+      "license": "https://opensource.org/licenses/MIT",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "url": "https://phil8-li.github.io/dezzi-landing-page/",
+      "downloadUrl": "https://github.com/phil8-li/dezzi/releases/latest/download/Dezzi-for-Mac.dmg",
+      "featureList": [
+        "Zero-import local loopback proxy (127.0.0.1) adding 0 KB to production builds (local state in .local/dezzi/)",
+        "Figma-like visual editing for layout, spacing, typography, color, radius, effects, and delete on React, Angular, and HTML apps",
+        "Nested four-side box-model spacing editor with live design-token snapping, page rulers, and Option-hover gap measurement",
+        "Project design system support: Tailwind CSS v3/v4, CSS custom properties, shadcn/ui tokens, icon sets, DESIGN.md, and built-in DS linting",
+        "Multi-route Canvas view showing up to 16 routes of your running app on one board",
+        "Pinned comments and freehand drawing in Notes mode packaged into one brief with source locations when matched",
+        "Local ACP agent runs (Claude Code, Cursor, Codex, Gemini CLI, Antigravity) with streamed progress and checkpointed Undo",
+        "Remote HTTP MCP server (11 tools at http://127.0.0.1:5747/mcp) and SEP-1865 MCP App side panel (verified in Antigravity 2.35.1)",
+        "macOS Electron Dock app (unsigned in v0.1.1) and cross-platform CLI run from a git clone (Node.js 20.9+)"
+      ],
+      "author": {
+        "@id": "https://phil8-li.github.io/dezzi-landing-page/#author"
+      },
+      "publisher": {
+        "@id": "https://phil8-li.github.io/dezzi-landing-page/#author"
+      },
+      "sameAs": [
+        "https://github.com/phil8-li/dezzi",
+        "https://github.com/phil8-li/dezzi-landing-page",
+        "https://github.com/phil8-li/dezzi/releases/latest"
+      ],
+      "dateModified": "2026-12-25"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://phil8-li.github.io/dezzi-landing-page/#source",
+      "name": "Dezzi source code",
+      "codeRepository": "https://github.com/phil8-li/dezzi",
+      "license": "https://opensource.org/licenses/MIT",
+      "programmingLanguage": [
+        "TypeScript",
+        "JavaScript"
+      ],
+      "targetProduct": {
+        "@id": "https://phil8-li.github.io/dezzi-landing-page/#dezzi"
+      },
+      "author": {
+        "@id": "https://phil8-li.github.io/dezzi-landing-page/#author"
+      },
+      "dateModified": "2026-12-25"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://phil8-li.github.io/dezzi-landing-page/demo/#webpage",
+      "url": "https://phil8-li.github.io/dezzi-landing-page/demo/",
+      "name": "Dezzi Live Edit Demo — Real React Edit, MCP Brief & Reviewed Diff",
+      "description": "Reproducible end-to-end proof of Dezzi editing a running Vite + React app: live Corner radius change, real wait_for_change MCP brief, reviewed 1-line git diff, and HMR verification.",
+      "isPartOf": {
+        "@id": "https://phil8-li.github.io/dezzi-landing-page/#website"
+      },
+      "about": {
+        "@id": "https://phil8-li.github.io/dezzi-landing-page/#dezzi"
+      },
+      "inLanguage": "en",
+      "dateModified": "2026-12-25"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://phil8-li.github.io/dezzi-landing-page/demo/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Dezzi",
+          "item": "https://phil8-li.github.io/dezzi-landing-page/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Live edit demo",
+          "item": "https://phil8-li.github.io/dezzi-landing-page/demo/"
+        }
+      ]
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://phil8-li.github.io/dezzi-landing-page/demo/#proof-image",
+      "url": "https://phil8-li.github.io/dezzi-landing-page/assets/shots/demo/after.webp",
+      "width": 1280,
+      "height": 800,
+      "caption": "Dezzi after Vite HMR applied the coding agent's 1-line diff: computed border-radius 16px, inline preview dropped, and Actions row marked Done."
+    }
+  ]
+}
+  </script>
+  <style>
+    @font-face {
+      font-family: "Inter";
+      src: url("../assets/fonts/InterVariable-latin.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Instrument Sans";
+      src: url("../assets/fonts/InstrumentSans-latin.woff2") format("woff2");
+      font-weight: 400 700;
+      font-display: swap;
+    }
+    :root {
+      color-scheme: dark;
+      --bg: #000;
+      --band-alt: #0b0b0b;
+      --elev: #141414;
+      --line: rgb(255 255 255 / 0.08);
+      --line-strong: rgb(255 255 255 / 0.14);
+      --text: #fafafa;
+      --text-2: #a1a1aa;
+      --text-3: #8a8a93;
+      --accent: #798cff;
+      --accent-text: #90a3ff;
+      --accent-fill: #4a5df9;
+      --accent-on: #fff;
+      --add: #7ee2a8;
+      --warn: #f0b866;
+      --del: #f38ba8;
+      --nav-frost: rgb(0 0 0 / 0.74);
+      --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      --display: "Instrument Sans", var(--font);
+      --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+      --wrap: 1120px;
+      --wrap-wide: 1240px;
+      --gutter: clamp(20px, 4vw, 40px);
+      --radius-control: 10px;
+      --radius-frame: 20px;
+      --radius-table: 14px;
+      --ease-hover: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 16px;
+      line-height: 1.625;
+      font-feature-settings: "cv11", "ss01";
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+      scroll-padding-top: 80px;
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body { margin: 0; background: var(--bg); color: var(--text); overflow-x: clip; }
+    img { display: block; max-width: 100%; height: auto; }
+    a {
+      color: var(--text);
+      text-decoration-color: rgb(255 255 255 / 0.3);
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+      transition: color 150ms var(--ease-hover), text-decoration-color 150ms var(--ease-hover);
+    }
+    a:hover { text-decoration-color: currentColor; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+    .skip {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 100;
+      padding: 10px 14px;
+      border-radius: var(--radius-control);
+      background: var(--text);
+      color: #0b0b0b;
+      font-weight: 600;
+      text-decoration: none;
+      transform: translateY(-200%);
+    }
+    .skip:focus-visible { transform: none; }
+    .wrap {
+      width: 100%;
+      max-width: calc(var(--wrap-wide) + 2 * var(--gutter));
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--nav-frost);
+      -webkit-backdrop-filter: blur(18px) saturate(1.6);
+      backdrop-filter: blur(18px) saturate(1.6);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      min-height: 64px;
+      padding-block: 10px;
+      flex-wrap: wrap;
+    }
+    .brand-group { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 36px;
+      text-decoration: none;
+      font: 600 15px/1 var(--display);
+      letter-spacing: -0.02em;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .crumb-sep { color: var(--text-3); font-family: var(--mono); font-size: 13px; }
+    .crumb-cur { color: var(--text-2); font-size: 14px; white-space: nowrap; }
+    .nav-links { display: flex; align-items: center; gap: 14px 18px; flex-wrap: wrap; }
+    .nav-links a:not(.btn) {
+      text-decoration: none;
+      color: var(--text-2);
+      font-size: 14px;
+      white-space: nowrap;
+      min-height: 28px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .nav-links a:not(.btn):hover,
+    .nav-links a[aria-current="page"] { color: var(--text); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: var(--radius-control);
+      font: 500 15px/1 var(--font);
+      letter-spacing: -0.01em;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 150ms var(--ease-hover), border-color 150ms var(--ease-hover);
+    }
+    .btn-sm { min-height: 36px; padding: 0 14px; font-size: 14px; }
+    .btn-primary { background: var(--text); color: #0b0b0b; }
+    .btn-primary:hover { background: #fff; text-decoration: none; }
+    .btn-secondary {
+      background: rgb(255 255 255 / 0.03);
+      color: var(--text);
+      border: 1px solid var(--line-strong);
+    }
+    .btn-secondary:hover { background: rgb(255 255 255 / 0.07); text-decoration: none; }
+    .band { width: 100%; padding-block: clamp(48px, 6.5vw, 88px); border-bottom: 1px solid var(--line); }
+    .band-0 { background: var(--bg); }
+    .band-1 { background: var(--band-alt); }
+    .hero { padding-block: clamp(48px, 6.5vw, 84px) clamp(38px, 5vw, 60px); }
+    h1 {
+      margin: 0 0 16px;
+      font: 500 clamp(32px, 4.6vw, 54px)/1.12 var(--display);
+      letter-spacing: -0.035em;
+      color: var(--text);
+      text-wrap: balance;
+      max-width: 24ch;
+    }
+    .lead {
+      margin: 0 0 24px;
+      font-size: clamp(16px, 1.3vw, 18px);
+      line-height: 1.62;
+      color: var(--text-2);
+      max-width: 72ch;
+      text-wrap: pretty;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px 12px; margin-bottom: 22px; }
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      font-size: 14px;
+      color: var(--text-3);
+    }
+    .meta-strip a { color: var(--text-2); display: inline-flex; align-items: center; min-height: 28px; }
+    .meta-strip a:hover { color: var(--text); }
+    .section-head { margin-bottom: 24px; }
+    h2 {
+      margin: 0 0 10px;
+      font: 500 clamp(24px, 3vw, 38px)/1.14 var(--display);
+      letter-spacing: -0.03em;
+      color: var(--text);
+      text-wrap: balance;
+    }
+    .section-summary {
+      margin: 0;
+      font-size: 15.5px;
+      line-height: 1.6;
+      color: var(--text-2);
+      max-width: 74ch;
+      text-wrap: pretty;
+    }
+    h3 {
+      margin: 0 0 8px;
+      font: 600 18px/1.3 var(--display);
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+    .sub-heading { margin: 32px 0 12px; }
+    .notice {
+      margin: 18px 0 0;
+      padding: 16px 20px;
+      border: 1px solid var(--line-strong);
+      border-left: 3px solid var(--warn);
+      border-radius: var(--radius-control);
+      background: rgb(255 255 255 / 0.025);
+      font-size: 14.5px;
+      line-height: 1.58;
+      color: var(--text-2);
+      max-width: 78ch;
+    }
+    .notice strong { color: var(--text); }
+    .scroll-hint { display: none; margin: 0 0 10px; font-family: var(--mono); font-size: 13px; color: var(--text-3); }
+    @media (max-width: 1180px) { .scroll-hint { display: block; } }
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-table);
+      background: var(--bg);
+    }
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      text-align: left;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    caption {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+    .compare-table { min-width: 1120px; font-size: 13.5px; line-height: 1.48; }
+    .support-table { min-width: 680px; }
+    thead th {
+      padding: 13px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      border-bottom: 1px solid var(--line-strong);
+      vertical-align: bottom;
+    }
+    tbody th, tbody td {
+      padding: 13px 14px;
+      vertical-align: top;
+      border-bottom: 1px solid var(--line);
+    }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+    tbody th { font-weight: 500; color: var(--text); width: 170px; }
+    tbody td { color: var(--text-2); }
+    .compare-table thead th:first-child,
+    .compare-table tbody th,
+    .support-table thead th:first-child,
+    .support-table tbody th {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      background: var(--bg);
+      border-right: 1px solid var(--line);
+    }
+    .compare-table .col-dezzi {
+      background: var(--elev);
+      color: var(--text);
+      border-left: 1px solid var(--line-strong);
+      border-right: 1px solid var(--line-strong);
+    }
+    .compare-table thead .col-dezzi { box-shadow: inset 0 2px 0 0 var(--accent); }
+    .dezzi-tag { display: inline-flex; align-items: center; gap: 7px; color: var(--accent-text); }
+    .dezzi-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex: none; }
+    .status-ok { color: var(--add); font-weight: 500; }
+    .status-no { color: var(--del); font-weight: 500; }
+    .status-warn { color: var(--warn); font-weight: 500; }
+    .table-note {
+      margin: 14px 0 0;
+      font-size: 14px;
+      line-height: 1.58;
+      color: var(--text-3);
+      max-width: 84ch;
+    }
+    code {
+      font-family: var(--mono);
+      font-size: 0.88em;
+      color: var(--text);
+      word-break: break-word;
+    }
+    pre.code-box {
+      margin: 12px 0 0;
+      padding: 16px 18px;
+      overflow-x: auto;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-table);
+      background: var(--elev);
+      color: var(--text);
+      font: 13px/1.62 var(--mono);
+    }
+    pre.code-box:focus-visible,
+    .table-scroll:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+    pre.code-box code { font-size: inherit; word-break: normal; }
+    .diff-del { color: var(--del); display: block; }
+    .diff-add { color: var(--add); display: block; }
+    .fit-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-frame);
+      overflow: hidden;
+      background: rgb(255 255 255 / 0.02);
+    }
+    .fit-cell { padding: 24px; border-bottom: 1px solid var(--line); }
+    .fit-cell:nth-child(odd) { border-right: 1px solid var(--line); }
+    .fit-cell.span-2 { grid-column: 1 / -1; border-right: 0; border-bottom: 0; }
+    .fit-cell p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--text-2); text-wrap: pretty; }
+    @media (max-width: 760px) {
+      .fit-grid { grid-template-columns: minmax(0, 1fr); }
+      .fit-cell:nth-child(odd) { border-right: 0; }
+      .fit-cell.span-2 { grid-column: auto; }
+    }
+    .alt-heading { margin-top: 40px; margin-bottom: 16px; }
+    .alt-list {
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-frame);
+      overflow: hidden;
+      background: rgb(255 255 255 / 0.02);
+    }
+    .alt-row {
+      display: grid;
+      grid-template-columns: minmax(190px, 260px) minmax(0, 1fr);
+      gap: 8px 24px;
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--line);
+    }
+    .alt-row:last-child { border-bottom: 0; }
+    .alt-name { margin: 0; font: 600 15.5px/1.4 var(--display); color: var(--text); }
+    .alt-body { margin: 0; font-size: 15px; line-height: 1.6; color: var(--text-2); text-wrap: pretty; }
+    @media (max-width: 680px) {
+      .alt-row { grid-template-columns: minmax(0, 1fr); padding: 16px 18px; }
+    }
+    .tools-list {
+      margin: 14px 0 0;
+      padding: 20px 24px 20px 40px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-table);
+      background: rgb(255 255 255 / 0.02);
+      display: grid;
+      gap: 10px;
+      font-size: 14.5px;
+      color: var(--text-2);
+    }
+    .shot-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    @media (max-width: 960px) { .shot-grid { grid-template-columns: minmax(0, 1fr); } }
+    .shot-card {
+      margin: 0;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-table);
+      overflow: hidden;
+      background: var(--elev);
+    }
+    .shot-card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+    .shot-card figcaption {
+      padding: 12px 14px;
+      border-top: 1px solid var(--line);
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--text-2);
+    }
+    .shot-card figcaption strong { color: var(--text); }
+    .qa-list { border-top: 1px solid var(--line-strong); }
+    .qa-item { padding-block: 22px; border-bottom: 1px solid var(--line); }
+    .qa-item h3 { margin: 0 0 10px; font-size: 18.5px; font-weight: 500; }
+    .qa-a { margin: 0; font-size: 15.5px; line-height: 1.65; color: var(--text-2); max-width: 78ch; text-wrap: pretty; }
+    .site-footer { background: var(--bg); padding-block: clamp(40px, 5vw, 64px); }
+    .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px 28px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--line);
+    }
+    .footer-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      font-size: 14px;
+    }
+    .footer-links a { color: var(--text-2); text-decoration: none; min-height: 28px; display: inline-flex; align-items: center; }
+    .footer-links a:hover { color: var(--text); text-decoration: underline; }
+    .footer-meta {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 18px;
+      font-size: 13.5px;
+      color: var(--text-3);
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-nav">
+    <div class="wrap nav-inner">
+      <div class="brand-group">
+        <a class="brand" href="../"><img src="../assets/brand/mark.svg" width="24" height="24" alt="">Dezzi</a>
+        <span class="crumb-sep" aria-hidden="true">/</span>
+        <span class="crumb-cur">Live edit demo</span>
+      </div>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../setup/">Setup</a>
+        <a href="../compatibility/">Compatibility</a>
+        <a href="../demo/" aria-current="page">Demo</a>
+        <a href="../compare/">Compare</a>
+        <a class="btn btn-primary btn-sm" href="https://github.com/phil8-li/dezzi/releases/latest/download/Dezzi-for-Mac.dmg">Download for Mac</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="band band-0 hero" aria-labelledby="page-title">
+      <div class="wrap">
+        <h1 id="page-title">Reproducible Live Edit Demo</h1>
+        <p class="lead">Dezzi is an open-source (MIT) agentic design tool that turns live browser edits into structured briefs for your coding agent. Below is a verified end-to-end run against a minimal Vite + React app—showing real captures, the exact <code>wait_for_change</code> MCP brief, the reviewed 1-line <code>git diff</code>, and copy-pasteable files to repeat the run from an empty directory.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#diff">Inspect the reviewed diff</a>
+          <a class="btn btn-secondary" href="#reproduce">Repeat from an empty folder</a>
+          <a class="btn btn-secondary" href="../setup/">Setup guide</a>
+          <a class="btn btn-secondary" href="../compatibility/">Compatibility &amp; limits</a>
+        </div>
+        <div class="meta-strip">
+          <span>Verified on <time datetime="2026-12-25">December 25, 2026</time></span>
+          <span>Run on <code>main</code> <code>973eb38</code> (9 commits after <code>v0.1.1</code>; not the <code>v0.1.1</code> download) · Node v26.8.2 · React 19.3.0 · Vite 8.3.1</span>
+          <a href="index.md">Read as Markdown</a>
+          <a href="../llms.txt">llms.txt</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-1" id="captures" aria-labelledby="h-captures">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="h-captures">Before, preview, and landed code</h2>
+          <p class="section-summary">Real unedited captures taken at 1280×800 in Chromium 153.0.8010.12. The host app (<code>pricing-app</code>) has zero Dezzi imports; <code>dezzi.config.mjs</code> lives beside the app folder.</p>
+        </div>
+        <div class="shot-grid">
+          <figure class="shot-card">
+            <img src="../assets/shots/demo/before.webp" width="1280" height="800" alt="Pricing app open in Dezzi before editing: Start free trial button with 12px border radius (rounded-xl)." fetchpriority="high">
+            <figcaption><strong>1. Before:</strong> <code>#cta</code> renders with <code>rounded-xl</code> (computed <code>12px</code>, no inline style).</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <img src="../assets/shots/demo/preview.webp" width="1280" height="800" alt="Dezzi Actions tab showing pin 1 on Start free trial, Corner radius 16px preview, and Connect to MCP." loading="lazy">
+            <figcaption><strong>2. Preview &amp; Send:</strong> Corner radius set to <code>16</code> (inline preview <code>16px</code>), queued for HTTP MCP.</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <img src="../assets/shots/demo/after.webp" width="1280" height="800" alt="Dezzi Actions tab after Vite HMR and resolve_change: grey checkmark pin on Start free trial and row 1 marked Done." loading="lazy">
+            <figcaption><strong>3. After HMR:</strong> Agent swapped <code>rounded-xl</code> to <code>rounded-2xl</code>; inline preview dropped, grey checkmark pin on button, row reads <strong>Done</strong>.</figcaption>
+          </figure>
+        </div>
+        <div class="notice">
+          <strong>How this run was made:</strong> A Playwright verification harness scripted the browser clicks and held the HTTP MCP connection (wait_for_change and resolve_change), while a coding agent read the delivered brief and edited src/App.jsx. The minimal sample app (pricing-app) uses hand-written Tailwind-named classes in src/app.css without a Tailwind build step, paired with host: { tailwind: true } in dezzi.config.mjs.
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-0" id="diff" aria-labelledby="h-diff">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="h-diff">Exact MCP brief &amp; reviewed git diff</h2>
+          <p class="section-summary">In the verification run, the Playwright harness triggered <strong>Send to chat (1)</strong> and received change <code>chg-2-lk017b</code> over <code>wait_for_change</code>; the coding agent read that brief, updated one class in <code>src/App.jsx</code>, and the harness called <code>resolve_change</code> after Vite HMR confirmed the landed style.</p>
+        </div>
+        <div class="fit-grid">
+          <article class="fit-cell">
+            <h3>Brief delivered by <code>wait_for_change</code></h3>
+            <pre class="code-box" tabindex="0" role="region" aria-label="Markdown brief delivered by wait_for_change"><code>## Page Feedback: /
+**App:** pricing-app
+**URL:** http://localhost:5391/
+**Viewport:** 1020×800
+
+**Change:** items are browser previews not yet in source; apply each in code.
+
+### 1. button &quot;Start free trial&quot;
+**Location:** #root &gt; .page &gt; .pricing-card &gt; #cta
+**Source:** src/App.jsx:9:9
+**React:** &lt;App&gt;
+**Change:** Change the corner radius to 16px (was 12px)
+**Instructions:**
+- Set `border-radius: 16px` (was `12px`).
+- Tailwind: replace `rounded-xl` with `rounded-[16px]`.
+- Edit &lt;App&gt; (`src/App.jsx:9`).</code></pre>
+          </article>
+          <article class="fit-cell">
+            <h3>Reviewed <code>git diff</code> (1 file, 1 class)</h3>
+            <pre class="code-box" tabindex="0" role="region" aria-label="Reviewed 1-line git diff in src/App.jsx"><code>diff --git a/src/App.jsx b/src/App.jsx
+index 97ec48d..74b9e01 100644
+--- a/src/App.jsx
++++ b/src/App.jsx
+@@ -6,7 +6,7 @@ export default function App() {
+         &lt;h1 className=&quot;plan-title&quot;&gt;Pro&lt;/h1&gt;
+         &lt;p className=&quot;plan-price&quot;&gt;$24 &lt;span className=&quot;plan-period&quot;&gt;/ seat / month&lt;/span&gt;&lt;/p&gt;
+         &lt;p className=&quot;plan-copy&quot;&gt;Visual reviews, shared tokens, and local coding-agent handoff for every web app.&lt;/p&gt;
+<span class="diff-del">-        &lt;button id=&quot;cta&quot; type=&quot;button&quot; className=&quot;cta rounded-xl bg-indigo-600 px-4 py-2 text-white&quot;&gt;</span><span class="diff-add">+        &lt;button id=&quot;cta&quot; type=&quot;button&quot; className=&quot;cta rounded-2xl bg-indigo-600 px-4 py-2 text-white&quot;&gt;</span>           Start free trial
+         &lt;/button&gt;
+       &lt;/section&gt;</code></pre>
+            <p class="table-note"><code>git status --short</code>: <code>M src/App.jsx</code> (host <code>package.json</code> untouched).</p>
+          </article>
+          <article class="fit-cell span-2">
+            <h3><code>resolve_change</code> response</h3>
+            <pre class="code-box" tabindex="0" role="region" aria-label="JSON response from resolve_change"><code>{
+  &quot;ok&quot;: true,
+  &quot;id&quot;: &quot;chg-2-lk017b&quot;,
+  &quot;status&quot;: &quot;resolved&quot;,
+  &quot;state&quot;: &quot;done&quot;,
+  &quot;resolution&quot;: &quot;applied&quot;
+}</code></pre>
+          </article>
+        </div>
+
+        <h3 class="sub-heading">Pass-rule measurements</h3>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Live edit verification pass rules">
+          <table class="support-table">
+            <caption>Measured pass rules for live edit run chg-2-lk017b</caption>
+            <thead>
+              <tr>
+                <th scope="col">Check</th>
+                <th scope="col">Measured result</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+            <tr>
+              <th scope="row">Before edit (#cta border-radius)</th>
+              <td>computed 12px · inline &quot;&quot; · class rounded-xl</td>
+              <td><span class="status-ok">PASS</span></td>
+            </tr>
+            <tr>
+              <th scope="row">During Dezzi preview</th>
+              <td>computed 16px · inline &quot;16px&quot; · pin 1 queued</td>
+              <td><span class="status-ok">PASS</span></td>
+            </tr>
+            <tr>
+              <th scope="row">After agent edit + Vite HMR</th>
+              <td>computed 16px · inline &quot;&quot; (preview dropped) · class rounded-2xl</td>
+              <td><span class="status-ok">PASS</span></td>
+            </tr>
+            <tr>
+              <th scope="row">git diff scope</th>
+              <td>1 file (src/App.jsx), 1 line changed</td>
+              <td><span class="status-ok">PASS</span></td>
+            </tr>
+            <tr>
+              <th scope="row">git status --short</th>
+              <td>M src/App.jsx (package.json untouched)</td>
+              <td><span class="status-ok">PASS</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Actions tab after resolve_change</th>
+              <td>Row 1 reads Done (green); grey checkmark pin on button</td>
+              <td><span class="status-ok">PASS</span></td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-1" id="reproduce" aria-labelledby="h-reproduce">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="h-reproduce">Steps to repeat from an empty directory</h2>
+          <p class="section-summary">Every file needed to reproduce this run is below. Use isolated ports (<code>5391</code>–<code>5394</code>), an explicit private <code>HOME</code> directory, and an <strong>absolute</strong> <code>--config</code> path (Dezzi resolves relative <code>--config</code> paths inside <code>--project-root</code>).</p>
+        </div>
+
+        <h3 class="sub-heading">1. Write the minimal sample app (<code>pricing-app/</code>) and <code>dezzi.config.mjs</code></h3>
+        <p class="section-summary">Note: <code>pricing-app/src/app.css</code> hand-writes Tailwind-named utility classes (no Tailwind build step), and <code>dezzi.config.mjs</code> sets <code>host: { tailwind: true }</code> so Dezzi emits Tailwind class hints in the brief.</p>
+        <pre class="code-box" tabindex="0" role="region" aria-label="Shell commands creating pricing-app source files and dezzi.config.mjs"><code># From a brand-new empty directory:
+mkdir -p pricing-app/src home
+
+cat &lt;&lt;'EOF' &gt; pricing-app/.gitignore
+node_modules
+.local/
+.vite-cache/
+EOF
+
+cat &lt;&lt;'EOF' &gt; pricing-app/package.json
+{
+  &quot;name&quot;: &quot;pricing-app&quot;,
+  &quot;private&quot;: true,
+  &quot;type&quot;: &quot;module&quot;,
+  &quot;scripts&quot;: {
+    &quot;dev&quot;: &quot;vite --port 5391 --strictPort&quot;
+  },
+  &quot;dependencies&quot;: {
+    &quot;react&quot;: &quot;^19.0.0&quot;,
+    &quot;react-dom&quot;: &quot;^19.0.0&quot;
+  },
+  &quot;devDependencies&quot;: {
+    &quot;@vitejs/plugin-react&quot;: &quot;^6.0.0&quot;,
+    &quot;vite&quot;: &quot;^8.0.0&quot;
+  }
+}
+EOF
+
+cat &lt;&lt;'EOF' &gt; pricing-app/vite.config.js
+import react from &quot;@vitejs/plugin-react&quot;
+
+export default {
+  plugins: [react()],
+  server: { host: &quot;127.0.0.1&quot;, port: 5391, strictPort: true },
+}
+EOF
+
+cat &lt;&lt;'EOF' &gt; pricing-app/index.html
+&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+  &lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot; /&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot; /&gt;
+    &lt;title&gt;Pricing — Acme&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;div id=&quot;root&quot;&gt;&lt;/div&gt;
+    &lt;script type=&quot;module&quot; src=&quot;/src/main.jsx&quot;&gt;&lt;/script&gt;
+  &lt;/body&gt;
+&lt;/html&gt;
+EOF
+
+cat &lt;&lt;'EOF' &gt; pricing-app/src/main.jsx
+import { StrictMode } from &quot;react&quot;
+import { createRoot } from &quot;react-dom/client&quot;
+import App from &quot;./App.jsx&quot;
+import &quot;./app.css&quot;
+
+createRoot(document.getElementById(&quot;root&quot;)).render(
+  &lt;StrictMode&gt;
+    &lt;App /&gt;
+  &lt;/StrictMode&gt;
+)
+EOF
+
+cat &lt;&lt;'EOF' &gt; pricing-app/src/App.jsx
+export default function App() {
+  return (
+    &lt;main className=&quot;page&quot;&gt;
+      &lt;section className=&quot;pricing-card p-6 rounded-2xl bg-white&quot;&gt;
+        &lt;p className=&quot;eyebrow&quot;&gt;Team plan&lt;/p&gt;
+        &lt;h1 className=&quot;plan-title&quot;&gt;Pro&lt;/h1&gt;
+        &lt;p className=&quot;plan-price&quot;&gt;$24 &lt;span className=&quot;plan-period&quot;&gt;/ seat / month&lt;/span&gt;&lt;/p&gt;
+        &lt;p className=&quot;plan-copy&quot;&gt;Visual reviews, shared tokens, and local coding-agent handoff for every web app.&lt;/p&gt;
+        &lt;button id=&quot;cta&quot; type=&quot;button&quot; className=&quot;cta rounded-xl bg-indigo-600 px-4 py-2 text-white&quot;&gt;
+          Start free trial
+        &lt;/button&gt;
+      &lt;/section&gt;
+    &lt;/main&gt;
+  )
+}
+EOF
+
+cat &lt;&lt;'EOF' &gt; pricing-app/src/app.css
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, system-ui, sans-serif;
+  background: #f5f6f8;
+  color: #111827;
+}
+.page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 40px;
+}
+.pricing-card {
+  width: 360px;
+  display: grid;
+  gap: 14px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 12px 32px -16px rgb(17 24 39 / 0.16);
+}
+.eyebrow { margin: 0; font-size: 13px; font-weight: 600; color: #4a5df9; }
+.plan-title { margin: 0; font-size: 28px; line-height: 1.15; letter-spacing: -0.02em; }
+.plan-price { margin: 0; font-size: 32px; font-weight: 600; line-height: 1.1; }
+.plan-period { font-size: 14px; font-weight: 400; color: #6b7280; }
+.plan-copy { margin: 0; font-size: 15px; line-height: 1.55; color: #4b5563; }
+.cta {
+  border: 0;
+  font: 500 15px/1.4 inherit;
+  cursor: pointer;
+  justify-self: start;
+}
+.p-6 { padding: 24px; }
+.px-4 { padding-left: 16px; padding-right: 16px; }
+.py-2 { padding-top: 8px; padding-bottom: 8px; }
+.bg-white { background: #ffffff; }
+.bg-indigo-600 { background: #4f46e5; }
+.text-white { color: #ffffff; }
+.rounded-lg { border-radius: 8px; }
+.rounded-xl { border-radius: 12px; }
+.rounded-2xl { border-radius: 16px; }
+.rounded-3xl { border-radius: 24px; }
+EOF
+
+# Config lives BESIDE pricing-app/, never inside the host repo:
+cat &lt;&lt;'EOF' &gt; dezzi.config.mjs
+import { fileURLToPath } from &quot;node:url&quot;
+
+export default {
+  projectRoot: fileURLToPath(new URL(&quot;./pricing-app&quot;, import.meta.url)),
+  host: { tailwind: true },
+  app: { port: 5391, open: false },
+  ports: { proxy: 5392, ws: 5393, mcp: 5394 },
+}
+EOF</code></pre>
+
+        <h3 class="sub-heading">2. Install dependencies, commit initial state, and start Vite on port 5391</h3>
+        <pre class="code-box" tabindex="0" role="region" aria-label="Commands to install pricing-app, initialize git, and start Vite"><code># Terminal 1 — install pricing-app, commit initial state, and start Vite on 127.0.0.1:5391
+cd pricing-app
+npm install
+git init -b main &amp;&amp; git add .
+git -c user.name=&quot;Demo&quot; -c user.email=&quot;demo@example.com&quot; -c commit.gpgsign=false commit -m &quot;Initial pricing card app&quot;
+npm run dev</code></pre>
+
+        <h3 class="sub-heading">3. Start Dezzi with an explicit private <code>HOME</code> and absolute <code>--config</code></h3>
+        <pre class="code-box" tabindex="0" role="region" aria-label="Commands to clone Dezzi and start it with private HOME and absolute config path"><code># Terminal 2 — from the demo root folder (beside pricing-app/ and dezzi.config.mjs)
+# Clone Dezzi once (not published on npm), or set DEZZI_DIR to an existing checkout:
+DEZZI_DIR=&quot;${DEZZI_DIR:-$PWD/dezzi}&quot;
+if [ ! -d &quot;$DEZZI_DIR&quot; ]; then
+  git clone https://github.com/phil8-li/dezzi.git &quot;$DEZZI_DIR&quot;
+  (cd &quot;$DEZZI_DIR&quot; &amp;&amp; npm install)
+fi
+
+# Pass an ABSOLUTE --config path (Dezzi resolves relative --config inside --project-root)
+# and an explicit private HOME so an existing Dezzi install is untouched:
+HOME=&quot;$PWD/home&quot; DEZZI_NO_UPDATE_CHECK=1 \
+  DEZZI_CHOOSER_URL=&quot;&quot; DEZZI_MCP_TOKEN=&quot;&quot; DEZZI_DESK_LABEL=&quot;&quot; \
+  node &quot;$DEZZI_DIR/cli.mjs&quot; \
+  --config &quot;$PWD/dezzi.config.mjs&quot; \
+  --project-root &quot;$PWD/pricing-app&quot; \
+  --no-start --no-open 5391</code></pre>
+
+        <h3 class="sub-heading">4. Connect an MCP client, edit Corner radius, and apply the diff</h3>
+        <pre class="code-box" tabindex="0" role="region" aria-label="Steps to run the visual edit and MCP handoff loop"><code># 4. Run the edit + MCP handoff loop:
+#    - Connect one coding agent to http://127.0.0.1:5394/mcp (Streamable HTTP; never stdio)
+#    - Have the agent call wait_for_change
+#    - Open http://localhost:5392/ in a browser
+#    - Click &quot;Start free trial&quot; (#cta), set Corner radius 12 -&gt; 16 in Design, press Enter
+#    - Open Actions, select Connect to: MCP, and click Send to chat (1)
+#    - Apply the 1-line edit in pricing-app/src/App.jsx (rounded-xl -&gt; rounded-2xl)
+#    - Confirm Vite HMR updates #cta to computed 16px with inline &quot;&quot; (preview dropped)
+#    - Call resolve_change(id, resolution=&quot;applied&quot;, summary=...) and verify row 1 reads Done</code></pre>
+      </div>
+    </section>
+
+    <section class="band band-0" id="walkthrough" aria-labelledby="h-walkthrough">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="h-walkthrough">60-second walkthrough script &amp; transcript</h2>
+          <p class="section-summary">Run on main commit 973eb38 (9 commits after release tag v0.1.1; not run on the v0.1.1 download).</p>
+        </div>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="60-second walkthrough shot list and transcript">
+          <table class="support-table">
+            <caption>60-second verified walkthrough of Dezzi</caption>
+            <thead>
+              <tr>
+                <th scope="col">Time</th>
+                <th scope="col">What is on screen</th>
+                <th scope="col">Narration / Captions</th>
+              </tr>
+            </thead>
+            <tbody>
+            <tr>
+              <th scope="row">0–6 s</th>
+              <td>Running React pricing app and src/App.jsx:9</td>
+              <td>This is a running React app. Its button uses rounded-xl—a 12-pixel corner radius.</td>
+            </tr>
+            <tr>
+              <th scope="row">6–14 s</th>
+              <td>Open the app through Dezzi's loopback proxy</td>
+              <td>Dezzi runs beside your dev server on loopback. The app never imports it, and zero kilobytes ship to production.</td>
+            </tr>
+            <tr>
+              <th scope="row">14–26 s</th>
+              <td>Select Start free trial, change Corner radius 12 to 16</td>
+              <td>Select the button on the real page and change Corner radius from 12 to 16. Dezzi previews it immediately and queues one action.</td>
+            </tr>
+            <tr>
+              <th scope="row">26–36 s</th>
+              <td>Press Send to chat; show the wait_for_change brief</td>
+              <td>Press Send. A coding agent listening over HTTP MCP receives the element, the source line, and the Tailwind class to replace.</td>
+            </tr>
+            <tr>
+              <th scope="row">36–48 s</th>
+              <td>Coding agent edits src/App.jsx; show the 1-line git diff</td>
+              <td>The coding agent changes one class in one file. Your repository stays clean—package.json is untouched.</td>
+            </tr>
+            <tr>
+              <th scope="row">48–56 s</th>
+              <td>Vite hot-reloads; inline preview drops; row says Done</td>
+              <td>Vite hot-reloads. Dezzi drops its preview and marks the row Done—so the page now shows your real code.</td>
+            </tr>
+            <tr>
+              <th scope="row">56–60 s</th>
+              <td>Clone and run commands</td>
+              <td>Clone Dezzi, run npx dezzi inside the folder, and connect over HTTP MCP. Open source under MIT.</td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-row">
+        <a class="brand" href="../"><img src="../assets/brand/mark.svg" width="24" height="24" alt="">Dezzi</a>
+        <ul class="footer-links">
+          <li><a href="../">Home</a></li>
+          <li><a href="../setup/">Setup</a></li>
+          <li><a href="../compatibility/">Compatibility</a></li>
+          <li><a href="../demo/">Live edit demo</a></li>
+          <li><a href="../compare/">Compare</a></li>
+          <li><a href="index.md">Read as Markdown</a></li>
+          <li><a href="../llms.txt">llms.txt</a></li>
+          <li><a href="https://github.com/phil8-li/dezzi" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
+      <div class="footer-meta">
+        <span>Dezzi — Open-source agentic design tool · MIT License · Release v0.1.1</span>
+        <span>Checked against main 973eb38 · Updated <time datetime="2026-12-25">December 25, 2026</time></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

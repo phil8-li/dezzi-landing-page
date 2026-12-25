@@ -583,6 +583,22 @@ h2 {
   text-wrap: balance;
 }
 
+.section-def {
+  max-width: 60ch;
+  margin: 10px auto 0;
+  color: var(--text-2);
+  font-size: 14.5px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+@media (max-width: 420px) {
+  .section-def {
+    margin-top: 8px;
+    font-size: 13.5px;
+  }
+}
+
 @media (max-width: 370px) {
   .section-head h2 {
     text-wrap: balance;

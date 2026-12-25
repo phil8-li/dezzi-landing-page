@@ -1012,6 +1012,20 @@ async function browserChecks(url) {
           record("no horizontal overflow", label, over.sw > over.vw + 1 ? [`scrollWidth ${over.sw} > ${over.vw}`, ...over.offenders] : [])
           record("images decoded after scrolling", label, imageResult.broken, `${imageResult.total} images`)
           record("footer avatar frame clears .footer-actions", label, footerGap)
+          const frameSizes = await page.evaluate(() =>
+            [...document.querySelectorAll(".section-pinned")].map((s) => {
+              const f = s.querySelector(".switcher-frame")
+              const r = f ? f.getBoundingClientRect() : { width: 0, height: 0 }
+              return { id: s.id, w: Math.round(r.width), h: Math.round(r.height) }
+            })
+          )
+          const frameUniq = new Set(frameSizes.map((f) => `${f.w}x${f.h}`))
+          record(
+            "all pinned frames share identical dimensions",
+            label,
+            frameUniq.size <= 1 ? [] : [`mismatched frames: ${frameSizes.map((f) => `${f.id}=${f.w}x${f.h}`).join(", ")}`],
+            `${frameSizes.length} frames (${[...frameUniq][0] || "none"})`
+          )
           const contrast = await page.evaluate(() => window.__siteCheck.contrast())
           record("text contrast (4.5:1, large 3:1)", label, contrast.offenders, `${contrast.checked} checked, ${contrast.unverified} unverified`)
           const t = await page.evaluate(() => window.__siteCheck.targets())
@@ -1064,7 +1078,7 @@ async function browserChecks(url) {
     const allRuns = VIEWPORTS.length * schemes.length
     const order = [
       "no console or page errors", "no failed same-origin requests", "no horizontal overflow", "images decoded after scrolling",
-      "footer avatar frame clears .footer-actions",
+      "footer avatar frame clears .footer-actions", "all pinned frames share identical dimensions",
       "text contrast (4.5:1, large 3:1)", "interactive elements have an accessible name", "targets at least 24x24 CSS px",
       "visible focus on the first 15 Tab stops", "no motion under prefers-reduced-motion",
     ]
@@ -1080,6 +1094,77 @@ async function browserChecks(url) {
       report(name, pass, detail, lines)
     }
     report("screenshots", true, `${allRuns} written to ${rel(SHOTS)}/`)
+
+    // Multi-page and 9-width program sweep across all canonical HTML pages.
+    const ALL_PAGES = ["/", "/setup/", "/compatibility/", "/demo/", "/compare/"]
+    const ALL_WIDTHS = [320, 375, 390, 430, 768, 1024, 1280, 1440, 1920]
+    const sweepErrors = []
+    const sweepOverflow = []
+    const sweepImages = []
+    const sweepA11y = []
+    const sweepContrast = []
+    const sweepFocus = []
+
+    const sweepCtx = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: "dark", reducedMotion: "reduce" })
+    await answerForGitHub(sweepCtx)
+    const sp = await sweepCtx.newPage()
+    let currentLabel = ""
+    sp.on("pageerror", (e) => sweepErrors.push(`${currentLabel}: pageerror ${e.message.split("\n")[0]}`))
+    sp.on("console", (m) => { if (m.type() === "error") sweepErrors.push(`${currentLabel}: console ${m.text().split("\n")[0]}`) })
+    sp.on("response", (res) => { if (res.url().startsWith(origin) && res.status() >= 400) sweepErrors.push(`${currentLabel}: HTTP ${res.status()} ${res.url().replace(origin, "")}`) })
+
+    for (const route of ALL_PAGES) {
+      await sp.setViewportSize({ width: 1440, height: 900 })
+      currentLabel = `${route}@1440`
+      await sp.goto(`${url}${route}`, { waitUntil: "load" })
+      await sp.evaluate(PAGE_HELPERS)
+      await sp.evaluate(() => document.fonts.ready)
+      await sp.evaluate(() => window.__siteCheck.scrollThrough())
+      const imgRes = await sp.evaluate(() => window.__siteCheck.images())
+      if (imgRes.broken.length) sweepImages.push(...imgRes.broken.map((b) => `${route}: ${b}`))
+      await sp.evaluate(() => scrollTo({ top: 0, behavior: "instant" }))
+
+      for (const w of ALL_WIDTHS) {
+        currentLabel = `${route}@${w}`
+        await sp.setViewportSize({ width: w, height: w < 768 ? 844 : 900 })
+        await sp.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))))
+        const ov = await sp.evaluate(() => window.__siteCheck.overflow())
+        if (ov.sw > ov.vw + 1) sweepOverflow.push(`${route} @ ${w}px: scrollWidth ${ov.sw} > ${ov.vw} (${ov.offenders.slice(0, 2).join(", ")})`)
+
+        if (route !== "/" && (w === 390 || w === 1440)) {
+          const t = await sp.evaluate(() => window.__siteCheck.targets())
+          for (const u of t.unnamed) sweepA11y.push(`${route}@${w} unnamed: ${u}`)
+          for (const sm of t.small) sweepA11y.push(`${route}@${w} small: ${sm}`)
+          const c = await sp.evaluate(() => window.__siteCheck.contrast())
+          for (const o of c.offenders) sweepContrast.push(`${route}@${w}: ${o}`)
+          if (w === 1440) {
+            await sp.evaluate(() => { document.activeElement?.blur?.(); scrollTo({ top: 0, behavior: "instant" }) })
+            const seen = new Set()
+            for (let k = 0; k < 10; k++) {
+              await sp.keyboard.press("Tab")
+              const info = await sp.evaluate(() => window.__siteCheck.focusInfo())
+              if (!info || seen.has(info.key)) break
+              seen.add(info.key)
+              if (!info.ok) sweepFocus.push(`${route}: ${info.desc}`)
+            }
+          }
+        }
+      }
+    }
+    // Check custom 404 page
+    const res404 = await fetch(`${url}/nonexistent-route-check`)
+    const body404 = await res404.text()
+    const ok404 = res404.status === 404 && /Page not found/i.test(body404)
+    await sweepCtx.close()
+
+    report("all 5 pages x 9 widths (320..1920px): zero horizontal overflow", sweepOverflow.length === 0, `${ALL_PAGES.length * ALL_WIDTHS.length} page-widths`, sweepOverflow)
+    report("all 5 pages: zero console/page/HTTP errors", sweepErrors.length === 0, `${ALL_PAGES.length} pages`, sweepErrors)
+    report("all 5 pages: all images decoded", sweepImages.length === 0, `${ALL_PAGES.length} pages`, sweepImages)
+    report("subpages: accessible names & >=24px targets (390px & 1440px)", sweepA11y.length === 0, "4 subpages", sweepA11y)
+    report("subpages: text contrast >= 4.5:1 (large >= 3:1)", sweepContrast.length === 0, "4 subpages", sweepContrast)
+    report("subpages: visible focus ring on first 10 Tab stops", sweepFocus.length === 0, "4 subpages", sweepFocus)
+    report("custom 404.html served with HTTP 404", ok404, `status=${res404.status}`)
+
     return { skipped: false }
   } finally {
     await browser.close().catch(() => {})

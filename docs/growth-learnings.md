@@ -17,17 +17,17 @@ Named events do not contain UTM dimensions. Do not join anonymous totals into pe
 
 ## 2. Standardized UTM Link Matrix
 
-Use these examples for the v0.1.2 launch. Keep source and medium fixed; use one `utm_campaign` of at most 24 characters per release and change `utm_content` for each post ID or hook variant. Use public labels only, never personal information.
+Use these examples for the next release launch (0.1.2 is not shipped yet). Keep source and medium fixed; use one `utm_campaign` of at most 24 characters per release and change `utm_content` for each post ID or hook variant. Use public labels only, never personal information.
 
 | Placement | Ready-to-use URL |
 | --- | --- |
-| X | https://phil8-li.github.io/dezzi-landing-page/?utm_source=x&utm_medium=social&utm_campaign=launch-v012&utm_content=edit-demo |
-| LinkedIn | https://phil8-li.github.io/dezzi-landing-page/?utm_source=linkedin&utm_medium=social&utm_campaign=launch-v012&utm_content=agent-handoff |
-| Hacker News | https://phil8-li.github.io/dezzi-landing-page/?utm_source=hn&utm_medium=community&utm_campaign=launch-v012&utm_content=show-hn |
-| Reddit | https://phil8-li.github.io/dezzi-landing-page/?utm_source=reddit&utm_medium=community&utm_campaign=launch-v012&utm_content=react-demo |
-| Ruanyifeng | https://phil8-li.github.io/dezzi-landing-page/?utm_source=ruanyifeng&utm_medium=newsletter&utm_campaign=launch-v012&utm_content=local-editor |
-| GitHub README | https://phil8-li.github.io/dezzi-landing-page/?utm_source=github_readme&utm_medium=referral&utm_campaign=launch-v012&utm_content=overview |
-| Directory | https://phil8-li.github.io/dezzi-landing-page/?utm_source=directory&utm_medium=referral&utm_campaign=launch-v012&utm_content=mcp-listing |
+| X | https://phil8-li.github.io/dezzi-landing-page/?utm_source=x&utm_medium=social&utm_campaign=launch-next&utm_content=edit-demo |
+| LinkedIn | https://phil8-li.github.io/dezzi-landing-page/?utm_source=linkedin&utm_medium=social&utm_campaign=launch-next&utm_content=agent-handoff |
+| Hacker News | https://phil8-li.github.io/dezzi-landing-page/?utm_source=hn&utm_medium=community&utm_campaign=launch-next&utm_content=show-hn |
+| Reddit | https://phil8-li.github.io/dezzi-landing-page/?utm_source=reddit&utm_medium=community&utm_campaign=launch-next&utm_content=react-demo |
+| Ruanyifeng | https://phil8-li.github.io/dezzi-landing-page/?utm_source=ruanyifeng&utm_medium=newsletter&utm_campaign=launch-next&utm_content=local-editor |
+| GitHub README | https://phil8-li.github.io/dezzi-landing-page/?utm_source=github_readme&utm_medium=referral&utm_campaign=launch-next&utm_content=overview |
+| Directory | https://phil8-li.github.io/dezzi-landing-page/?utm_source=directory&utm_medium=referral&utm_campaign=launch-next&utm_content=mcp-listing |
 
 ## 3. Hard Judgment Rules
 
