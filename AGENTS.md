@@ -61,3 +61,8 @@ the avatar kit's manual; `stages/README.md` is the stage kit's.
 
 See [README.md](README.md) for the sections, the motion system, the avatar
 kit, the screenshots, publishing and the film pipeline.
+
+## Git identity
+
+- Never commit with an `@google.com` email. Use `phil8-li <phil8-li@users.noreply.github.com>` as the author and committer of every commit.
+- Before you commit, check `git config user.email`. If it ends in `@google.com`, run `git config user.email phil8-li@users.noreply.github.com` in this repository.
